@@ -1450,6 +1450,2217 @@ Set-Alias -Name Backup-PveVzdump -Value New-PveNodesVzdump -PassThru
 #######################
 
 
+function Get-PveAccess
+{
+<#
+.DESCRIPTION
+Directory index.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access"
+    }
+}
+
+function Get-PveAccessUsers
+{
+<#
+.DESCRIPTION
+User index.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Enabled
+Optional filter for enable property.
+.PARAMETER Full
+Include group and token information.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Enabled,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Full
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Enabled')) { $parameters['enabled'] = $Enabled }
+        if($PSBoundParameters.ContainsKey('Full')) { $parameters['full'] = $Full }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/users" -Parameters $parameters
+    }
+}
+
+function New-PveAccessUsers
+{
+<#
+.DESCRIPTION
+Create new user.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Comment
+--
+.PARAMETER Email
+--
+.PARAMETER Enable
+Enable the account (default). You can set this to '0' to disable the account
+.PARAMETER Expire
+Account expiration date (seconds since epoch). '0' means no expiration date.
+.PARAMETER Firstname
+--
+.PARAMETER Groups
+--
+.PARAMETER Keys
+Keys for two factor auth (yubico).
+.PARAMETER Lastname
+--
+.PARAMETER Password
+Initial password.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Comment,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Email,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Enable,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Expire,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Firstname,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Groups,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Keys,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Lastname,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [SecureString]$Password,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
+        if($PSBoundParameters.ContainsKey('Email')) { $parameters['email'] = $Email }
+        if($PSBoundParameters.ContainsKey('Enable')) { $parameters['enable'] = $Enable }
+        if($PSBoundParameters.ContainsKey('Expire')) { $parameters['expire'] = $Expire }
+        if($PSBoundParameters.ContainsKey('Firstname')) { $parameters['firstname'] = $Firstname }
+        if($PSBoundParameters.ContainsKey('Groups')) { $parameters['groups'] = $Groups }
+        if($PSBoundParameters.ContainsKey('Keys')) { $parameters['keys'] = $Keys }
+        if($PSBoundParameters.ContainsKey('Lastname')) { $parameters['lastname'] = $Lastname }
+        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
+        if($PSBoundParameters.ContainsKey('Userid')) { $parameters['userid'] = $Userid }
+
+        if ($PSCmdlet.ShouldProcess("/access/users", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/users" -Parameters $parameters }
+    }
+}
+
+function Remove-PveAccessUsers
+{
+<#
+.DESCRIPTION
+Delete user.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        if ($PSCmdlet.ShouldProcess("/access/users/$Userid", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/access/users/$Userid" }
+    }
+}
+
+function Get-PveAccessUsersIdx
+{
+<#
+.DESCRIPTION
+Get user configuration.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/users/$Userid"
+    }
+}
+
+function Set-PveAccessUsers
+{
+<#
+.DESCRIPTION
+Update user configuration.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Append
+--
+.PARAMETER Comment
+--
+.PARAMETER Email
+--
+.PARAMETER Enable
+Enable the account (default). You can set this to '0' to disable the account
+.PARAMETER Expire
+Account expiration date (seconds since epoch). '0' means no expiration date.
+.PARAMETER Firstname
+--
+.PARAMETER Groups
+--
+.PARAMETER Keys
+Keys for two factor auth (yubico).
+.PARAMETER Lastname
+--
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Append,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Comment,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Email,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Enable,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Expire,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Firstname,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Groups,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Keys,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Lastname,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Append')) { $parameters['append'] = $Append }
+        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
+        if($PSBoundParameters.ContainsKey('Email')) { $parameters['email'] = $Email }
+        if($PSBoundParameters.ContainsKey('Enable')) { $parameters['enable'] = $Enable }
+        if($PSBoundParameters.ContainsKey('Expire')) { $parameters['expire'] = $Expire }
+        if($PSBoundParameters.ContainsKey('Firstname')) { $parameters['firstname'] = $Firstname }
+        if($PSBoundParameters.ContainsKey('Groups')) { $parameters['groups'] = $Groups }
+        if($PSBoundParameters.ContainsKey('Keys')) { $parameters['keys'] = $Keys }
+        if($PSBoundParameters.ContainsKey('Lastname')) { $parameters['lastname'] = $Lastname }
+
+        if ($PSCmdlet.ShouldProcess("/access/users/$Userid", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/users/$Userid" -Parameters $parameters }
+    }
+}
+
+function Get-PveAccessUsersTfa
+{
+<#
+.DESCRIPTION
+Get user TFA types (Personal and Realm).
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Multiple
+Request all entries as an array.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Multiple,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Multiple')) { $parameters['multiple'] = $Multiple }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/users/$Userid/tfa" -Parameters $parameters
+    }
+}
+
+function Set-PveAccessUsersUnlockTfa
+{
+<#
+.DESCRIPTION
+Unlock a user's TFA authentication.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        if ($PSCmdlet.ShouldProcess("/access/users/$Userid/unlock-tfa", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/users/$Userid/unlock-tfa" }
+    }
+}
+
+function Get-PveAccessUsersToken
+{
+<#
+.DESCRIPTION
+Get user API tokens.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/users/$Userid/token"
+    }
+}
+
+function Remove-PveAccessUsersToken
+{
+<#
+.DESCRIPTION
+Remove API token for a specific user.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Tokenid
+User-specific token identifier.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Tokenid,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        if ($PSCmdlet.ShouldProcess("/access/users/$Userid/token/$Tokenid", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/access/users/$Userid/token/$Tokenid" }
+    }
+}
+
+function Get-PveAccessUsersTokenIdx
+{
+<#
+.DESCRIPTION
+Get specific API token information.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Tokenid
+User-specific token identifier.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Tokenid,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/users/$Userid/token/$Tokenid"
+    }
+}
+
+function New-PveAccessUsersToken
+{
+<#
+.DESCRIPTION
+Generate a new API token for a specific user. NOTE: returns API token value, which needs to be stored as it cannot be retrieved afterwards!
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Comment
+--
+.PARAMETER Expire
+API token expiration date (seconds since epoch). '0' means no expiration date, or the maximum lifetime if the datacenter token policy sets 'default-to-max-lifetime'.
+.PARAMETER Privsep
+Restrict API token privileges with separate ACLs (default), or give full privileges of corresponding user.
+.PARAMETER Tokenid
+User-specific token identifier.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Comment,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Expire,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Privsep,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Tokenid,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
+        if($PSBoundParameters.ContainsKey('Expire')) { $parameters['expire'] = $Expire }
+        if($PSBoundParameters.ContainsKey('Privsep')) { $parameters['privsep'] = $Privsep }
+
+        if ($PSCmdlet.ShouldProcess("/access/users/$Userid/token/$Tokenid", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/users/$Userid/token/$Tokenid" -Parameters $parameters }
+    }
+}
+
+function Set-PveAccessUsersToken
+{
+<#
+.DESCRIPTION
+Update API token for a specific user. NOTE: when 'regenerate' is set, the returned token value needs to be stored as it cannot be retrieved afterwards!
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Comment
+--
+.PARAMETER Delete
+A list of settings you want to delete.
+.PARAMETER Expire
+API token expiration date (seconds since epoch). '0' means no expiration date.
+.PARAMETER Privsep
+Restrict API token privileges with separate ACLs (default), or give full privileges of corresponding user.
+.PARAMETER Regenerate
+Regenerate the token's secret value. All users of the previous secret will lose access after this operation.
+.PARAMETER Tokenid
+User-specific token identifier.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Comment,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Delete,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Expire,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Privsep,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Regenerate,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Tokenid,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
+        if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
+        if($PSBoundParameters.ContainsKey('Expire')) { $parameters['expire'] = $Expire }
+        if($PSBoundParameters.ContainsKey('Privsep')) { $parameters['privsep'] = $Privsep }
+        if($PSBoundParameters.ContainsKey('Regenerate')) { $parameters['regenerate'] = $Regenerate }
+
+        if ($PSCmdlet.ShouldProcess("/access/users/$Userid/token/$Tokenid", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/users/$Userid/token/$Tokenid" -Parameters $parameters }
+    }
+}
+
+function Get-PveAccessGroups
+{
+<#
+.DESCRIPTION
+Group index.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/groups"
+    }
+}
+
+function New-PveAccessGroups
+{
+<#
+.DESCRIPTION
+Create new group.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Comment
+--
+.PARAMETER Groupid
+--
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Comment,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Groupid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
+        if($PSBoundParameters.ContainsKey('Groupid')) { $parameters['groupid'] = $Groupid }
+
+        if ($PSCmdlet.ShouldProcess("/access/groups", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/groups" -Parameters $parameters }
+    }
+}
+
+function Remove-PveAccessGroups
+{
+<#
+.DESCRIPTION
+Delete group.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Groupid
+--
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Groupid
+    )
+
+    process {
+        if ($PSCmdlet.ShouldProcess("/access/groups/$Groupid", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/access/groups/$Groupid" }
+    }
+}
+
+function Get-PveAccessGroupsIdx
+{
+<#
+.DESCRIPTION
+Get group configuration.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Groupid
+--
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Groupid
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/groups/$Groupid"
+    }
+}
+
+function Set-PveAccessGroups
+{
+<#
+.DESCRIPTION
+Update group data.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Comment
+--
+.PARAMETER Groupid
+--
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Comment,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Groupid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
+
+        if ($PSCmdlet.ShouldProcess("/access/groups/$Groupid", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/groups/$Groupid" -Parameters $parameters }
+    }
+}
+
+function Get-PveAccessRoles
+{
+<#
+.DESCRIPTION
+Role index.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/roles"
+    }
+}
+
+function New-PveAccessRoles
+{
+<#
+.DESCRIPTION
+Create new role.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Privs
+--
+.PARAMETER Roleid
+--
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Privs,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Roleid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Privs')) { $parameters['privs'] = $Privs }
+        if($PSBoundParameters.ContainsKey('Roleid')) { $parameters['roleid'] = $Roleid }
+
+        if ($PSCmdlet.ShouldProcess("/access/roles", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/roles" -Parameters $parameters }
+    }
+}
+
+function Remove-PveAccessRoles
+{
+<#
+.DESCRIPTION
+Delete role.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Roleid
+--
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Roleid
+    )
+
+    process {
+        if ($PSCmdlet.ShouldProcess("/access/roles/$Roleid", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/access/roles/$Roleid" }
+    }
+}
+
+function Get-PveAccessRolesIdx
+{
+<#
+.DESCRIPTION
+Get role configuration.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Roleid
+--
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Roleid
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/roles/$Roleid"
+    }
+}
+
+function Set-PveAccessRoles
+{
+<#
+.DESCRIPTION
+Update an existing role.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Append
+--
+.PARAMETER Privs
+--
+.PARAMETER Roleid
+--
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Append,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Privs,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Roleid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Append')) { $parameters['append'] = $Append }
+        if($PSBoundParameters.ContainsKey('Privs')) { $parameters['privs'] = $Privs }
+
+        if ($PSCmdlet.ShouldProcess("/access/roles/$Roleid", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/roles/$Roleid" -Parameters $parameters }
+    }
+}
+
+function Get-PveAccessAcl
+{
+<#
+.DESCRIPTION
+Get Access Control List (ACLs).
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/acl"
+    }
+}
+
+function Set-PveAccessAcl
+{
+<#
+.DESCRIPTION
+Update Access Control List (add or remove permissions).
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Delete
+Remove permissions (instead of adding it).
+.PARAMETER Groups
+List of groups.
+.PARAMETER Path
+Access control path
+.PARAMETER Propagate
+Allow to propagate (inherit) permissions.
+.PARAMETER Roles
+List of roles.
+.PARAMETER Tokens
+List of API tokens.
+.PARAMETER Users
+List of users.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Delete,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Groups,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Path,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Propagate,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Roles,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Tokens,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Users
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
+        if($PSBoundParameters.ContainsKey('Groups')) { $parameters['groups'] = $Groups }
+        if($PSBoundParameters.ContainsKey('Path')) { $parameters['path'] = $Path }
+        if($PSBoundParameters.ContainsKey('Propagate')) { $parameters['propagate'] = $Propagate }
+        if($PSBoundParameters.ContainsKey('Roles')) { $parameters['roles'] = $Roles }
+        if($PSBoundParameters.ContainsKey('Tokens')) { $parameters['tokens'] = $Tokens }
+        if($PSBoundParameters.ContainsKey('Users')) { $parameters['users'] = $Users }
+
+        if ($PSCmdlet.ShouldProcess("/access/acl", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/acl" -Parameters $parameters }
+    }
+}
+
+function Get-PveAccessDomains
+{
+<#
+.DESCRIPTION
+Authentication domain index.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/domains"
+    }
+}
+
+function New-PveAccessDomains
+{
+<#
+.DESCRIPTION
+Add an authentication server.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER AcrValues
+Specifies the Authentication Context Class Reference values that theAuthorization Server is being requested to use for the Auth Request.
+.PARAMETER Audiences
+A list of audiences that the OpenID Issuer may include that are accepted in addition to 'client-id'.
+.PARAMETER Autocreate
+Automatically create users if they do not exist.
+.PARAMETER BaseDn
+LDAP base domain name
+.PARAMETER BindDn
+LDAP bind domain name
+.PARAMETER Capath
+Path to the CA certificate store
+.PARAMETER CaseSensitive
+username is case-sensitive
+.PARAMETER Cert
+Path to the client certificate
+.PARAMETER Certkey
+Path to the client certificate key
+.PARAMETER CheckConnection
+Check bind connection to the server.
+.PARAMETER ClientId
+OpenID Client ID
+.PARAMETER ClientKey
+OpenID Client Key
+.PARAMETER Comment
+Description.
+.PARAMETER Default
+Use this as default realm
+.PARAMETER Domain
+AD domain name
+.PARAMETER Filter
+LDAP filter for user sync.
+.PARAMETER GroupClasses
+The objectclasses for groups.
+.PARAMETER GroupDn
+LDAP base domain name for group sync. If not set, the base_dn will be used.
+.PARAMETER GroupFilter
+LDAP filter for group sync.
+.PARAMETER GroupNameAttr
+LDAP attribute representing a groups name. If not set or found, the first value of the DN will be used as name.
+.PARAMETER GroupsAutocreate
+Automatically create groups if they do not exist.
+.PARAMETER GroupsClaim
+OpenID claim used to retrieve groups with.
+.PARAMETER GroupsOverwrite
+All groups will be overwritten for the user on login.
+.PARAMETER IssuerUrl
+OpenID Issuer Url
+.PARAMETER Mode
+LDAP protocol mode. Enum: ldap,ldaps,ldap+starttls
+.PARAMETER Password
+LDAP bind password. Will be stored in '/etc/pve/priv/realm/<REALM>.pw'.
+.PARAMETER Port
+Server port.
+.PARAMETER Prompt
+Specifies whether the Authorization Server prompts the End-User for reauthentication and consent.
+.PARAMETER QueryUserinfo
+Enables querying the userinfo endpoint for claims values.
+.PARAMETER Realm
+Authentication domain ID
+.PARAMETER Scopes
+Specifies the scopes (user details) that should be authorized and returned, for example 'email' or 'profile'.
+.PARAMETER Secure
+Use secure LDAPS protocol. DEPRECATED: use 'mode' instead.
+.PARAMETER Server1
+Server IP address (or DNS name)
+.PARAMETER Server2
+Fallback Server IP address (or DNS name)
+.PARAMETER Sslversion
+LDAPS TLS/SSL version. It's not recommended to use version older than 1.2! Enum: tlsv1,tlsv1_1,tlsv1_2,tlsv1_3
+.PARAMETER SyncDefaultsOptions
+The default options for behavior of synchronizations.
+.PARAMETER SyncAttributes
+Comma separated list of key=value pairs for specifying which LDAP attributes map to which PVE user field. For example, to map the LDAP attribute 'mail' to PVEs 'email', write  'email=mail'. By default, each PVE user field is represented  by an LDAP attribute of the same name.
+.PARAMETER Tfa
+Use Two-factor authentication.
+.PARAMETER Type
+Realm type. Enum: ad,ldap,openid,pam,pve
+.PARAMETER UserAttr
+LDAP user attribute name
+.PARAMETER UserClasses
+The objectclasses for users.
+.PARAMETER UsernameClaim
+OpenID claim used to generate the unique username.
+.PARAMETER Verify
+Verify the server's SSL certificate
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$AcrValues,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Audiences,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Autocreate,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$BaseDn,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$BindDn,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Capath,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$CaseSensitive,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Cert,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Certkey,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$CheckConnection,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ClientId,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ClientKey,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Comment,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Default,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Domain,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Filter,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$GroupClasses,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$GroupDn,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$GroupFilter,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$GroupNameAttr,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$GroupsAutocreate,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$GroupsClaim,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$GroupsOverwrite,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$IssuerUrl,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('ldap','ldaps','ldap+starttls')]
+        [string]$Mode,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [SecureString]$Password,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Port,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Prompt,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$QueryUserinfo,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Realm,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Scopes,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Secure,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Server1,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Server2,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('tlsv1','tlsv1_1','tlsv1_2','tlsv1_3')]
+        [string]$Sslversion,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$SyncDefaultsOptions,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$SyncAttributes,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Tfa,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [ValidateNotNullOrEmpty()][ValidateSet('ad','ldap','openid','pam','pve')]
+        [string]$Type,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$UserAttr,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$UserClasses,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$UsernameClaim,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Verify
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('AcrValues')) { $parameters['acr-values'] = $AcrValues }
+        if($PSBoundParameters.ContainsKey('Audiences')) { $parameters['audiences'] = $Audiences }
+        if($PSBoundParameters.ContainsKey('Autocreate')) { $parameters['autocreate'] = $Autocreate }
+        if($PSBoundParameters.ContainsKey('BaseDn')) { $parameters['base_dn'] = $BaseDn }
+        if($PSBoundParameters.ContainsKey('BindDn')) { $parameters['bind_dn'] = $BindDn }
+        if($PSBoundParameters.ContainsKey('Capath')) { $parameters['capath'] = $Capath }
+        if($PSBoundParameters.ContainsKey('CaseSensitive')) { $parameters['case-sensitive'] = $CaseSensitive }
+        if($PSBoundParameters.ContainsKey('Cert')) { $parameters['cert'] = $Cert }
+        if($PSBoundParameters.ContainsKey('Certkey')) { $parameters['certkey'] = $Certkey }
+        if($PSBoundParameters.ContainsKey('CheckConnection')) { $parameters['check-connection'] = $CheckConnection }
+        if($PSBoundParameters.ContainsKey('ClientId')) { $parameters['client-id'] = $ClientId }
+        if($PSBoundParameters.ContainsKey('ClientKey')) { $parameters['client-key'] = $ClientKey }
+        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
+        if($PSBoundParameters.ContainsKey('Default')) { $parameters['default'] = $Default }
+        if($PSBoundParameters.ContainsKey('Domain')) { $parameters['domain'] = $Domain }
+        if($PSBoundParameters.ContainsKey('Filter')) { $parameters['filter'] = $Filter }
+        if($PSBoundParameters.ContainsKey('GroupClasses')) { $parameters['group_classes'] = $GroupClasses }
+        if($PSBoundParameters.ContainsKey('GroupDn')) { $parameters['group_dn'] = $GroupDn }
+        if($PSBoundParameters.ContainsKey('GroupFilter')) { $parameters['group_filter'] = $GroupFilter }
+        if($PSBoundParameters.ContainsKey('GroupNameAttr')) { $parameters['group_name_attr'] = $GroupNameAttr }
+        if($PSBoundParameters.ContainsKey('GroupsAutocreate')) { $parameters['groups-autocreate'] = $GroupsAutocreate }
+        if($PSBoundParameters.ContainsKey('GroupsClaim')) { $parameters['groups-claim'] = $GroupsClaim }
+        if($PSBoundParameters.ContainsKey('GroupsOverwrite')) { $parameters['groups-overwrite'] = $GroupsOverwrite }
+        if($PSBoundParameters.ContainsKey('IssuerUrl')) { $parameters['issuer-url'] = $IssuerUrl }
+        if($PSBoundParameters.ContainsKey('Mode')) { $parameters['mode'] = $Mode }
+        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
+        if($PSBoundParameters.ContainsKey('Port')) { $parameters['port'] = $Port }
+        if($PSBoundParameters.ContainsKey('Prompt')) { $parameters['prompt'] = $Prompt }
+        if($PSBoundParameters.ContainsKey('QueryUserinfo')) { $parameters['query-userinfo'] = $QueryUserinfo }
+        if($PSBoundParameters.ContainsKey('Realm')) { $parameters['realm'] = $Realm }
+        if($PSBoundParameters.ContainsKey('Scopes')) { $parameters['scopes'] = $Scopes }
+        if($PSBoundParameters.ContainsKey('Secure')) { $parameters['secure'] = $Secure }
+        if($PSBoundParameters.ContainsKey('Server1')) { $parameters['server1'] = $Server1 }
+        if($PSBoundParameters.ContainsKey('Server2')) { $parameters['server2'] = $Server2 }
+        if($PSBoundParameters.ContainsKey('Sslversion')) { $parameters['sslversion'] = $Sslversion }
+        if($PSBoundParameters.ContainsKey('SyncDefaultsOptions')) { $parameters['sync-defaults-options'] = $SyncDefaultsOptions }
+        if($PSBoundParameters.ContainsKey('SyncAttributes')) { $parameters['sync_attributes'] = $SyncAttributes }
+        if($PSBoundParameters.ContainsKey('Tfa')) { $parameters['tfa'] = $Tfa }
+        if($PSBoundParameters.ContainsKey('Type')) { $parameters['type'] = $Type }
+        if($PSBoundParameters.ContainsKey('UserAttr')) { $parameters['user_attr'] = $UserAttr }
+        if($PSBoundParameters.ContainsKey('UserClasses')) { $parameters['user_classes'] = $UserClasses }
+        if($PSBoundParameters.ContainsKey('UsernameClaim')) { $parameters['username-claim'] = $UsernameClaim }
+        if($PSBoundParameters.ContainsKey('Verify')) { $parameters['verify'] = $Verify }
+
+        if ($PSCmdlet.ShouldProcess("/access/domains", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/domains" -Parameters $parameters }
+    }
+}
+
+function Remove-PveAccessDomains
+{
+<#
+.DESCRIPTION
+Delete an authentication server.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Realm
+Authentication domain ID
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Realm
+    )
+
+    process {
+        if ($PSCmdlet.ShouldProcess("/access/domains/$Realm", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/access/domains/$Realm" }
+    }
+}
+
+function Get-PveAccessDomainsIdx
+{
+<#
+.DESCRIPTION
+Get auth server configuration.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Realm
+Authentication domain ID
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Realm
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/domains/$Realm"
+    }
+}
+
+function Set-PveAccessDomains
+{
+<#
+.DESCRIPTION
+Update authentication server settings.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER AcrValues
+Specifies the Authentication Context Class Reference values that theAuthorization Server is being requested to use for the Auth Request.
+.PARAMETER Audiences
+A list of audiences that the OpenID Issuer may include that are accepted in addition to 'client-id'.
+.PARAMETER Autocreate
+Automatically create users if they do not exist.
+.PARAMETER BaseDn
+LDAP base domain name
+.PARAMETER BindDn
+LDAP bind domain name
+.PARAMETER Capath
+Path to the CA certificate store
+.PARAMETER CaseSensitive
+username is case-sensitive
+.PARAMETER Cert
+Path to the client certificate
+.PARAMETER Certkey
+Path to the client certificate key
+.PARAMETER CheckConnection
+Check bind connection to the server.
+.PARAMETER ClientId
+OpenID Client ID
+.PARAMETER ClientKey
+OpenID Client Key
+.PARAMETER Comment
+Description.
+.PARAMETER Default
+Use this as default realm
+.PARAMETER Delete
+A list of settings you want to delete.
+.PARAMETER Digest
+Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+.PARAMETER Domain
+AD domain name
+.PARAMETER Filter
+LDAP filter for user sync.
+.PARAMETER GroupClasses
+The objectclasses for groups.
+.PARAMETER GroupDn
+LDAP base domain name for group sync. If not set, the base_dn will be used.
+.PARAMETER GroupFilter
+LDAP filter for group sync.
+.PARAMETER GroupNameAttr
+LDAP attribute representing a groups name. If not set or found, the first value of the DN will be used as name.
+.PARAMETER GroupsAutocreate
+Automatically create groups if they do not exist.
+.PARAMETER GroupsClaim
+OpenID claim used to retrieve groups with.
+.PARAMETER GroupsOverwrite
+All groups will be overwritten for the user on login.
+.PARAMETER IssuerUrl
+OpenID Issuer Url
+.PARAMETER Mode
+LDAP protocol mode. Enum: ldap,ldaps,ldap+starttls
+.PARAMETER Password
+LDAP bind password. Will be stored in '/etc/pve/priv/realm/<REALM>.pw'.
+.PARAMETER Port
+Server port.
+.PARAMETER Prompt
+Specifies whether the Authorization Server prompts the End-User for reauthentication and consent.
+.PARAMETER QueryUserinfo
+Enables querying the userinfo endpoint for claims values.
+.PARAMETER Realm
+Authentication domain ID
+.PARAMETER Scopes
+Specifies the scopes (user details) that should be authorized and returned, for example 'email' or 'profile'.
+.PARAMETER Secure
+Use secure LDAPS protocol. DEPRECATED: use 'mode' instead.
+.PARAMETER Server1
+Server IP address (or DNS name)
+.PARAMETER Server2
+Fallback Server IP address (or DNS name)
+.PARAMETER Sslversion
+LDAPS TLS/SSL version. It's not recommended to use version older than 1.2! Enum: tlsv1,tlsv1_1,tlsv1_2,tlsv1_3
+.PARAMETER SyncDefaultsOptions
+The default options for behavior of synchronizations.
+.PARAMETER SyncAttributes
+Comma separated list of key=value pairs for specifying which LDAP attributes map to which PVE user field. For example, to map the LDAP attribute 'mail' to PVEs 'email', write  'email=mail'. By default, each PVE user field is represented  by an LDAP attribute of the same name.
+.PARAMETER Tfa
+Use Two-factor authentication.
+.PARAMETER UserAttr
+LDAP user attribute name
+.PARAMETER UserClasses
+The objectclasses for users.
+.PARAMETER Verify
+Verify the server's SSL certificate
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$AcrValues,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Audiences,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Autocreate,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$BaseDn,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$BindDn,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Capath,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$CaseSensitive,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Cert,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Certkey,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$CheckConnection,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ClientId,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ClientKey,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Comment,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Default,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Delete,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Digest,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Domain,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Filter,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$GroupClasses,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$GroupDn,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$GroupFilter,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$GroupNameAttr,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$GroupsAutocreate,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$GroupsClaim,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$GroupsOverwrite,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$IssuerUrl,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('ldap','ldaps','ldap+starttls')]
+        [string]$Mode,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [SecureString]$Password,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Port,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Prompt,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$QueryUserinfo,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Realm,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Scopes,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Secure,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Server1,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Server2,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('tlsv1','tlsv1_1','tlsv1_2','tlsv1_3')]
+        [string]$Sslversion,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$SyncDefaultsOptions,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$SyncAttributes,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Tfa,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$UserAttr,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$UserClasses,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Verify
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('AcrValues')) { $parameters['acr-values'] = $AcrValues }
+        if($PSBoundParameters.ContainsKey('Audiences')) { $parameters['audiences'] = $Audiences }
+        if($PSBoundParameters.ContainsKey('Autocreate')) { $parameters['autocreate'] = $Autocreate }
+        if($PSBoundParameters.ContainsKey('BaseDn')) { $parameters['base_dn'] = $BaseDn }
+        if($PSBoundParameters.ContainsKey('BindDn')) { $parameters['bind_dn'] = $BindDn }
+        if($PSBoundParameters.ContainsKey('Capath')) { $parameters['capath'] = $Capath }
+        if($PSBoundParameters.ContainsKey('CaseSensitive')) { $parameters['case-sensitive'] = $CaseSensitive }
+        if($PSBoundParameters.ContainsKey('Cert')) { $parameters['cert'] = $Cert }
+        if($PSBoundParameters.ContainsKey('Certkey')) { $parameters['certkey'] = $Certkey }
+        if($PSBoundParameters.ContainsKey('CheckConnection')) { $parameters['check-connection'] = $CheckConnection }
+        if($PSBoundParameters.ContainsKey('ClientId')) { $parameters['client-id'] = $ClientId }
+        if($PSBoundParameters.ContainsKey('ClientKey')) { $parameters['client-key'] = $ClientKey }
+        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
+        if($PSBoundParameters.ContainsKey('Default')) { $parameters['default'] = $Default }
+        if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
+        if($PSBoundParameters.ContainsKey('Digest')) { $parameters['digest'] = $Digest }
+        if($PSBoundParameters.ContainsKey('Domain')) { $parameters['domain'] = $Domain }
+        if($PSBoundParameters.ContainsKey('Filter')) { $parameters['filter'] = $Filter }
+        if($PSBoundParameters.ContainsKey('GroupClasses')) { $parameters['group_classes'] = $GroupClasses }
+        if($PSBoundParameters.ContainsKey('GroupDn')) { $parameters['group_dn'] = $GroupDn }
+        if($PSBoundParameters.ContainsKey('GroupFilter')) { $parameters['group_filter'] = $GroupFilter }
+        if($PSBoundParameters.ContainsKey('GroupNameAttr')) { $parameters['group_name_attr'] = $GroupNameAttr }
+        if($PSBoundParameters.ContainsKey('GroupsAutocreate')) { $parameters['groups-autocreate'] = $GroupsAutocreate }
+        if($PSBoundParameters.ContainsKey('GroupsClaim')) { $parameters['groups-claim'] = $GroupsClaim }
+        if($PSBoundParameters.ContainsKey('GroupsOverwrite')) { $parameters['groups-overwrite'] = $GroupsOverwrite }
+        if($PSBoundParameters.ContainsKey('IssuerUrl')) { $parameters['issuer-url'] = $IssuerUrl }
+        if($PSBoundParameters.ContainsKey('Mode')) { $parameters['mode'] = $Mode }
+        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
+        if($PSBoundParameters.ContainsKey('Port')) { $parameters['port'] = $Port }
+        if($PSBoundParameters.ContainsKey('Prompt')) { $parameters['prompt'] = $Prompt }
+        if($PSBoundParameters.ContainsKey('QueryUserinfo')) { $parameters['query-userinfo'] = $QueryUserinfo }
+        if($PSBoundParameters.ContainsKey('Scopes')) { $parameters['scopes'] = $Scopes }
+        if($PSBoundParameters.ContainsKey('Secure')) { $parameters['secure'] = $Secure }
+        if($PSBoundParameters.ContainsKey('Server1')) { $parameters['server1'] = $Server1 }
+        if($PSBoundParameters.ContainsKey('Server2')) { $parameters['server2'] = $Server2 }
+        if($PSBoundParameters.ContainsKey('Sslversion')) { $parameters['sslversion'] = $Sslversion }
+        if($PSBoundParameters.ContainsKey('SyncDefaultsOptions')) { $parameters['sync-defaults-options'] = $SyncDefaultsOptions }
+        if($PSBoundParameters.ContainsKey('SyncAttributes')) { $parameters['sync_attributes'] = $SyncAttributes }
+        if($PSBoundParameters.ContainsKey('Tfa')) { $parameters['tfa'] = $Tfa }
+        if($PSBoundParameters.ContainsKey('UserAttr')) { $parameters['user_attr'] = $UserAttr }
+        if($PSBoundParameters.ContainsKey('UserClasses')) { $parameters['user_classes'] = $UserClasses }
+        if($PSBoundParameters.ContainsKey('Verify')) { $parameters['verify'] = $Verify }
+
+        if ($PSCmdlet.ShouldProcess("/access/domains/$Realm", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/domains/$Realm" -Parameters $parameters }
+    }
+}
+
+function New-PveAccessDomainsSync
+{
+<#
+.DESCRIPTION
+Syncs users and/or groups from the configured LDAP to user.cfg. NOTE: Synced groups will have the name 'name-$realm', so make sure those groups do not exist to prevent overwriting.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER DryRun
+If set, does not write anything.
+.PARAMETER EnableNew
+Enable newly synced users immediately.
+.PARAMETER Full
+DEPRECATED: use 'remove-vanished' instead. If set, uses the LDAP Directory as source of truth, deleting users or groups not returned from the sync and removing all locally modified properties of synced users. If not set, only syncs information which is present in the synced data, and does not delete or modify anything else.
+.PARAMETER Purge
+DEPRECATED: use 'remove-vanished' instead. Remove ACLs for users or groups which were removed from the config during a sync.
+.PARAMETER Realm
+Authentication domain ID
+.PARAMETER RemoveVanished
+A semicolon-separated list of things to remove when they or the user vanishes during a sync. The following values are possible: 'entry' removes the user/group when not returned from the sync. 'properties' removes the set properties on existing user/group that do not appear in the source (even custom ones). 'acl' removes acls when the user/group is not returned from the sync. Instead of a list it also can be 'none' (the default).
+.PARAMETER Scope
+Select what to sync. Enum: users,groups,both
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$DryRun,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$EnableNew,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Full,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Purge,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Realm,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$RemoveVanished,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('users','groups','both')]
+        [string]$Scope
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('DryRun')) { $parameters['dry-run'] = $DryRun }
+        if($PSBoundParameters.ContainsKey('EnableNew')) { $parameters['enable-new'] = $EnableNew }
+        if($PSBoundParameters.ContainsKey('Full')) { $parameters['full'] = $Full }
+        if($PSBoundParameters.ContainsKey('Purge')) { $parameters['purge'] = $Purge }
+        if($PSBoundParameters.ContainsKey('RemoveVanished')) { $parameters['remove-vanished'] = $RemoveVanished }
+        if($PSBoundParameters.ContainsKey('Scope')) { $parameters['scope'] = $Scope }
+
+        if ($PSCmdlet.ShouldProcess("/access/domains/$Realm/sync", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/domains/$Realm/sync" -Parameters $parameters }
+    }
+}
+
+function Get-PveAccessOpenid
+{
+<#
+.DESCRIPTION
+Directory index.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/openid"
+    }
+}
+
+function New-PveAccessOpenidAuthUrl
+{
+<#
+.DESCRIPTION
+Get the OpenId Authorization Url for the specified realm.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Realm
+Authentication domain ID
+.PARAMETER RedirectUrl
+Redirection Url. The client should set this to the used server url (location.origin).
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Realm,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$RedirectUrl
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Realm')) { $parameters['realm'] = $Realm }
+        if($PSBoundParameters.ContainsKey('RedirectUrl')) { $parameters['redirect-url'] = $RedirectUrl }
+
+        if ($PSCmdlet.ShouldProcess("/access/openid/auth-url", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/openid/auth-url" -Parameters $parameters }
+    }
+}
+
+function New-PveAccessOpenidLogin
+{
+<#
+.DESCRIPTION
+Verify OpenID authorization code and create a ticket.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Code
+OpenId authorization code.
+.PARAMETER RedirectUrl
+Redirection Url. The client should set this to the used server url (location.origin).
+.PARAMETER State
+OpenId state.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Code,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$RedirectUrl,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$State
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Code')) { $parameters['code'] = $Code }
+        if($PSBoundParameters.ContainsKey('RedirectUrl')) { $parameters['redirect-url'] = $RedirectUrl }
+        if($PSBoundParameters.ContainsKey('State')) { $parameters['state'] = $State }
+
+        if ($PSCmdlet.ShouldProcess("/access/openid/login", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/openid/login" -Parameters $parameters }
+    }
+}
+
+function Get-PveAccessTfa
+{
+<#
+.DESCRIPTION
+List TFA configurations of users.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/tfa"
+    }
+}
+
+function Get-PveAccessTfaIdx
+{
+<#
+.DESCRIPTION
+List TFA configurations of users.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/tfa/$Userid"
+    }
+}
+
+function New-PveAccessTfa
+{
+<#
+.DESCRIPTION
+Add a TFA entry for a user.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Challenge
+When responding to a u2f challenge: the original challenge string
+.PARAMETER Description
+A description to distinguish multiple entries from one another
+.PARAMETER Password
+The current password of the user performing the change.
+.PARAMETER Totp
+A totp URI.
+.PARAMETER Type
+TFA Entry Type. Enum: totp,u2f,webauthn,recovery,yubico
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.PARAMETER Value
+The current value for the provided totp URI, or a Webauthn/U2F challenge response
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Challenge,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Description,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [SecureString]$Password,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Totp,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [ValidateNotNullOrEmpty()][ValidateSet('totp','u2f','webauthn','recovery','yubico')]
+        [string]$Type,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Value
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Challenge')) { $parameters['challenge'] = $Challenge }
+        if($PSBoundParameters.ContainsKey('Description')) { $parameters['description'] = $Description }
+        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
+        if($PSBoundParameters.ContainsKey('Totp')) { $parameters['totp'] = $Totp }
+        if($PSBoundParameters.ContainsKey('Type')) { $parameters['type'] = $Type }
+        if($PSBoundParameters.ContainsKey('Value')) { $parameters['value'] = $Value }
+
+        if ($PSCmdlet.ShouldProcess("/access/tfa/$Userid", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/tfa/$Userid" -Parameters $parameters }
+    }
+}
+
+function Remove-PveAccessTfa
+{
+<#
+.DESCRIPTION
+Delete a TFA entry by ID.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Id
+A TFA entry id.
+.PARAMETER Password
+The current password of the user performing the change.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Id,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [SecureString]$Password,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
+
+        if ($PSCmdlet.ShouldProcess("/access/tfa/$Userid/$Id", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/access/tfa/$Userid/$Id" -Parameters $parameters }
+    }
+}
+
+function Get-PveAccessTfaIdx1
+{
+<#
+.DESCRIPTION
+Fetch a requested TFA entry if present.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Id
+A TFA entry id.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Id,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/tfa/$Userid/$Id"
+    }
+}
+
+function Set-PveAccessTfa
+{
+<#
+.DESCRIPTION
+Add a TFA entry for a user.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Description
+A description to distinguish multiple entries from one another
+.PARAMETER Enable
+Whether the entry should be enabled for login.
+.PARAMETER Id
+A TFA entry id.
+.PARAMETER Password
+The current password of the user performing the change.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Description,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Enable,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Id,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [SecureString]$Password,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Description')) { $parameters['description'] = $Description }
+        if($PSBoundParameters.ContainsKey('Enable')) { $parameters['enable'] = $Enable }
+        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
+
+        if ($PSCmdlet.ShouldProcess("/access/tfa/$Userid/$Id", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/tfa/$Userid/$Id" -Parameters $parameters }
+    }
+}
+
+function Get-PveAccessTicket
+{
+<#
+.DESCRIPTION
+Dummy. Useful for formatters which want to provide a login page.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/ticket"
+    }
+}
+
+function New-PveAccessTicket
+{
+<#
+.DESCRIPTION
+Create or verify authentication ticket.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER NewFormat
+This parameter is now ignored and assumed to be 1.
+.PARAMETER Otp
+One-time password for Two-factor authentication.
+.PARAMETER Password
+The secret password. This can also be a valid ticket.
+.PARAMETER Path
+Verify ticket, and check if user have access 'privs' on 'path'
+.PARAMETER Privs
+Verify ticket, and check if user have access 'privs' on 'path'
+.PARAMETER Realm
+You can optionally pass the realm using this parameter. Normally the realm is simply added to the username <username>@<realm>.
+.PARAMETER TfaChallenge
+The signed TFA challenge string the user wants to respond to.
+.PARAMETER Username
+User name
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$NewFormat,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Otp,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [SecureString]$Password,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Path,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Privs,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Realm,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$TfaChallenge,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Username
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('NewFormat')) { $parameters['new-format'] = $NewFormat }
+        if($PSBoundParameters.ContainsKey('Otp')) { $parameters['otp'] = $Otp }
+        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
+        if($PSBoundParameters.ContainsKey('Path')) { $parameters['path'] = $Path }
+        if($PSBoundParameters.ContainsKey('Privs')) { $parameters['privs'] = $Privs }
+        if($PSBoundParameters.ContainsKey('Realm')) { $parameters['realm'] = $Realm }
+        if($PSBoundParameters.ContainsKey('TfaChallenge')) { $parameters['tfa-challenge'] = $TfaChallenge }
+        if($PSBoundParameters.ContainsKey('Username')) { $parameters['username'] = $Username }
+
+        if ($PSCmdlet.ShouldProcess("/access/ticket", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/ticket" -Parameters $parameters }
+    }
+}
+
+function New-PveAccessVncticket
+{
+<#
+.DESCRIPTION
+verify VNC authentication ticket.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Authid
+UserId or token
+.PARAMETER Path
+Verify ticket, and check if user have access 'privs' on 'path'
+.PARAMETER Port
+Verify that the ticket is valid for this port.
+.PARAMETER Privs
+Verify ticket, and check if user have access 'privs' on 'path'
+.PARAMETER Vncticket
+The VNC ticket.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Authid,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Path,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Port,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Privs,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Vncticket
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Authid')) { $parameters['authid'] = $Authid }
+        if($PSBoundParameters.ContainsKey('Path')) { $parameters['path'] = $Path }
+        if($PSBoundParameters.ContainsKey('Port')) { $parameters['port'] = $Port }
+        if($PSBoundParameters.ContainsKey('Privs')) { $parameters['privs'] = $Privs }
+        if($PSBoundParameters.ContainsKey('Vncticket')) { $parameters['vncticket'] = $Vncticket }
+
+        if ($PSCmdlet.ShouldProcess("/access/vncticket", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/vncticket" -Parameters $parameters }
+    }
+}
+
+function Set-PveAccessPassword
+{
+<#
+.DESCRIPTION
+Change user password.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER ConfirmationPassword
+The current password of the user performing the change.
+.PARAMETER Password
+The new password.
+.PARAMETER Userid
+Full User ID, in the `name@realm` format.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [SecureString]$ConfirmationPassword,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [SecureString]$Password,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('ConfirmationPassword')) { $parameters['confirmation-password'] = (ConvertFrom-SecureString -SecureString $ConfirmationPassword -AsPlainText) }
+        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
+        if($PSBoundParameters.ContainsKey('Userid')) { $parameters['userid'] = $Userid }
+
+        if ($PSCmdlet.ShouldProcess("/access/password", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/password" -Parameters $parameters }
+    }
+}
+
+function Get-PveAccessPermissions
+{
+<#
+.DESCRIPTION
+Retrieve effective permissions of given user/token.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Path
+Only dump this specific path, not the whole tree.
+.PARAMETER Userid
+User ID or full API token ID
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Path,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Userid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Path')) { $parameters['path'] = $Path }
+        if($PSBoundParameters.ContainsKey('Userid')) { $parameters['userid'] = $Userid }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/permissions" -Parameters $parameters
+    }
+}
+
 function Get-PveCluster
 {
 <#
@@ -1513,6 +3724,8 @@ Rate limit in mbps (megabytes per second) as floating point number.
 Mark the replication job for removal. The job will remove all local replication snapshots. When set to 'full', it also tries to remove replicated volumes on the target. The job then removes itself from the configuration file. Enum: local,full
 .PARAMETER Schedule
 Storage replication schedule. The format is a subset of `systemd` calendar events.
+.PARAMETER SkipFreezeFs
+Whether to skip freezing and thawing the guest's filesystems for consistency during replication.
 .PARAMETER Source
 For internal use, to detect if the guest was stolen.
 .PARAMETER Target
@@ -1548,6 +3761,9 @@ PveResponse. Return response.
         [string]$Schedule,
 
         [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$SkipFreezeFs,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Source,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
@@ -1566,6 +3782,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Rate')) { $parameters['rate'] = $Rate }
         if($PSBoundParameters.ContainsKey('RemoveJob')) { $parameters['remove_job'] = $RemoveJob }
         if($PSBoundParameters.ContainsKey('Schedule')) { $parameters['schedule'] = $Schedule }
+        if($PSBoundParameters.ContainsKey('SkipFreezeFs')) { $parameters['skip-freeze-fs'] = $SkipFreezeFs }
         if($PSBoundParameters.ContainsKey('Source')) { $parameters['source'] = $Source }
         if($PSBoundParameters.ContainsKey('Target')) { $parameters['target'] = $Target }
         if($PSBoundParameters.ContainsKey('Type')) { $parameters['type'] = $Type }
@@ -1665,6 +3882,8 @@ Rate limit in mbps (megabytes per second) as floating point number.
 Mark the replication job for removal. The job will remove all local replication snapshots. When set to 'full', it also tries to remove replicated volumes on the target. The job then removes itself from the configuration file. Enum: local,full
 .PARAMETER Schedule
 Storage replication schedule. The format is a subset of `systemd` calendar events.
+.PARAMETER SkipFreezeFs
+Whether to skip freezing and thawing the guest's filesystems for consistency during replication.
 .PARAMETER Source
 For internal use, to detect if the guest was stolen.
 .OUTPUTS
@@ -1702,6 +3921,9 @@ PveResponse. Return response.
         [string]$Schedule,
 
         [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$SkipFreezeFs,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Source
     )
 
@@ -1714,6 +3936,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Rate')) { $parameters['rate'] = $Rate }
         if($PSBoundParameters.ContainsKey('RemoveJob')) { $parameters['remove_job'] = $RemoveJob }
         if($PSBoundParameters.ContainsKey('Schedule')) { $parameters['schedule'] = $Schedule }
+        if($PSBoundParameters.ContainsKey('SkipFreezeFs')) { $parameters['skip-freeze-fs'] = $SkipFreezeFs }
         if($PSBoundParameters.ContainsKey('Source')) { $parameters['source'] = $Source }
 
         if ($PSCmdlet.ShouldProcess("/cluster/replication/$Id", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/cluster/replication/$Id" -Parameters $parameters }
@@ -3313,6 +5536,8 @@ Ticket data connection.
 Comment
 .PARAMETER Disable
 Disable this matcher
+.PARAMETER Expression
+Match expression as inline JSON. This option is mutually exclusive with the following options: match-field, match-calendar, match-severity, invert-match and mode. All of these can be represented as (sub)-expressions of this expression
 .PARAMETER InvertMatch
 Invert match of the whole matcher
 .PARAMETER MatchCalendar
@@ -3343,6 +5568,9 @@ PveResponse. Return response.
         [bool]$Disable,
 
         [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Expression,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
         [bool]$InvertMatch,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -3369,6 +5597,7 @@ PveResponse. Return response.
         $parameters = @{}
         if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
         if($PSBoundParameters.ContainsKey('Disable')) { $parameters['disable'] = $Disable }
+        if($PSBoundParameters.ContainsKey('Expression')) { $parameters['expression'] = $Expression }
         if($PSBoundParameters.ContainsKey('InvertMatch')) { $parameters['invert-match'] = $InvertMatch }
         if($PSBoundParameters.ContainsKey('MatchCalendar')) { $parameters['match-calendar'] = $MatchCalendar }
         if($PSBoundParameters.ContainsKey('MatchField')) { $parameters['match-field'] = $MatchField }
@@ -3415,6 +5644,8 @@ function Get-PveClusterNotificationsMatchersIdx
 Return a specific matcher
 .PARAMETER PveTicket
 Ticket data connection.
+.PARAMETER MigrateToExpression
+Automatically translate existing 'match-*', 'invert-match' and 'mode' to an equivalent matching 'expression'.
 .PARAMETER Name
 --
 .OUTPUTS
@@ -3426,12 +5657,18 @@ PveResponse. Return response.
         [Parameter(ValueFromPipelineByPropertyName)]
         [PveTicket]$PveTicket,
 
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$MigrateToExpression,
+
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
         [string]$Name
     )
 
     process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/cluster/notifications/matchers/$Name"
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('MigrateToExpression')) { $parameters['migrate-to-expression'] = $MigrateToExpression }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/cluster/notifications/matchers/$Name" -Parameters $parameters
     }
 }
 
@@ -3450,6 +5687,8 @@ A list of settings you want to delete.
 Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
 .PARAMETER Disable
 Disable this matcher
+.PARAMETER Expression
+Match expression as inline JSON. This option is mutually exclusive with the following options: match-field, match-calendar, match-severity, invert-match and mode. All of these can be represented as (sub)-expressions of this expression
 .PARAMETER InvertMatch
 Invert match of the whole matcher
 .PARAMETER MatchCalendar
@@ -3486,6 +5725,9 @@ PveResponse. Return response.
         [bool]$Disable,
 
         [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Expression,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
         [bool]$InvertMatch,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -3514,6 +5756,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
         if($PSBoundParameters.ContainsKey('Digest')) { $parameters['digest'] = $Digest }
         if($PSBoundParameters.ContainsKey('Disable')) { $parameters['disable'] = $Disable }
+        if($PSBoundParameters.ContainsKey('Expression')) { $parameters['expression'] = $Expression }
         if($PSBoundParameters.ContainsKey('InvertMatch')) { $parameters['invert-match'] = $InvertMatch }
         if($PSBoundParameters.ContainsKey('MatchCalendar')) { $parameters['match-calendar'] = $MatchCalendar }
         if($PSBoundParameters.ContainsKey('MatchField')) { $parameters['match-field'] = $MatchField }
@@ -3629,7 +5872,7 @@ Maximum input value for the basic CPUID leaves the guest can query - that is the
 .PARAMETER PhysBits
 The physical memory address bits that are reported to the guest OS. Should be smaller or equal to the host's. Set to 'host' to use value from host CPU, but note that doing so will break live migration to CPUs with other values.
 .PARAMETER ReportedModel
-CPU model and vendor to report to the guest. Must be a QEMU/KVM supported model. Only valid for custom CPU model definitions, default models will always report themselves to the guest OS. Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Westmere,Westmere-IBRS
+CPU model and vendor to report to the guest. Must be a QEMU/KVM supported model. Only valid for custom CPU model definitions, default models will always report themselves to the guest OS. Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,Cascadelake-Server-v6,Cascadelake-Server-v7,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,ClearwaterForest-v4,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,DiamondRapids-v2,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-Genoa-v3,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Milan-v4,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-Turin-v2,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,GraniteRapids-v6,GraniteRapids-v7,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,Icelake-Server-v8,Icelake-Server-v9,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SapphireRapids-v7,SapphireRapids-v8,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,SierraForest-v6,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Skylake-Server-v6,Westmere,Westmere-IBRS
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -3661,7 +5904,7 @@ PveResponse. Return response.
         [string]$PhysBits,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('486','a64fx','athlon','Broadwell','Broadwell-IBRS','Broadwell-noTSX','Broadwell-noTSX-IBRS','Cascadelake-Server','Cascadelake-Server-noTSX','Cascadelake-Server-v2','Cascadelake-Server-v4','Cascadelake-Server-v5','ClearwaterForest','ClearwaterForest-v2','ClearwaterForest-v3','Conroe','Cooperlake','Cooperlake-v2','core2duo','coreduo','cortex-a35','cortex-a53','cortex-a55','cortex-a57','cortex-a710','cortex-a72','cortex-a76','cortex-a78ae','DiamondRapids','EPYC','EPYC-Genoa','EPYC-Genoa-v2','EPYC-IBPB','EPYC-Milan','EPYC-Milan-v2','EPYC-Milan-v3','EPYC-Rome','EPYC-Rome-v2','EPYC-Rome-v3','EPYC-Rome-v4','EPYC-Rome-v5','EPYC-Turin','EPYC-v3','EPYC-v4','EPYC-v5','GraniteRapids','GraniteRapids-v2','GraniteRapids-v3','GraniteRapids-v4','GraniteRapids-v5','Haswell','Haswell-IBRS','Haswell-noTSX','Haswell-noTSX-IBRS','host','Icelake-Client','Icelake-Client-noTSX','Icelake-Server','Icelake-Server-noTSX','Icelake-Server-v3','Icelake-Server-v4','Icelake-Server-v5','Icelake-Server-v6','Icelake-Server-v7','IvyBridge','IvyBridge-IBRS','KnightsMill','kvm32','kvm64','max','Nehalem','Nehalem-IBRS','neoverse-n1','neoverse-n2','neoverse-v1','Opteron_G1','Opteron_G2','Opteron_G3','Opteron_G4','Opteron_G5','Penryn','pentium','pentium2','pentium3','phenom','qemu32','qemu64','SandyBridge','SandyBridge-IBRS','SapphireRapids','SapphireRapids-v2','SapphireRapids-v3','SapphireRapids-v4','SapphireRapids-v5','SapphireRapids-v6','SierraForest','SierraForest-v2','SierraForest-v3','SierraForest-v4','SierraForest-v5','Skylake-Client','Skylake-Client-IBRS','Skylake-Client-noTSX-IBRS','Skylake-Client-v4','Skylake-Server','Skylake-Server-IBRS','Skylake-Server-noTSX-IBRS','Skylake-Server-v4','Skylake-Server-v5','Westmere','Westmere-IBRS')]
+        [ValidateNotNullOrEmpty()][ValidateSet('486','a64fx','athlon','Broadwell','Broadwell-IBRS','Broadwell-noTSX','Broadwell-noTSX-IBRS','Cascadelake-Server','Cascadelake-Server-noTSX','Cascadelake-Server-v2','Cascadelake-Server-v4','Cascadelake-Server-v5','Cascadelake-Server-v6','Cascadelake-Server-v7','ClearwaterForest','ClearwaterForest-v2','ClearwaterForest-v3','ClearwaterForest-v4','Conroe','Cooperlake','Cooperlake-v2','core2duo','coreduo','cortex-a35','cortex-a53','cortex-a55','cortex-a57','cortex-a710','cortex-a72','cortex-a76','cortex-a78ae','DiamondRapids','DiamondRapids-v2','EPYC','EPYC-Genoa','EPYC-Genoa-v2','EPYC-Genoa-v3','EPYC-IBPB','EPYC-Milan','EPYC-Milan-v2','EPYC-Milan-v3','EPYC-Milan-v4','EPYC-Rome','EPYC-Rome-v2','EPYC-Rome-v3','EPYC-Rome-v4','EPYC-Rome-v5','EPYC-Turin','EPYC-Turin-v2','EPYC-v3','EPYC-v4','EPYC-v5','GraniteRapids','GraniteRapids-v2','GraniteRapids-v3','GraniteRapids-v4','GraniteRapids-v5','GraniteRapids-v6','GraniteRapids-v7','Haswell','Haswell-IBRS','Haswell-noTSX','Haswell-noTSX-IBRS','host','Icelake-Client','Icelake-Client-noTSX','Icelake-Server','Icelake-Server-noTSX','Icelake-Server-v3','Icelake-Server-v4','Icelake-Server-v5','Icelake-Server-v6','Icelake-Server-v7','Icelake-Server-v8','Icelake-Server-v9','IvyBridge','IvyBridge-IBRS','KnightsMill','kvm32','kvm64','max','Nehalem','Nehalem-IBRS','neoverse-n1','neoverse-n2','neoverse-v1','Opteron_G1','Opteron_G2','Opteron_G3','Opteron_G4','Opteron_G5','Penryn','pentium','pentium2','pentium3','phenom','qemu32','qemu64','SandyBridge','SandyBridge-IBRS','SapphireRapids','SapphireRapids-v2','SapphireRapids-v3','SapphireRapids-v4','SapphireRapids-v5','SapphireRapids-v6','SapphireRapids-v7','SapphireRapids-v8','SierraForest','SierraForest-v2','SierraForest-v3','SierraForest-v4','SierraForest-v5','SierraForest-v6','Skylake-Client','Skylake-Client-IBRS','Skylake-Client-noTSX-IBRS','Skylake-Client-v4','Skylake-Server','Skylake-Server-IBRS','Skylake-Server-noTSX-IBRS','Skylake-Server-v4','Skylake-Server-v5','Skylake-Server-v6','Westmere','Westmere-IBRS')]
         [string]$ReportedModel
     )
 
@@ -3760,7 +6003,7 @@ Maximum input value for the basic CPUID leaves the guest can query - that is the
 .PARAMETER PhysBits
 The physical memory address bits that are reported to the guest OS. Should be smaller or equal to the host's. Set to 'host' to use value from host CPU, but note that doing so will break live migration to CPUs with other values.
 .PARAMETER ReportedModel
-CPU model and vendor to report to the guest. Must be a QEMU/KVM supported model. Only valid for custom CPU model definitions, default models will always report themselves to the guest OS. Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Westmere,Westmere-IBRS
+CPU model and vendor to report to the guest. Must be a QEMU/KVM supported model. Only valid for custom CPU model definitions, default models will always report themselves to the guest OS. Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,Cascadelake-Server-v6,Cascadelake-Server-v7,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,ClearwaterForest-v4,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,DiamondRapids-v2,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-Genoa-v3,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Milan-v4,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-Turin-v2,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,GraniteRapids-v6,GraniteRapids-v7,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,Icelake-Server-v8,Icelake-Server-v9,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SapphireRapids-v7,SapphireRapids-v8,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,SierraForest-v6,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Skylake-Server-v6,Westmere,Westmere-IBRS
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -3798,7 +6041,7 @@ PveResponse. Return response.
         [string]$PhysBits,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('486','a64fx','athlon','Broadwell','Broadwell-IBRS','Broadwell-noTSX','Broadwell-noTSX-IBRS','Cascadelake-Server','Cascadelake-Server-noTSX','Cascadelake-Server-v2','Cascadelake-Server-v4','Cascadelake-Server-v5','ClearwaterForest','ClearwaterForest-v2','ClearwaterForest-v3','Conroe','Cooperlake','Cooperlake-v2','core2duo','coreduo','cortex-a35','cortex-a53','cortex-a55','cortex-a57','cortex-a710','cortex-a72','cortex-a76','cortex-a78ae','DiamondRapids','EPYC','EPYC-Genoa','EPYC-Genoa-v2','EPYC-IBPB','EPYC-Milan','EPYC-Milan-v2','EPYC-Milan-v3','EPYC-Rome','EPYC-Rome-v2','EPYC-Rome-v3','EPYC-Rome-v4','EPYC-Rome-v5','EPYC-Turin','EPYC-v3','EPYC-v4','EPYC-v5','GraniteRapids','GraniteRapids-v2','GraniteRapids-v3','GraniteRapids-v4','GraniteRapids-v5','Haswell','Haswell-IBRS','Haswell-noTSX','Haswell-noTSX-IBRS','host','Icelake-Client','Icelake-Client-noTSX','Icelake-Server','Icelake-Server-noTSX','Icelake-Server-v3','Icelake-Server-v4','Icelake-Server-v5','Icelake-Server-v6','Icelake-Server-v7','IvyBridge','IvyBridge-IBRS','KnightsMill','kvm32','kvm64','max','Nehalem','Nehalem-IBRS','neoverse-n1','neoverse-n2','neoverse-v1','Opteron_G1','Opteron_G2','Opteron_G3','Opteron_G4','Opteron_G5','Penryn','pentium','pentium2','pentium3','phenom','qemu32','qemu64','SandyBridge','SandyBridge-IBRS','SapphireRapids','SapphireRapids-v2','SapphireRapids-v3','SapphireRapids-v4','SapphireRapids-v5','SapphireRapids-v6','SierraForest','SierraForest-v2','SierraForest-v3','SierraForest-v4','SierraForest-v5','Skylake-Client','Skylake-Client-IBRS','Skylake-Client-noTSX-IBRS','Skylake-Client-v4','Skylake-Server','Skylake-Server-IBRS','Skylake-Server-noTSX-IBRS','Skylake-Server-v4','Skylake-Server-v5','Westmere','Westmere-IBRS')]
+        [ValidateSet('486','a64fx','athlon','Broadwell','Broadwell-IBRS','Broadwell-noTSX','Broadwell-noTSX-IBRS','Cascadelake-Server','Cascadelake-Server-noTSX','Cascadelake-Server-v2','Cascadelake-Server-v4','Cascadelake-Server-v5','Cascadelake-Server-v6','Cascadelake-Server-v7','ClearwaterForest','ClearwaterForest-v2','ClearwaterForest-v3','ClearwaterForest-v4','Conroe','Cooperlake','Cooperlake-v2','core2duo','coreduo','cortex-a35','cortex-a53','cortex-a55','cortex-a57','cortex-a710','cortex-a72','cortex-a76','cortex-a78ae','DiamondRapids','DiamondRapids-v2','EPYC','EPYC-Genoa','EPYC-Genoa-v2','EPYC-Genoa-v3','EPYC-IBPB','EPYC-Milan','EPYC-Milan-v2','EPYC-Milan-v3','EPYC-Milan-v4','EPYC-Rome','EPYC-Rome-v2','EPYC-Rome-v3','EPYC-Rome-v4','EPYC-Rome-v5','EPYC-Turin','EPYC-Turin-v2','EPYC-v3','EPYC-v4','EPYC-v5','GraniteRapids','GraniteRapids-v2','GraniteRapids-v3','GraniteRapids-v4','GraniteRapids-v5','GraniteRapids-v6','GraniteRapids-v7','Haswell','Haswell-IBRS','Haswell-noTSX','Haswell-noTSX-IBRS','host','Icelake-Client','Icelake-Client-noTSX','Icelake-Server','Icelake-Server-noTSX','Icelake-Server-v3','Icelake-Server-v4','Icelake-Server-v5','Icelake-Server-v6','Icelake-Server-v7','Icelake-Server-v8','Icelake-Server-v9','IvyBridge','IvyBridge-IBRS','KnightsMill','kvm32','kvm64','max','Nehalem','Nehalem-IBRS','neoverse-n1','neoverse-n2','neoverse-v1','Opteron_G1','Opteron_G2','Opteron_G3','Opteron_G4','Opteron_G5','Penryn','pentium','pentium2','pentium3','phenom','qemu32','qemu64','SandyBridge','SandyBridge-IBRS','SapphireRapids','SapphireRapids-v2','SapphireRapids-v3','SapphireRapids-v4','SapphireRapids-v5','SapphireRapids-v6','SapphireRapids-v7','SapphireRapids-v8','SierraForest','SierraForest-v2','SierraForest-v3','SierraForest-v4','SierraForest-v5','SierraForest-v6','Skylake-Client','Skylake-Client-IBRS','Skylake-Client-noTSX-IBRS','Skylake-Client-v4','Skylake-Server','Skylake-Server-IBRS','Skylake-Server-noTSX-IBRS','Skylake-Server-v4','Skylake-Server-v5','Skylake-Server-v6','Westmere','Westmere-IBRS')]
         [string]$ReportedModel
     )
 
@@ -5426,7 +7669,7 @@ PveResponse. Return response.
         [Parameter(ValueFromPipelineByPropertyName)]
         [PveTicket]$PveTicket,
 
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Cidr,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -5667,9 +7910,9 @@ Backup mode. Enum: snapshot,suspend,stop
 .PARAMETER Node
 Only run if executed on this node.
 .PARAMETER NotesTemplate
-Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
+Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, {{uid}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
 .PARAMETER NotificationMode
-Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not. Enum: auto,legacy-sendmail,notification-system
+Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not. If set to 'none', no notification will be sent. Enum: auto,legacy-sendmail,notification-system,none
 .PARAMETER PbsChangeDetectionMode
 PBS mode used to detect file changes and switch encoding format for container backups. Enum: legacy,data,metadata
 .PARAMETER Performance
@@ -5775,7 +8018,7 @@ PveResponse. Return response.
         [string]$NotesTemplate,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('auto','legacy-sendmail','notification-system')]
+        [ValidateSet('auto','legacy-sendmail','notification-system','none')]
         [string]$NotificationMode,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -5980,9 +8223,9 @@ Backup mode. Enum: snapshot,suspend,stop
 .PARAMETER Node
 Only run if executed on this node.
 .PARAMETER NotesTemplate
-Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
+Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, {{uid}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
 .PARAMETER NotificationMode
-Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not. Enum: auto,legacy-sendmail,notification-system
+Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not. If set to 'none', no notification will be sent. Enum: auto,legacy-sendmail,notification-system,none
 .PARAMETER PbsChangeDetectionMode
 PBS mode used to detect file changes and switch encoding format for container backups. Enum: legacy,data,metadata
 .PARAMETER Performance
@@ -6091,7 +8334,7 @@ PveResponse. Return response.
         [string]$NotesTemplate,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('auto','legacy-sendmail','notification-system')]
+        [ValidateSet('auto','legacy-sendmail','notification-system','none')]
         [string]$NotificationMode,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -6555,10 +8798,16 @@ function New-PveClusterHaResourcesMigrate
 Request resource migration (online) to another node.
 .PARAMETER PveTicket
 Ticket data connection.
+.PARAMETER ResourceType
+The resource type. Automatically determined from the service ID. Enum: ct,vm
 .PARAMETER Node
 Target node.
 .PARAMETER Sid
 HA resource ID. This consists of a resource type followed by a resource specific name, separated with colon (example: vm:100 / ct:100). For virtual machines and containers, you can simply use the VM or CT id as a shortcut (example: 100).
+.PARAMETER SkipConfigCheck
+For intra-cluster migration. Skip checking if the configuration can be parsed successfully by the target. Using this flag can lead to dropped or ignored configuration options if the target is too old to parse them.
+.PARAMETER WithConntrackState
+Whether to migrate conntrack entries for running VMs.
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -6569,15 +8818,28 @@ PveResponse. Return response.
         [PveTicket]$PveTicket,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [ValidateNotNullOrEmpty()][ValidateSet('ct','vm')]
+        [string]$ResourceType,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
         [string]$Node,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Sid
+        [string]$Sid,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$SkipConfigCheck,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$WithConntrackState
     )
 
     process {
         $parameters = @{}
+        if($PSBoundParameters.ContainsKey('ResourceType')) { $parameters['resource-type'] = $ResourceType }
         if($PSBoundParameters.ContainsKey('Node')) { $parameters['node'] = $Node }
+        if($PSBoundParameters.ContainsKey('SkipConfigCheck')) { $parameters['skip-config-check'] = $SkipConfigCheck }
+        if($PSBoundParameters.ContainsKey('WithConntrackState')) { $parameters['with-conntrack-state'] = $WithConntrackState }
 
         if ($PSCmdlet.ShouldProcess("/cluster/ha/resources/$Sid/migrate", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/cluster/ha/resources/$Sid/migrate" -Parameters $parameters }
     }
@@ -7250,7 +9512,7 @@ Add ACME plugin configuration.
 .PARAMETER PveTicket
 Ticket data connection.
 .PARAMETER Api
-API plugin name Enum: 1984hosting,acmedns,acmeproxy,active24,ad,ali,alviy,anx,artfiles,arvan,aurora,autodns,aws,azion,azure,beget,bookmyname,bunny,cf,clouddns,cloudns,cn,conoha,constellix,cpanel,curanet,cyon,da,ddnss,desec,df,dgon,dnsexit,dnshome,dnsimple,dnsservices,doapi,domeneshop,dp,dpi,dreamhost,duckdns,durabledns,dyn,dynu,dynv6,easydns,edgecenter,edgedns,euserv,exoscale,fornex,freedns,freemyip,gandi_livedns,gcloud,gcore,gd,geoscaling,googledomains,he,he_ddns,hetzner,hetznercloud,hexonet,hostingde,huaweicloud,infoblox,infomaniak,internetbs,inwx,ionos,ionos_cloud,ipv64,ispconfig,jd,joker,kappernet,kas,kinghost,knot,la,leaseweb,lexicon,limacity,linode,linode_v4,loopia,lua,maradns,me,miab,mijnhost,misaka,myapi,mydevil,mydnsjp,mythic_beasts,namecheap,namecom,namesilo,nanelo,nederhost,neodigit,netcup,netlify,nic,njalla,nm,nsd,nsone,nsupdate,nw,oci,omglol,one,online,openprovider,openprovider_rest,openstack,opnsense,ovh,pdns,pleskxml,pointhq,porkbun,rackcorp,rackspace,rage4,rcode0,regru,scaleway,schlundtech,selectel,selfhost,servercow,simply,spaceship,technitium,tele3,tencent,timeweb,transip,udr,ultra,unoeuro,variomedia,veesp,vercel,vscale,vultr,websupport,west_cn,world4you,yandex360,yc,zilore,zone,zoneedit,zonomi
+API plugin name Enum: 1984hosting,acmedns,acmeproxy,active24,ad,ali,alviy,anx,artfiles,arubabusiness,arvan,aurora,autodns,aws,azion,azure,baidu,beget,bh,bhosted,bookmyname,bunny,calrissia,cdmon,cf,clouddns,cloudns,cn,comlaude,conoha,constellix,cpanel,cpanel_uapi,creoline,curanet,cyon,czechia,da,ddnss,desec,df,dgon,dnsexit,dnshome,dnsimple,dnsmint,dnsservices,doapi,domeneshop,dp,dpi,dreamhost,duckdns,durabledns,dyn,dynu,dynv6,easydns,edgecenter,edgedns,efficientip,eurodns,euserv,exoscale,firestorm,fornex,freedns,freemyip,gandi_livedns,gcloud,gcore,gd,geoscaling,glesys,gname,googledomains,he,he_ddns,hestiacp,hetznercloud,hexonet,hostingde,hostinger,hostup,huaweicloud,hw,infoblox,infoblox_uddi,infomaniak,internetbs,inwx,ionos,ionos_cloud,ipprojects,ipv64,ispconfig,jd,joker,kappernet,kas,kinghost,knot,la,laodc,leaseweb,level27,lexicon,limacity,linode_v4,loopia,lua,maradns,me,mgwm,miab,mijnhost,misaka,muumuu,myapi,mydevil,mydnsjp,myloc,mythic_beasts,namecheap,namecom,namesilo,nanelo,nederhost,neodigit,netcup,netlify,nexdns,nic,njalla,nm,nsd,nsone,nsupdate,nw,oci,omglol,one,online,openprovider,openprovider_rest,openstack,opnsense,opteamax,optidata,opusdns,ovh,pdns,pleskxml,pointhq,porkbun,poweradmin,qc,rackcorp,rackspace,rage4,rcode0,regru,rltx,scaleway,schlundtech,selectel,selfhost,servercow,simply,sitehost,sotoon,spaceship,subreg,technitium,tele3,tencent,timeweb,transip,udr,ultra,unoeuro,variomedia,veesp,vercel,virakcloud,volcengine,vscale,vultr,websupport,wedos,west_cn,world4you,yandex360,yc,zilore,zone,zoneedit,zonomi
 .PARAMETER Data
 DNS plugin data. (base64 encoded)
 .PARAMETER Disable
@@ -7273,7 +9535,7 @@ PveResponse. Return response.
         [PveTicket]$PveTicket,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('1984hosting','acmedns','acmeproxy','active24','ad','ali','alviy','anx','artfiles','arvan','aurora','autodns','aws','azion','azure','beget','bookmyname','bunny','cf','clouddns','cloudns','cn','conoha','constellix','cpanel','curanet','cyon','da','ddnss','desec','df','dgon','dnsexit','dnshome','dnsimple','dnsservices','doapi','domeneshop','dp','dpi','dreamhost','duckdns','durabledns','dyn','dynu','dynv6','easydns','edgecenter','edgedns','euserv','exoscale','fornex','freedns','freemyip','gandi_livedns','gcloud','gcore','gd','geoscaling','googledomains','he','he_ddns','hetzner','hetznercloud','hexonet','hostingde','huaweicloud','infoblox','infomaniak','internetbs','inwx','ionos','ionos_cloud','ipv64','ispconfig','jd','joker','kappernet','kas','kinghost','knot','la','leaseweb','lexicon','limacity','linode','linode_v4','loopia','lua','maradns','me','miab','mijnhost','misaka','myapi','mydevil','mydnsjp','mythic_beasts','namecheap','namecom','namesilo','nanelo','nederhost','neodigit','netcup','netlify','nic','njalla','nm','nsd','nsone','nsupdate','nw','oci','omglol','one','online','openprovider','openprovider_rest','openstack','opnsense','ovh','pdns','pleskxml','pointhq','porkbun','rackcorp','rackspace','rage4','rcode0','regru','scaleway','schlundtech','selectel','selfhost','servercow','simply','spaceship','technitium','tele3','tencent','timeweb','transip','udr','ultra','unoeuro','variomedia','veesp','vercel','vscale','vultr','websupport','west_cn','world4you','yandex360','yc','zilore','zone','zoneedit','zonomi')]
+        [ValidateSet('1984hosting','acmedns','acmeproxy','active24','ad','ali','alviy','anx','artfiles','arubabusiness','arvan','aurora','autodns','aws','azion','azure','baidu','beget','bh','bhosted','bookmyname','bunny','calrissia','cdmon','cf','clouddns','cloudns','cn','comlaude','conoha','constellix','cpanel','cpanel_uapi','creoline','curanet','cyon','czechia','da','ddnss','desec','df','dgon','dnsexit','dnshome','dnsimple','dnsmint','dnsservices','doapi','domeneshop','dp','dpi','dreamhost','duckdns','durabledns','dyn','dynu','dynv6','easydns','edgecenter','edgedns','efficientip','eurodns','euserv','exoscale','firestorm','fornex','freedns','freemyip','gandi_livedns','gcloud','gcore','gd','geoscaling','glesys','gname','googledomains','he','he_ddns','hestiacp','hetznercloud','hexonet','hostingde','hostinger','hostup','huaweicloud','hw','infoblox','infoblox_uddi','infomaniak','internetbs','inwx','ionos','ionos_cloud','ipprojects','ipv64','ispconfig','jd','joker','kappernet','kas','kinghost','knot','la','laodc','leaseweb','level27','lexicon','limacity','linode_v4','loopia','lua','maradns','me','mgwm','miab','mijnhost','misaka','muumuu','myapi','mydevil','mydnsjp','myloc','mythic_beasts','namecheap','namecom','namesilo','nanelo','nederhost','neodigit','netcup','netlify','nexdns','nic','njalla','nm','nsd','nsone','nsupdate','nw','oci','omglol','one','online','openprovider','openprovider_rest','openstack','opnsense','opteamax','optidata','opusdns','ovh','pdns','pleskxml','pointhq','porkbun','poweradmin','qc','rackcorp','rackspace','rage4','rcode0','regru','rltx','scaleway','schlundtech','selectel','selfhost','servercow','simply','sitehost','sotoon','spaceship','subreg','technitium','tele3','tencent','timeweb','transip','udr','ultra','unoeuro','variomedia','veesp','vercel','virakcloud','volcengine','vscale','vultr','websupport','wedos','west_cn','world4you','yandex360','yc','zilore','zone','zoneedit','zonomi')]
         [string]$Api,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -7372,7 +9634,7 @@ Update ACME plugin configuration.
 .PARAMETER PveTicket
 Ticket data connection.
 .PARAMETER Api
-API plugin name Enum: 1984hosting,acmedns,acmeproxy,active24,ad,ali,alviy,anx,artfiles,arvan,aurora,autodns,aws,azion,azure,beget,bookmyname,bunny,cf,clouddns,cloudns,cn,conoha,constellix,cpanel,curanet,cyon,da,ddnss,desec,df,dgon,dnsexit,dnshome,dnsimple,dnsservices,doapi,domeneshop,dp,dpi,dreamhost,duckdns,durabledns,dyn,dynu,dynv6,easydns,edgecenter,edgedns,euserv,exoscale,fornex,freedns,freemyip,gandi_livedns,gcloud,gcore,gd,geoscaling,googledomains,he,he_ddns,hetzner,hetznercloud,hexonet,hostingde,huaweicloud,infoblox,infomaniak,internetbs,inwx,ionos,ionos_cloud,ipv64,ispconfig,jd,joker,kappernet,kas,kinghost,knot,la,leaseweb,lexicon,limacity,linode,linode_v4,loopia,lua,maradns,me,miab,mijnhost,misaka,myapi,mydevil,mydnsjp,mythic_beasts,namecheap,namecom,namesilo,nanelo,nederhost,neodigit,netcup,netlify,nic,njalla,nm,nsd,nsone,nsupdate,nw,oci,omglol,one,online,openprovider,openprovider_rest,openstack,opnsense,ovh,pdns,pleskxml,pointhq,porkbun,rackcorp,rackspace,rage4,rcode0,regru,scaleway,schlundtech,selectel,selfhost,servercow,simply,spaceship,technitium,tele3,tencent,timeweb,transip,udr,ultra,unoeuro,variomedia,veesp,vercel,vscale,vultr,websupport,west_cn,world4you,yandex360,yc,zilore,zone,zoneedit,zonomi
+API plugin name Enum: 1984hosting,acmedns,acmeproxy,active24,ad,ali,alviy,anx,artfiles,arubabusiness,arvan,aurora,autodns,aws,azion,azure,baidu,beget,bh,bhosted,bookmyname,bunny,calrissia,cdmon,cf,clouddns,cloudns,cn,comlaude,conoha,constellix,cpanel,cpanel_uapi,creoline,curanet,cyon,czechia,da,ddnss,desec,df,dgon,dnsexit,dnshome,dnsimple,dnsmint,dnsservices,doapi,domeneshop,dp,dpi,dreamhost,duckdns,durabledns,dyn,dynu,dynv6,easydns,edgecenter,edgedns,efficientip,eurodns,euserv,exoscale,firestorm,fornex,freedns,freemyip,gandi_livedns,gcloud,gcore,gd,geoscaling,glesys,gname,googledomains,he,he_ddns,hestiacp,hetznercloud,hexonet,hostingde,hostinger,hostup,huaweicloud,hw,infoblox,infoblox_uddi,infomaniak,internetbs,inwx,ionos,ionos_cloud,ipprojects,ipv64,ispconfig,jd,joker,kappernet,kas,kinghost,knot,la,laodc,leaseweb,level27,lexicon,limacity,linode_v4,loopia,lua,maradns,me,mgwm,miab,mijnhost,misaka,muumuu,myapi,mydevil,mydnsjp,myloc,mythic_beasts,namecheap,namecom,namesilo,nanelo,nederhost,neodigit,netcup,netlify,nexdns,nic,njalla,nm,nsd,nsone,nsupdate,nw,oci,omglol,one,online,openprovider,openprovider_rest,openstack,opnsense,opteamax,optidata,opusdns,ovh,pdns,pleskxml,pointhq,porkbun,poweradmin,qc,rackcorp,rackspace,rage4,rcode0,regru,rltx,scaleway,schlundtech,selectel,selfhost,servercow,simply,sitehost,sotoon,spaceship,subreg,technitium,tele3,tencent,timeweb,transip,udr,ultra,unoeuro,variomedia,veesp,vercel,virakcloud,volcengine,vscale,vultr,websupport,wedos,west_cn,world4you,yandex360,yc,zilore,zone,zoneedit,zonomi
 .PARAMETER Data
 DNS plugin data. (base64 encoded)
 .PARAMETER Delete
@@ -7397,7 +9659,7 @@ PveResponse. Return response.
         [PveTicket]$PveTicket,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('1984hosting','acmedns','acmeproxy','active24','ad','ali','alviy','anx','artfiles','arvan','aurora','autodns','aws','azion','azure','beget','bookmyname','bunny','cf','clouddns','cloudns','cn','conoha','constellix','cpanel','curanet','cyon','da','ddnss','desec','df','dgon','dnsexit','dnshome','dnsimple','dnsservices','doapi','domeneshop','dp','dpi','dreamhost','duckdns','durabledns','dyn','dynu','dynv6','easydns','edgecenter','edgedns','euserv','exoscale','fornex','freedns','freemyip','gandi_livedns','gcloud','gcore','gd','geoscaling','googledomains','he','he_ddns','hetzner','hetznercloud','hexonet','hostingde','huaweicloud','infoblox','infomaniak','internetbs','inwx','ionos','ionos_cloud','ipv64','ispconfig','jd','joker','kappernet','kas','kinghost','knot','la','leaseweb','lexicon','limacity','linode','linode_v4','loopia','lua','maradns','me','miab','mijnhost','misaka','myapi','mydevil','mydnsjp','mythic_beasts','namecheap','namecom','namesilo','nanelo','nederhost','neodigit','netcup','netlify','nic','njalla','nm','nsd','nsone','nsupdate','nw','oci','omglol','one','online','openprovider','openprovider_rest','openstack','opnsense','ovh','pdns','pleskxml','pointhq','porkbun','rackcorp','rackspace','rage4','rcode0','regru','scaleway','schlundtech','selectel','selfhost','servercow','simply','spaceship','technitium','tele3','tencent','timeweb','transip','udr','ultra','unoeuro','variomedia','veesp','vercel','vscale','vultr','websupport','west_cn','world4you','yandex360','yc','zilore','zone','zoneedit','zonomi')]
+        [ValidateSet('1984hosting','acmedns','acmeproxy','active24','ad','ali','alviy','anx','artfiles','arubabusiness','arvan','aurora','autodns','aws','azion','azure','baidu','beget','bh','bhosted','bookmyname','bunny','calrissia','cdmon','cf','clouddns','cloudns','cn','comlaude','conoha','constellix','cpanel','cpanel_uapi','creoline','curanet','cyon','czechia','da','ddnss','desec','df','dgon','dnsexit','dnshome','dnsimple','dnsmint','dnsservices','doapi','domeneshop','dp','dpi','dreamhost','duckdns','durabledns','dyn','dynu','dynv6','easydns','edgecenter','edgedns','efficientip','eurodns','euserv','exoscale','firestorm','fornex','freedns','freemyip','gandi_livedns','gcloud','gcore','gd','geoscaling','glesys','gname','googledomains','he','he_ddns','hestiacp','hetznercloud','hexonet','hostingde','hostinger','hostup','huaweicloud','hw','infoblox','infoblox_uddi','infomaniak','internetbs','inwx','ionos','ionos_cloud','ipprojects','ipv64','ispconfig','jd','joker','kappernet','kas','kinghost','knot','la','laodc','leaseweb','level27','lexicon','limacity','linode_v4','loopia','lua','maradns','me','mgwm','miab','mijnhost','misaka','muumuu','myapi','mydevil','mydnsjp','myloc','mythic_beasts','namecheap','namecom','namesilo','nanelo','nederhost','neodigit','netcup','netlify','nexdns','nic','njalla','nm','nsd','nsone','nsupdate','nw','oci','omglol','one','online','openprovider','openprovider_rest','openstack','opnsense','opteamax','optidata','opusdns','ovh','pdns','pleskxml','pointhq','porkbun','poweradmin','qc','rackcorp','rackspace','rage4','rcode0','regru','rltx','scaleway','schlundtech','selectel','selfhost','servercow','simply','sitehost','sotoon','spaceship','subreg','technitium','tele3','tencent','timeweb','transip','udr','ultra','unoeuro','variomedia','veesp','vercel','virakcloud','volcengine','vscale','vultr','websupport','wedos','west_cn','world4you','yandex360','yc','zilore','zone','zoneedit','zonomi')]
         [string]$Api,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -7796,7 +10058,7 @@ Ticket data connection.
 .PARAMETER DryRun
 Log the plan (which daemons would be restarted, in what order) without actually doing anything.
 .PARAMETER Force
-Proceed past a HEALTH_WARN with non-benign checks like PG_DEGRADED, SLOW_OPS, or MON_DOWN. A blocking HEALTH_ERR is fatal regardless of this flag. Checks that ceph reports as muted, and checks known to be harmless for a rolling restart, never block and are named in the task log. The cluster-wide OSD map flags are only ever evaluated for an OSD restart, since they govern nothing a mon, mgr or mds restart touches. The operator is responsible for confirming the cluster is stable enough to absorb a rolling restart.
+Proceed past a HEALTH_WARN with non-benign checks like PG_DEGRADED, SLOW_OPS, or MON_DOWN. A blocking HEALTH_ERR is fatal regardless of this flag. Checks that ceph reports as muted, and checks known to be harmless for a rolling restart, never block and are named in the task log. The cluster-wide OSD map flags are only ever evaluated for an OSD restart, since they govern nothing a mon, mgr or mds restart touches. Likewise, a missing active manager (MGR_DOWN) only blocks an OSD restart, as only the OSD safety check needs a manager. The operator is responsible for confirming the cluster is stable enough to absorb a rolling restart.
 .PARAMETER OnlyOutdated
 OSDs only: restart only OSDs whose running version differs from the locally-installed ceph-osd binary on their host. Forwarded to each per-node sub-task so the per-host installed version is used (a partial upgrade where one host is on a newer build is handled correctly).
 .PARAMETER ServiceType
@@ -7870,6 +10132,8 @@ function Set-PveClusterCephFlags
 Set/Unset multiple Ceph flags at once. Each flag is a top-level optional boolean: passing true sets the flag, false unsets it, omitting it leaves the current state untouched. Runs as a worker task; returns a UPID to follow.
 .PARAMETER PveTicket
 Ticket data connection.
+.PARAMETER Noautoscale
+The PG autoscaler does not change the number of PGs of any pool.
 .PARAMETER Nobackfill
 Backfilling of PGs is suspended.
 .PARAMETER NodeepScrub
@@ -7900,6 +10164,9 @@ PveResponse. Return response.
     Param(
         [Parameter(ValueFromPipelineByPropertyName)]
         [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Noautoscale,
 
         [Parameter(ValueFromPipelineByPropertyName)]
         [bool]$Nobackfill,
@@ -7937,6 +10204,7 @@ PveResponse. Return response.
 
     process {
         $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Noautoscale')) { $parameters['noautoscale'] = $Noautoscale }
         if($PSBoundParameters.ContainsKey('Nobackfill')) { $parameters['nobackfill'] = $Nobackfill }
         if($PSBoundParameters.ContainsKey('NodeepScrub')) { $parameters['nodeep-scrub'] = $NodeepScrub }
         if($PSBoundParameters.ContainsKey('Nodown')) { $parameters['nodown'] = $Nodown }
@@ -7961,7 +10229,7 @@ Get the status of a specific ceph flag.
 .PARAMETER PveTicket
 Ticket data connection.
 .PARAMETER Flag
-The name of the flag name to get. Enum: nobackfill,nodeep-scrub,nodown,noin,noout,norebalance,norecover,noscrub,notieragent,noup,pause
+The name of the flag name to get. Enum: noautoscale,nobackfill,nodeep-scrub,nodown,noin,noout,norebalance,norecover,noscrub,notieragent,noup,pause
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -7972,7 +10240,7 @@ PveResponse. Return response.
         [PveTicket]$PveTicket,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('nobackfill','nodeep-scrub','nodown','noin','noout','norebalance','norecover','noscrub','notieragent','noup','pause')]
+        [ValidateNotNullOrEmpty()][ValidateSet('noautoscale','nobackfill','nodeep-scrub','nodown','noin','noout','norebalance','norecover','noscrub','notieragent','noup','pause')]
         [string]$Flag
     )
 
@@ -7989,7 +10257,7 @@ Set or clear (unset) a specific Ceph flag. Runs synchronously (unlike the bulk P
 .PARAMETER PveTicket
 Ticket data connection.
 .PARAMETER Flag
-The ceph flag to update Enum: nobackfill,nodeep-scrub,nodown,noin,noout,norebalance,norecover,noscrub,notieragent,noup,pause
+The ceph flag to update Enum: noautoscale,nobackfill,nodeep-scrub,nodown,noin,noout,norebalance,norecover,noscrub,notieragent,noup,pause
 .PARAMETER Value
 The new value of the flag
 .OUTPUTS
@@ -8002,7 +10270,7 @@ PveResponse. Return response.
         [PveTicket]$PveTicket,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('nobackfill','nodeep-scrub','nodown','noin','noout','norebalance','norecover','noscrub','notieragent','noup','pause')]
+        [ValidateNotNullOrEmpty()][ValidateSet('noautoscale','nobackfill','nodeep-scrub','nodown','noin','noout','norebalance','norecover','noscrub','notieragent','noup','pause')]
         [string]$Flag,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
@@ -8083,6 +10351,339 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Value')) { $parameters['value'] = $Value }
 
         if ($PSCmdlet.ShouldProcess("/cluster/ceph/health-mute/$Code", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/cluster/ceph/health-mute/$Code" -Parameters $parameters }
+    }
+}
+
+function Get-PveClusterMultipath
+{
+<#
+.DESCRIPTION
+Directory index.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/cluster/multipath"
+    }
+}
+
+function Get-PveClusterMultipathOverrides
+{
+<#
+.DESCRIPTION
+Read the verbatim multipath.conf override sections.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/cluster/multipath/overrides"
+    }
+}
+
+function Set-PveClusterMultipathOverrides
+{
+<#
+.DESCRIPTION
+Set the verbatim multipath.conf sections for hardware-specific settings: 'devices', 'overrides', 'defaults', 'blacklist' and 'blacklist_exceptions' blocks, for example a 'devices' section with 'device' subsections.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Digest
+Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+.PARAMETER Overrides
+Verbatim override sections. Omit to clear them.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Digest,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Overrides
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Digest')) { $parameters['digest'] = $Digest }
+        if($PSBoundParameters.ContainsKey('Overrides')) { $parameters['overrides'] = $Overrides }
+
+        if ($PSCmdlet.ShouldProcess("/cluster/multipath/overrides", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/cluster/multipath/overrides" -Parameters $parameters }
+    }
+}
+
+function Get-PveClusterMultipathWwid
+{
+<#
+.DESCRIPTION
+List the explicit multipath entries with their alias and per-LUN settings.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/cluster/multipath/wwid"
+    }
+}
+
+function New-PveClusterMultipathWwid
+{
+<#
+.DESCRIPTION
+Add an explicit multipath entry for a LUN, with an optional alias, node restriction, and per-LUN settings. For a LUN of an iSCSI storage with multipath enabled, an entry is only needed to set an alias or per-LUN settings. The entry keeps the LUN managed even if the storage's 'managed-multipath' option is disabled.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Alias
+The name of the multipath map.
+.PARAMETER Digest
+Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+.PARAMETER NoPathRetry
+The action or number of retries when all paths are down.
+.PARAMETER Nodes
+The nodes that should assemble the map, or all nodes when unset.
+.PARAMETER PathsExpected
+The number of paths each node should have to the LUN. A node with fewer paths reports the LUN as degraded.
+.PARAMETER Wwid
+The WWID of the LUN to manage via multipath.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Alias,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Digest,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$NoPathRetry,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Nodes,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$PathsExpected,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Wwid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Alias')) { $parameters['alias'] = $Alias }
+        if($PSBoundParameters.ContainsKey('Digest')) { $parameters['digest'] = $Digest }
+        if($PSBoundParameters.ContainsKey('NoPathRetry')) { $parameters['no-path-retry'] = $NoPathRetry }
+        if($PSBoundParameters.ContainsKey('Nodes')) { $parameters['nodes'] = $Nodes }
+        if($PSBoundParameters.ContainsKey('PathsExpected')) { $parameters['paths-expected'] = $PathsExpected }
+        if($PSBoundParameters.ContainsKey('Wwid')) { $parameters['wwid'] = $Wwid }
+
+        if ($PSCmdlet.ShouldProcess("/cluster/multipath/wwid", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/cluster/multipath/wwid" -Parameters $parameters }
+    }
+}
+
+function Remove-PveClusterMultipathWwid
+{
+<#
+.DESCRIPTION
+Remove an explicit multipath entry without changing node allow-lists.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Digest
+Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+.PARAMETER Wwid
+The WWID to remove.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Digest,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Wwid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Digest')) { $parameters['digest'] = $Digest }
+
+        if ($PSCmdlet.ShouldProcess("/cluster/multipath/wwid/$Wwid", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/cluster/multipath/wwid/$Wwid" -Parameters $parameters }
+    }
+}
+
+function Get-PveClusterMultipathWwidIdx
+{
+<#
+.DESCRIPTION
+Read the explicit multipath entry of a WWID, with the digest of the configuration it was read from.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Wwid
+The WWID to read.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Wwid
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/cluster/multipath/wwid/$Wwid"
+    }
+}
+
+function Set-PveClusterMultipathWwid
+{
+<#
+.DESCRIPTION
+Update the alias, node restriction, and per-LUN settings of an explicit multipath entry.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Alias
+The name of the multipath map.
+.PARAMETER Delete
+Comma-separated list of settings to unset.
+.PARAMETER Digest
+Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+.PARAMETER NoPathRetry
+The action or number of retries when all paths are down.
+.PARAMETER Nodes
+The nodes that should assemble the map, or all nodes when unset.
+.PARAMETER PathsExpected
+The number of paths each node should have to the LUN. A node with fewer paths reports the LUN as degraded.
+.PARAMETER Wwid
+The WWID to update.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Alias,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Delete,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Digest,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$NoPathRetry,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Nodes,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$PathsExpected,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Wwid
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Alias')) { $parameters['alias'] = $Alias }
+        if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
+        if($PSBoundParameters.ContainsKey('Digest')) { $parameters['digest'] = $Digest }
+        if($PSBoundParameters.ContainsKey('NoPathRetry')) { $parameters['no-path-retry'] = $NoPathRetry }
+        if($PSBoundParameters.ContainsKey('Nodes')) { $parameters['nodes'] = $Nodes }
+        if($PSBoundParameters.ContainsKey('PathsExpected')) { $parameters['paths-expected'] = $PathsExpected }
+
+        if ($PSCmdlet.ShouldProcess("/cluster/multipath/wwid/$Wwid", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/cluster/multipath/wwid/$Wwid" -Parameters $parameters }
+    }
+}
+
+function Get-PveClusterSan
+{
+<#
+.DESCRIPTION
+Directory index.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/cluster/san"
+    }
+}
+
+function Get-PveClusterSanStatus
+{
+<#
+.DESCRIPTION
+Report the SAN status of the nodes, with their initiator names, and the multipath health of each LUN on each node, with as summary the worst known state among the nodes that should see or report the LUN. Nodes whose state is unknown are not counted.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/cluster/san/status"
     }
 }
 
@@ -10049,7 +12650,7 @@ Create a new sdn subnet object.
 .PARAMETER PveTicket
 Ticket data connection.
 .PARAMETER DhcpDnsServer
-IP address for the DNS server
+DNS server IP address. Must use the same address family as the subnet.
 .PARAMETER DhcpRange
 A list of DHCP ranges for this subnet
 .PARAMETER Dnszoneprefix
@@ -10215,7 +12816,7 @@ Ticket data connection.
 .PARAMETER Delete
 A list of settings you want to delete.
 .PARAMETER DhcpDnsServer
-IP address for the DNS server
+DNS server IP address. Must use the same address family as the subnet.
 .PARAMETER DhcpRange
 A list of DHCP ranges for this subnet
 .PARAMETER Digest
@@ -10301,7 +12902,7 @@ Unicast MAC address.
 .PARAMETER Vnet
 The SDN vnet object identifier.
 .PARAMETER Zone
-The SDN zone object identifier.
+DEPRECATED: value is ignored and parameter will be removed with PVE 10
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -10320,7 +12921,7 @@ PveResponse. Return response.
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
         [string]$Vnet,
 
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Zone
     )
 
@@ -10348,7 +12949,7 @@ Unicast MAC address.
 .PARAMETER Vnet
 The SDN vnet object identifier.
 .PARAMETER Zone
-The SDN zone object identifier.
+DEPRECATED: value is ignored and parameter will be removed with PVE 10
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -10367,7 +12968,7 @@ PveResponse. Return response.
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
         [string]$Vnet,
 
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Zone
     )
 
@@ -10397,7 +12998,7 @@ The (unique) ID of the VM.
 .PARAMETER Vnet
 The SDN vnet object identifier.
 .PARAMETER Zone
-The SDN zone object identifier.
+DEPRECATED: value is ignored and parameter will be removed with PVE 10
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -10419,7 +13020,7 @@ PveResponse. Return response.
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
         [string]$Vnet,
 
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Zone
     )
 
@@ -10492,6 +13093,10 @@ The bridge for which VLANs should be managed.
 Disable auto mac learning.
 .PARAMETER Controller
 Controller for this zone.
+.PARAMETER CtZone
+Conntrack zone of the dedicated VRF, assigned automatically.
+.PARAMETER DedicatedVrf
+Create a dedicated VRF for the zone.
 .PARAMETER Dhcp
 Type of the DHCP backend for this zone Enum: dnsmasq
 .PARAMETER DisableArpNdSuppression
@@ -10524,6 +13129,8 @@ List of cluster node names.
 Comma-separated list of peers, that are part of the VXLAN zone. Usually the IPs of the nodes.
 .PARAMETER Reversedns
 reverse dns api server
+.PARAMETER Route
+Static routes of a simple zone, installed in its dedicated VRF, which they require.
 .PARAMETER RtImport
 List of Route Targets that should be imported into the VRF of the zone.
 .PARAMETER SecondaryControllers
@@ -10560,6 +13167,12 @@ PveResponse. Return response.
 
         [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Controller,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$CtZone,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$DedicatedVrf,
 
         [Parameter(ValueFromPipelineByPropertyName)]
         [ValidateSet('dnsmasq')]
@@ -10611,6 +13224,9 @@ PveResponse. Return response.
         [string]$Reversedns,
 
         [Parameter(ValueFromPipelineByPropertyName)]
+        [array]$Route,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
         [string]$RtImport,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -10643,6 +13259,8 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Bridge')) { $parameters['bridge'] = $Bridge }
         if($PSBoundParameters.ContainsKey('BridgeDisableMacLearning')) { $parameters['bridge-disable-mac-learning'] = $BridgeDisableMacLearning }
         if($PSBoundParameters.ContainsKey('Controller')) { $parameters['controller'] = $Controller }
+        if($PSBoundParameters.ContainsKey('CtZone')) { $parameters['ct-zone'] = $CtZone }
+        if($PSBoundParameters.ContainsKey('DedicatedVrf')) { $parameters['dedicated-vrf'] = $DedicatedVrf }
         if($PSBoundParameters.ContainsKey('Dhcp')) { $parameters['dhcp'] = $Dhcp }
         if($PSBoundParameters.ContainsKey('DisableArpNdSuppression')) { $parameters['disable-arp-nd-suppression'] = $DisableArpNdSuppression }
         if($PSBoundParameters.ContainsKey('Dns')) { $parameters['dns'] = $Dns }
@@ -10659,6 +13277,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Nodes')) { $parameters['nodes'] = $Nodes }
         if($PSBoundParameters.ContainsKey('Peers')) { $parameters['peers'] = $Peers }
         if($PSBoundParameters.ContainsKey('Reversedns')) { $parameters['reversedns'] = $Reversedns }
+        if($PSBoundParameters.ContainsKey('Route')) { $parameters['route'] = $Route }
         if($PSBoundParameters.ContainsKey('RtImport')) { $parameters['rt-import'] = $RtImport }
         if($PSBoundParameters.ContainsKey('SecondaryControllers')) { $parameters['secondary-controllers'] = $SecondaryControllers }
         if($PSBoundParameters.ContainsKey('Tag')) { $parameters['tag'] = $Tag }
@@ -10763,6 +13382,10 @@ The bridge for which VLANs should be managed.
 Disable auto mac learning.
 .PARAMETER Controller
 Controller for this zone.
+.PARAMETER CtZone
+Conntrack zone of the dedicated VRF, assigned automatically.
+.PARAMETER DedicatedVrf
+Create a dedicated VRF for the zone.
 .PARAMETER Delete
 A list of settings you want to delete.
 .PARAMETER Dhcp
@@ -10799,6 +13422,8 @@ List of cluster node names.
 Comma-separated list of peers, that are part of the VXLAN zone. Usually the IPs of the nodes.
 .PARAMETER Reversedns
 reverse dns api server
+.PARAMETER Route
+Static routes of a simple zone, installed in its dedicated VRF, which they require.
 .PARAMETER RtImport
 List of Route Targets that should be imported into the VRF of the zone.
 .PARAMETER SecondaryControllers
@@ -10833,6 +13458,12 @@ PveResponse. Return response.
 
         [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Controller,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$CtZone,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$DedicatedVrf,
 
         [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Delete,
@@ -10890,6 +13521,9 @@ PveResponse. Return response.
         [string]$Reversedns,
 
         [Parameter(ValueFromPipelineByPropertyName)]
+        [array]$Route,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
         [string]$RtImport,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -10918,6 +13552,8 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Bridge')) { $parameters['bridge'] = $Bridge }
         if($PSBoundParameters.ContainsKey('BridgeDisableMacLearning')) { $parameters['bridge-disable-mac-learning'] = $BridgeDisableMacLearning }
         if($PSBoundParameters.ContainsKey('Controller')) { $parameters['controller'] = $Controller }
+        if($PSBoundParameters.ContainsKey('CtZone')) { $parameters['ct-zone'] = $CtZone }
+        if($PSBoundParameters.ContainsKey('DedicatedVrf')) { $parameters['dedicated-vrf'] = $DedicatedVrf }
         if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
         if($PSBoundParameters.ContainsKey('Dhcp')) { $parameters['dhcp'] = $Dhcp }
         if($PSBoundParameters.ContainsKey('Digest')) { $parameters['digest'] = $Digest }
@@ -10936,6 +13572,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Nodes')) { $parameters['nodes'] = $Nodes }
         if($PSBoundParameters.ContainsKey('Peers')) { $parameters['peers'] = $Peers }
         if($PSBoundParameters.ContainsKey('Reversedns')) { $parameters['reversedns'] = $Reversedns }
+        if($PSBoundParameters.ContainsKey('Route')) { $parameters['route'] = $Route }
         if($PSBoundParameters.ContainsKey('RtImport')) { $parameters['rt-import'] = $RtImport }
         if($PSBoundParameters.ContainsKey('SecondaryControllers')) { $parameters['secondary-controllers'] = $SecondaryControllers }
         if($PSBoundParameters.ContainsKey('Tag')) { $parameters['tag'] = $Tag }
@@ -11946,6 +14583,8 @@ Type of configuration entry in an SDN Fabric section config Enum: openfabric,osp
 --
 .PARAMETER RouteFilter
 A prefix list that should be used for filtering routes that are to be installed into the kernel routing table
+.PARAMETER Zone
+Simple zone whose VRF contains this fabric.
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -11990,7 +14629,10 @@ PveResponse. Return response.
         [array]$Redistribute,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$RouteFilter
+        [string]$RouteFilter,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Zone
     )
 
     process {
@@ -12007,6 +14649,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Protocol')) { $parameters['protocol'] = $Protocol }
         if($PSBoundParameters.ContainsKey('Redistribute')) { $parameters['redistribute'] = $Redistribute }
         if($PSBoundParameters.ContainsKey('RouteFilter')) { $parameters['route_filter'] = $RouteFilter }
+        if($PSBoundParameters.ContainsKey('Zone')) { $parameters['zone'] = $Zone }
 
         if ($PSCmdlet.ShouldProcess("/cluster/sdn/fabrics/fabric", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/cluster/sdn/fabrics/fabric" -Parameters $parameters }
     }
@@ -12099,6 +14742,8 @@ Type of configuration entry in an SDN Fabric section config Enum: openfabric,osp
 --
 .PARAMETER RouteFilter
 A prefix list that should be used for filtering routes that are to be installed into the kernel routing table
+.PARAMETER Zone
+Simple zone whose VRF contains this fabric.
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -12146,7 +14791,10 @@ PveResponse. Return response.
         [array]$Redistribute,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$RouteFilter
+        [string]$RouteFilter,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Zone
     )
 
     process {
@@ -12163,6 +14811,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Protocol')) { $parameters['protocol'] = $Protocol }
         if($PSBoundParameters.ContainsKey('Redistribute')) { $parameters['redistribute'] = $Redistribute }
         if($PSBoundParameters.ContainsKey('RouteFilter')) { $parameters['route_filter'] = $RouteFilter }
+        if($PSBoundParameters.ContainsKey('Zone')) { $parameters['zone'] = $Zone }
 
         if ($PSCmdlet.ShouldProcess("/cluster/sdn/fabrics/fabric/$Id", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/cluster/sdn/fabrics/fabric/$Id" -Parameters $parameters }
     }
@@ -13597,7 +16246,7 @@ Ticket data connection.
 .PARAMETER Bwlimit
 Set I/O bandwidth limit for various operations (in KiB/s).
 .PARAMETER ConsentText
-Consent text that is displayed before logging in.
+Consent text that is displayed before logging in. Needs to be base64 encoded.
 .PARAMETER Console
 Select the default Console viewer. You can either use the builtin java applet (VNC; deprecated and maps to html5), an external virt-viewer comtatible application (SPICE), an HTML5 based vnc viewer (noVNC), or an HTML5 based console client (xtermjs). If the selected viewer is not available (e.g. SPICE not activated for the VM), the fallback is noVNC. Enum: applet,vv,html5,xtermjs
 .PARAMETER Crs
@@ -13638,6 +16287,8 @@ A list of tags that require a `Sys.Modify` on '/' to set and delete. Tags set he
 For cluster wide replication settings.
 .PARAMETER TagStyle
 Tag style options.
+.PARAMETER TokenPolicy
+Cluster-wide policy for creating and updating API tokens, for example to enforce an expiration date or privilege separation.
 .PARAMETER U2f
 u2f
 .PARAMETER UserTagAccess
@@ -13724,6 +16375,9 @@ PveResponse. Return response.
         [string]$TagStyle,
 
         [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$TokenPolicy,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
         [string]$U2f,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -13757,6 +16411,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('RegisteredTags')) { $parameters['registered-tags'] = $RegisteredTags }
         if($PSBoundParameters.ContainsKey('Replication')) { $parameters['replication'] = $Replication }
         if($PSBoundParameters.ContainsKey('TagStyle')) { $parameters['tag-style'] = $TagStyle }
+        if($PSBoundParameters.ContainsKey('TokenPolicy')) { $parameters['token-policy'] = $TokenPolicy }
         if($PSBoundParameters.ContainsKey('U2f')) { $parameters['u2f'] = $U2f }
         if($PSBoundParameters.ContainsKey('UserTagAccess')) { $parameters['user-tag-access'] = $UserTagAccess }
         if($PSBoundParameters.ContainsKey('Webauthn')) { $parameters['webauthn'] = $Webauthn }
@@ -13914,6 +16569,8 @@ Enable/disable ACPI.
 List of host cores used to execute guest processes, for example: 0,5,8-11
 .PARAMETER Agent
 Enable/disable communication with the QEMU Guest Agent and its properties.
+.PARAMETER AllowIdentityMismatch
+Allow overwriting an existing guest with a backup of another guest, as detected by a different 'uid' in 'meta'. The guest then keeps its own uid. Not needed to restore a backup again over a guest that an unfinished restore of that backup left behind.
 .PARAMETER AllowKsm
 Allow memory pages of this guest to be merged via KSM (Kernel Samepage Merging).
 .PARAMETER AmdSev
@@ -13997,7 +16654,7 @@ Start the VM immediately while importing or restoring in the background.
 .PARAMETER Localtime
 Set the real time clock (RTC) to local time. This is enabled by default if the `ostype` indicates a Microsoft Windows OS.
 .PARAMETER Lock
-Lock/unlock the VM. Enum: backup,clone,create,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
+Lock/unlock the VM. Enum: backup,clone,create,import,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
 .PARAMETER Machine
 Specify the QEMU machine.
 .PARAMETER Memory
@@ -14073,7 +16730,7 @@ Enable/disable Template.
 .PARAMETER Tpmstate0
 Configure a Disk for storing TPM state. The format is fixed to 'raw'. Use the special syntax STORAGE_ID:SIZE_IN_GiB to allocate a new volume. Note that SIZE_IN_GiB is ignored here and 4 MiB will be used instead. Use STORAGE_ID:0 and the 'import-from' parameter to import from an existing volume.
 .PARAMETER Unique
-Assign a unique random ethernet address.
+Assign a unique random ethernet address and do not adopt the guest uid of the backup.
 .PARAMETER UnusedN
 Reference to unused volumes. This is used internally, and should not be modified manually.
 .PARAMETER UsbN
@@ -14111,6 +16768,9 @@ PveResponse. Return response.
 
         [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Agent,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$AllowIdentityMismatch,
 
         [Parameter(ValueFromPipelineByPropertyName)]
         [bool]$AllowKsm,
@@ -14241,7 +16901,7 @@ PveResponse. Return response.
         [bool]$Localtime,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('backup','clone','create','migrate','rollback','snapshot','snapshot-delete','suspending','suspended')]
+        [ValidateSet('backup','clone','create','import','migrate','rollback','snapshot','snapshot-delete','suspending','suspended')]
         [string]$Lock,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -14396,6 +17056,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Acpi')) { $parameters['acpi'] = $Acpi }
         if($PSBoundParameters.ContainsKey('Affinity')) { $parameters['affinity'] = $Affinity }
         if($PSBoundParameters.ContainsKey('Agent')) { $parameters['agent'] = $Agent }
+        if($PSBoundParameters.ContainsKey('AllowIdentityMismatch')) { $parameters['allow-identity-mismatch'] = $AllowIdentityMismatch }
         if($PSBoundParameters.ContainsKey('AllowKsm')) { $parameters['allow-ksm'] = $AllowKsm }
         if($PSBoundParameters.ContainsKey('AmdSev')) { $parameters['amd-sev'] = $AmdSev }
         if($PSBoundParameters.ContainsKey('Arch')) { $parameters['arch'] = $Arch }
@@ -15180,7 +17841,7 @@ PveResponse. Return response.
         [Parameter(ValueFromPipelineByPropertyName)]
         [PveTicket]$PveTicket,
 
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Cidr,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -15877,7 +18538,7 @@ Execute QEMU Guest Agent commands.
 .PARAMETER PveTicket
 Ticket data connection.
 .PARAMETER Command
-The QGA command. Enum: fsfreeze-freeze,fsfreeze-status,fsfreeze-thaw,fstrim,get-fsinfo,get-host-name,get-memory-block-info,get-memory-blocks,get-osinfo,get-time,get-timezone,get-users,get-vcpus,info,network-get-interfaces,ping,shutdown,suspend-disk,suspend-hybrid,suspend-ram
+The QGA command. Enum: fsfreeze-freeze,fsfreeze-status,fsfreeze-thaw,fstrim,get-cpustats,get-disks,get-diskstats,get-fsinfo,get-host-name,get-load,get-memory-block-info,get-memory-blocks,get-osinfo,get-time,get-timezone,get-users,get-vcpus,info,network-get-interfaces,ping,shutdown,suspend-disk,suspend-hybrid,suspend-ram
 .PARAMETER Node
 The cluster node name.
 .PARAMETER Vmid
@@ -15892,7 +18553,7 @@ PveResponse. Return response.
         [PveTicket]$PveTicket,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('fsfreeze-freeze','fsfreeze-status','fsfreeze-thaw','fstrim','get-fsinfo','get-host-name','get-memory-block-info','get-memory-blocks','get-osinfo','get-time','get-timezone','get-users','get-vcpus','info','network-get-interfaces','ping','shutdown','suspend-disk','suspend-hybrid','suspend-ram')]
+        [ValidateNotNullOrEmpty()][ValidateSet('fsfreeze-freeze','fsfreeze-status','fsfreeze-thaw','fstrim','get-cpustats','get-disks','get-diskstats','get-fsinfo','get-host-name','get-load','get-memory-block-info','get-memory-blocks','get-osinfo','get-time','get-timezone','get-users','get-vcpus','info','network-get-interfaces','ping','shutdown','suspend-disk','suspend-hybrid','suspend-ram')]
         [string]$Command,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
@@ -16038,6 +18699,102 @@ PveResponse. Return response.
     }
 }
 
+function Get-PveNodesQemuAgentGetCpustats
+{
+<#
+.DESCRIPTION
+Execute get-cpustats.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.PARAMETER Vmid
+The (unique) ID of the VM.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [int]$Vmid
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/qemu/$Vmid/agent/get-cpustats"
+    }
+}
+
+function Get-PveNodesQemuAgentGetDisks
+{
+<#
+.DESCRIPTION
+Execute get-disks.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.PARAMETER Vmid
+The (unique) ID of the VM.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [int]$Vmid
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/qemu/$Vmid/agent/get-disks"
+    }
+}
+
+function Get-PveNodesQemuAgentGetDiskstats
+{
+<#
+.DESCRIPTION
+Execute get-diskstats.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.PARAMETER Vmid
+The (unique) ID of the VM.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [int]$Vmid
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/qemu/$Vmid/agent/get-diskstats"
+    }
+}
+
 function Get-PveNodesQemuAgentGetFsinfo
 {
 <#
@@ -16099,6 +18856,38 @@ PveResponse. Return response.
 
     process {
         return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/qemu/$Vmid/agent/get-host-name"
+    }
+}
+
+function Get-PveNodesQemuAgentGetLoad
+{
+<#
+.DESCRIPTION
+Execute get-load.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.PARAMETER Vmid
+The (unique) ID of the VM.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [int]$Vmid
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/qemu/$Vmid/agent/get-load"
     }
 }
 
@@ -17040,7 +19829,7 @@ Enable/disable KVM hardware virtualization.
 .PARAMETER Localtime
 Set the real time clock (RTC) to local time. This is enabled by default if the `ostype` indicates a Microsoft Windows OS.
 .PARAMETER Lock
-Lock/unlock the VM. Enum: backup,clone,create,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
+Lock/unlock the VM. Enum: backup,clone,create,import,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
 .PARAMETER Machine
 Specify the QEMU machine.
 .PARAMETER Memory
@@ -17277,7 +20066,7 @@ PveResponse. Return response.
         [bool]$Localtime,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('backup','clone','create','migrate','rollback','snapshot','snapshot-delete','suspending','suspended')]
+        [ValidateSet('backup','clone','create','import','migrate','rollback','snapshot','snapshot-delete','suspending','suspended')]
         [string]$Lock,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -17607,7 +20396,7 @@ Enable/disable KVM hardware virtualization.
 .PARAMETER Localtime
 Set the real time clock (RTC) to local time. This is enabled by default if the `ostype` indicates a Microsoft Windows OS.
 .PARAMETER Lock
-Lock/unlock the VM. Enum: backup,clone,create,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
+Lock/unlock the VM. Enum: backup,clone,create,import,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
 .PARAMETER Machine
 Specify the QEMU machine.
 .PARAMETER Memory
@@ -17838,7 +20627,7 @@ PveResponse. Return response.
         [bool]$Localtime,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('backup','clone','create','migrate','rollback','snapshot','snapshot-delete','suspending','suspended')]
+        [ValidateSet('backup','clone','create','import','migrate','rollback','snapshot','snapshot-delete','suspending','suspended')]
         [string]$Lock,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -18521,6 +21310,8 @@ The cluster node name.
 Ignore locks - only root is allowed to use this option.
 .PARAMETER Stateuri
 Some command save/restore state from this location.
+.PARAMETER SyncTimeOnResume
+Override the 'sync-time-on-resume' setting from the VM's guest agent (QGA) config for this start only. Controls whether the guest's clock is synchronized when starting a hibernated VM. No effect on a regular start.
 .PARAMETER Targetstorage
 Mapping from source to target storages. Providing only a single storage ID maps all source storages to that storage. Providing the special value '1' will map each source storage to itself.
 .PARAMETER Timeout
@@ -18567,6 +21358,9 @@ PveResponse. Return response.
         [string]$Stateuri,
 
         [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$SyncTimeOnResume,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Targetstorage,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -18589,6 +21383,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('NetsHostMtu')) { $parameters['nets-host-mtu'] = $NetsHostMtu }
         if($PSBoundParameters.ContainsKey('Skiplock')) { $parameters['skiplock'] = $Skiplock }
         if($PSBoundParameters.ContainsKey('Stateuri')) { $parameters['stateuri'] = $Stateuri }
+        if($PSBoundParameters.ContainsKey('SyncTimeOnResume')) { $parameters['sync-time-on-resume'] = $SyncTimeOnResume }
         if($PSBoundParameters.ContainsKey('Targetstorage')) { $parameters['targetstorage'] = $Targetstorage }
         if($PSBoundParameters.ContainsKey('Timeout')) { $parameters['timeout'] = $Timeout }
         if($PSBoundParameters.ContainsKey('WithConntrackState')) { $parameters['with-conntrack-state'] = $WithConntrackState }
@@ -18864,6 +21659,8 @@ Do not check whether the VM is running, used internally during migration. Only r
 The cluster node name.
 .PARAMETER Skiplock
 Ignore locks - only root is allowed to use this option.
+.PARAMETER SyncTimeOnResume
+Override the 'sync-time-on-resume' setting from the VM's guest agent (QGA) config for this resume only. Controls whether the guest's clock is synchronized after resuming the VM.
 .PARAMETER Vmid
 The (unique) ID of the VM.
 .OUTPUTS
@@ -18884,6 +21681,9 @@ PveResponse. Return response.
         [Parameter(ValueFromPipelineByPropertyName)]
         [bool]$Skiplock,
 
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$SyncTimeOnResume,
+
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
         [int]$Vmid
     )
@@ -18892,6 +21692,7 @@ PveResponse. Return response.
         $parameters = @{}
         if($PSBoundParameters.ContainsKey('Nocheck')) { $parameters['nocheck'] = $Nocheck }
         if($PSBoundParameters.ContainsKey('Skiplock')) { $parameters['skiplock'] = $Skiplock }
+        if($PSBoundParameters.ContainsKey('SyncTimeOnResume')) { $parameters['sync-time-on-resume'] = $SyncTimeOnResume }
 
         if ($PSCmdlet.ShouldProcess("/nodes/$Node/qemu/$Vmid/status/resume", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/nodes/$Node/qemu/$Vmid/status/resume" -Parameters $parameters }
     }
@@ -19235,6 +22036,8 @@ Migration traffic is encrypted using an SSH tunnel by default. On secure, comple
 The cluster node name.
 .PARAMETER Online
 Use online/live migration if VM is running. Ignored if VM is stopped.
+.PARAMETER SkipConfigCheck
+For intra-cluster migration. Skip checking if the configuration can be parsed successfully by the target. Using this flag can lead to dropped configuration options if the target is too old to parse them.
 .PARAMETER Target
 Target node.
 .PARAMETER Targetstorage
@@ -19273,6 +22076,9 @@ PveResponse. Return response.
         [Parameter(ValueFromPipelineByPropertyName)]
         [bool]$Online,
 
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$SkipConfigCheck,
+
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
         [string]$Target,
 
@@ -19296,6 +22102,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('MigrationNetwork')) { $parameters['migration_network'] = $MigrationNetwork }
         if($PSBoundParameters.ContainsKey('MigrationType')) { $parameters['migration_type'] = $MigrationType }
         if($PSBoundParameters.ContainsKey('Online')) { $parameters['online'] = $Online }
+        if($PSBoundParameters.ContainsKey('SkipConfigCheck')) { $parameters['skip-config-check'] = $SkipConfigCheck }
         if($PSBoundParameters.ContainsKey('Target')) { $parameters['target'] = $Target }
         if($PSBoundParameters.ContainsKey('Targetstorage')) { $parameters['targetstorage'] = $Targetstorage }
         if($PSBoundParameters.ContainsKey('WithConntrackState')) { $parameters['with-conntrack-state'] = $WithConntrackState }
@@ -19312,6 +22119,8 @@ function New-PveNodesQemuRemoteMigrate
 Migrate virtual machine to a remote cluster. Creates a new migration task. EXPERIMENTAL feature!
 .PARAMETER PveTicket
 Ticket data connection.
+.PARAMETER AllowNewUid
+Allow the migration if another guest in the target cluster already has the uid of this guest. The migrated guest then gets a new uid.
 .PARAMETER Bwlimit
 Override I/O bandwidth limit (in KiB/s).
 .PARAMETER Delete
@@ -19338,6 +22147,9 @@ PveResponse. Return response.
     Param(
         [Parameter(ValueFromPipelineByPropertyName)]
         [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$AllowNewUid,
 
         [Parameter(ValueFromPipelineByPropertyName)]
         [int]$Bwlimit,
@@ -19369,6 +22181,7 @@ PveResponse. Return response.
 
     process {
         $parameters = @{}
+        if($PSBoundParameters.ContainsKey('AllowNewUid')) { $parameters['allow-new-uid'] = $AllowNewUid }
         if($PSBoundParameters.ContainsKey('Bwlimit')) { $parameters['bwlimit'] = $Bwlimit }
         if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
         if($PSBoundParameters.ContainsKey('Online')) { $parameters['online'] = $Online }
@@ -19741,6 +22554,8 @@ The cluster node name.
 The name of the snapshot.
 .PARAMETER Start
 Whether the VM should get started after rolling back successfully. (Note: VMs will be automatically started if the snapshot includes RAM.)
+.PARAMETER SyncTimeOnResume
+Override the 'sync-time-on-resume' setting from the VM's guest agent (QGA) config for this rollback only. Controls whether the guest's clock is synchronized after the RAM state is restored.
 .PARAMETER Vmid
 The (unique) ID of the VM.
 .OUTPUTS
@@ -19761,6 +22576,9 @@ PveResponse. Return response.
         [Parameter(ValueFromPipelineByPropertyName)]
         [bool]$Start,
 
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$SyncTimeOnResume,
+
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
         [int]$Vmid
     )
@@ -19768,6 +22586,7 @@ PveResponse. Return response.
     process {
         $parameters = @{}
         if($PSBoundParameters.ContainsKey('Start')) { $parameters['start'] = $Start }
+        if($PSBoundParameters.ContainsKey('SyncTimeOnResume')) { $parameters['sync-time-on-resume'] = $SyncTimeOnResume }
 
         if ($PSCmdlet.ShouldProcess("/nodes/$Node/qemu/$Vmid/snapshot/$Snapname/rollback", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/nodes/$Node/qemu/$Vmid/snapshot/$Snapname/rollback" -Parameters $parameters }
     }
@@ -19981,6 +22800,8 @@ function New-PveNodesLxc
 Create or restore a container.
 .PARAMETER PveTicket
 Ticket data connection.
+.PARAMETER AllowIdentityMismatch
+Allow overwriting an existing guest with a backup of another guest, as detected by a different 'uid' in 'meta'. The guest then keeps its own uid. Not needed to restore a backup again over a guest that an unfinished restore of that backup left behind. A restore from standard input over a container that has a uid always needs this option, as the backup cannot be checked beforehand.
 .PARAMETER Arch
 OS architecture type. Enum: amd64,i386,arm64,armhf,riscv32,riscv64
 .PARAMETER Bwlimit
@@ -20024,7 +22845,7 @@ Amount of RAM for the container in MB.
 .PARAMETER MpN
 Use volume as container mount point. Use the special syntax STORAGE_ID:SIZE_IN_GiB to allocate a new volume.
 .PARAMETER Nameserver
-Sets DNS server IP address for a container. Create will automatically use the setting from the host if you neither set searchdomain nor nameserver.
+Comma-separated list of IP addresses. Sets the addresses of the DNS servers of the container. Create will automatically use the setting from the host if you neither set searchdomain nor nameserver.
 .PARAMETER NetN
 Specifies network interfaces for the container.
 .PARAMETER Node
@@ -20066,7 +22887,7 @@ Time zone to use in the container. If option isn't set, then nothing will be don
 .PARAMETER Tty
 Specify the number of tty available to the container
 .PARAMETER Unique
-Assign a unique random ethernet address.
+Assign a unique random ethernet address and do not adopt the guest uid of the backup.
 .PARAMETER Unprivileged
 Makes the container run as unprivileged user. For creation, the default is 1. For restore, the default is the value from the backup. (Should not be modified manually.)
 .PARAMETER UnusedN
@@ -20081,6 +22902,9 @@ PveResponse. Return response.
     Param(
         [Parameter(ValueFromPipelineByPropertyName)]
         [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$AllowIdentityMismatch,
 
         [Parameter(ValueFromPipelineByPropertyName)]
         [ValidateSet('amd64','i386','arm64','armhf','riscv32','riscv64')]
@@ -20227,6 +23051,7 @@ PveResponse. Return response.
 
     process {
         $parameters = @{}
+        if($PSBoundParameters.ContainsKey('AllowIdentityMismatch')) { $parameters['allow-identity-mismatch'] = $AllowIdentityMismatch }
         if($PSBoundParameters.ContainsKey('Arch')) { $parameters['arch'] = $Arch }
         if($PSBoundParameters.ContainsKey('Bwlimit')) { $parameters['bwlimit'] = $Bwlimit }
         if($PSBoundParameters.ContainsKey('Cmode')) { $parameters['cmode'] = $Cmode }
@@ -20454,7 +23279,7 @@ Amount of RAM for the container in MB.
 .PARAMETER MpN
 Use volume as container mount point. Use the special syntax STORAGE_ID:SIZE_IN_GiB to allocate a new volume.
 .PARAMETER Nameserver
-Sets DNS server IP address for a container. Create will automatically use the setting from the host if you neither set searchdomain nor nameserver.
+Comma-separated list of IP addresses. Sets the addresses of the DNS servers of the container. Create will automatically use the setting from the host if you neither set searchdomain nor nameserver.
 .PARAMETER NetN
 Specifies network interfaces for the container.
 .PARAMETER Node
@@ -21855,7 +24680,7 @@ PveResponse. Return response.
         [Parameter(ValueFromPipelineByPropertyName)]
         [PveTicket]$PveTicket,
 
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [Parameter(ValueFromPipelineByPropertyName)]
         [string]$Cidr,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -22791,6 +25616,8 @@ function New-PveNodesLxcRemoteMigrate
 Migrate the container to another cluster. Creates a new migration task. EXPERIMENTAL feature!
 .PARAMETER PveTicket
 Ticket data connection.
+.PARAMETER AllowNewUid
+Allow the migration if another guest in the target cluster already has the uid of this guest. The migrated guest then gets a new uid.
 .PARAMETER Bwlimit
 Override I/O bandwidth limit (in KiB/s).
 .PARAMETER Delete
@@ -22821,6 +25648,9 @@ PveResponse. Return response.
     Param(
         [Parameter(ValueFromPipelineByPropertyName)]
         [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$AllowNewUid,
 
         [Parameter(ValueFromPipelineByPropertyName)]
         [float]$Bwlimit,
@@ -22858,6 +25688,7 @@ PveResponse. Return response.
 
     process {
         $parameters = @{}
+        if($PSBoundParameters.ContainsKey('AllowNewUid')) { $parameters['allow-new-uid'] = $AllowNewUid }
         if($PSBoundParameters.ContainsKey('Bwlimit')) { $parameters['bwlimit'] = $Bwlimit }
         if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
         if($PSBoundParameters.ContainsKey('Online')) { $parameters['online'] = $Online }
@@ -22927,6 +25758,8 @@ The cluster node name.
 Use online/live migration.
 .PARAMETER Restart
 Use restart migration
+.PARAMETER SkipConfigCheck
+For intra-cluster migration. Skip checking if the configuration can be parsed successfully by the target. Using this flag can lead to dropped or ignored configuration options if the target is too old to parse them.
 .PARAMETER Target
 Target node.
 .PARAMETER TargetStorage
@@ -22956,6 +25789,9 @@ PveResponse. Return response.
         [Parameter(ValueFromPipelineByPropertyName)]
         [bool]$Restart,
 
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$SkipConfigCheck,
+
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
         [string]$Target,
 
@@ -22974,6 +25810,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Bwlimit')) { $parameters['bwlimit'] = $Bwlimit }
         if($PSBoundParameters.ContainsKey('Online')) { $parameters['online'] = $Online }
         if($PSBoundParameters.ContainsKey('Restart')) { $parameters['restart'] = $Restart }
+        if($PSBoundParameters.ContainsKey('SkipConfigCheck')) { $parameters['skip-config-check'] = $SkipConfigCheck }
         if($PSBoundParameters.ContainsKey('Target')) { $parameters['target'] = $Target }
         if($PSBoundParameters.ContainsKey('TargetStorage')) { $parameters['target-storage'] = $TargetStorage }
         if($PSBoundParameters.ContainsKey('Timeout')) { $parameters['timeout'] = $Timeout }
@@ -24735,7 +27572,7 @@ Use specific network for all ceph related traffic
 .PARAMETER Node
 The cluster node name.
 .PARAMETER PgBits
-Placement group bits, used to specify the default number of placement groups. Depreacted. This setting was deprecated in recent Ceph versions.
+Placement group bits, used to specify the default number of placement groups. Deprecated. This setting has been ignored since Ceph Nautilus.
 .PARAMETER Size
 Targeted number of replicas per object
 .OUTPUTS
@@ -25166,9 +28003,9 @@ Backup mode. Enum: snapshot,suspend,stop
 .PARAMETER Node
 Only run if executed on this node.
 .PARAMETER NotesTemplate
-Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
+Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, {{uid}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
 .PARAMETER NotificationMode
-Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not. Enum: auto,legacy-sendmail,notification-system
+Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not. If set to 'none', no notification will be sent. Enum: auto,legacy-sendmail,notification-system,none
 .PARAMETER PbsChangeDetectionMode
 PBS mode used to detect file changes and switch encoding format for container backups. Enum: legacy,data,metadata
 .PARAMETER Performance
@@ -25261,7 +28098,7 @@ PveResponse. Return response.
         [string]$NotesTemplate,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('auto','legacy-sendmail','notification-system')]
+        [ValidateSet('auto','legacy-sendmail','notification-system','none')]
         [string]$NotificationMode,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -25463,7 +28300,7 @@ Ticket data connection.
 .PARAMETER Node
 The cluster node name.
 .PARAMETER Service
-Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
+Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pve-notify-worker,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -25477,7 +28314,7 @@ PveResponse. Return response.
         [string]$Node,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('chrony','corosync','cron','ksmtuned','lxcfs','postfix','proxmox-firewall','pve-cluster','pve-firewall','pve-ha-crm','pve-ha-lrm','pve-lxc-syscalld','pvedaemon','pvefw-logger','pveproxy','pvescheduler','pvestatd','qmeventd','spiceproxy','sshd','syslog','systemd-journald','systemd-timesyncd')]
+        [ValidateNotNullOrEmpty()][ValidateSet('chrony','corosync','cron','ksmtuned','lxcfs','postfix','proxmox-firewall','pve-cluster','pve-firewall','pve-ha-crm','pve-ha-lrm','pve-lxc-syscalld','pve-notify-worker','pvedaemon','pvefw-logger','pveproxy','pvescheduler','pvestatd','qmeventd','spiceproxy','sshd','syslog','systemd-journald','systemd-timesyncd')]
         [string]$Service
     )
 
@@ -25496,7 +28333,7 @@ Ticket data connection.
 .PARAMETER Node
 The cluster node name.
 .PARAMETER Service
-Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
+Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pve-notify-worker,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -25510,7 +28347,7 @@ PveResponse. Return response.
         [string]$Node,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('chrony','corosync','cron','ksmtuned','lxcfs','postfix','proxmox-firewall','pve-cluster','pve-firewall','pve-ha-crm','pve-ha-lrm','pve-lxc-syscalld','pvedaemon','pvefw-logger','pveproxy','pvescheduler','pvestatd','qmeventd','spiceproxy','sshd','syslog','systemd-journald','systemd-timesyncd')]
+        [ValidateNotNullOrEmpty()][ValidateSet('chrony','corosync','cron','ksmtuned','lxcfs','postfix','proxmox-firewall','pve-cluster','pve-firewall','pve-ha-crm','pve-ha-lrm','pve-lxc-syscalld','pve-notify-worker','pvedaemon','pvefw-logger','pveproxy','pvescheduler','pvestatd','qmeventd','spiceproxy','sshd','syslog','systemd-journald','systemd-timesyncd')]
         [string]$Service
     )
 
@@ -25529,7 +28366,7 @@ Ticket data connection.
 .PARAMETER Node
 The cluster node name.
 .PARAMETER Service
-Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
+Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pve-notify-worker,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -25543,7 +28380,7 @@ PveResponse. Return response.
         [string]$Node,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('chrony','corosync','cron','ksmtuned','lxcfs','postfix','proxmox-firewall','pve-cluster','pve-firewall','pve-ha-crm','pve-ha-lrm','pve-lxc-syscalld','pvedaemon','pvefw-logger','pveproxy','pvescheduler','pvestatd','qmeventd','spiceproxy','sshd','syslog','systemd-journald','systemd-timesyncd')]
+        [ValidateNotNullOrEmpty()][ValidateSet('chrony','corosync','cron','ksmtuned','lxcfs','postfix','proxmox-firewall','pve-cluster','pve-firewall','pve-ha-crm','pve-ha-lrm','pve-lxc-syscalld','pve-notify-worker','pvedaemon','pvefw-logger','pveproxy','pvescheduler','pvestatd','qmeventd','spiceproxy','sshd','syslog','systemd-journald','systemd-timesyncd')]
         [string]$Service
     )
 
@@ -25562,7 +28399,7 @@ Ticket data connection.
 .PARAMETER Node
 The cluster node name.
 .PARAMETER Service
-Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
+Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pve-notify-worker,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -25576,7 +28413,7 @@ PveResponse. Return response.
         [string]$Node,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('chrony','corosync','cron','ksmtuned','lxcfs','postfix','proxmox-firewall','pve-cluster','pve-firewall','pve-ha-crm','pve-ha-lrm','pve-lxc-syscalld','pvedaemon','pvefw-logger','pveproxy','pvescheduler','pvestatd','qmeventd','spiceproxy','sshd','syslog','systemd-journald','systemd-timesyncd')]
+        [ValidateNotNullOrEmpty()][ValidateSet('chrony','corosync','cron','ksmtuned','lxcfs','postfix','proxmox-firewall','pve-cluster','pve-firewall','pve-ha-crm','pve-ha-lrm','pve-lxc-syscalld','pve-notify-worker','pvedaemon','pvefw-logger','pveproxy','pvescheduler','pvestatd','qmeventd','spiceproxy','sshd','syslog','systemd-journald','systemd-timesyncd')]
         [string]$Service
     )
 
@@ -25595,7 +28432,7 @@ Ticket data connection.
 .PARAMETER Node
 The cluster node name.
 .PARAMETER Service
-Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
+Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pve-notify-worker,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -25609,7 +28446,7 @@ PveResponse. Return response.
         [string]$Node,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('chrony','corosync','cron','ksmtuned','lxcfs','postfix','proxmox-firewall','pve-cluster','pve-firewall','pve-ha-crm','pve-ha-lrm','pve-lxc-syscalld','pvedaemon','pvefw-logger','pveproxy','pvescheduler','pvestatd','qmeventd','spiceproxy','sshd','syslog','systemd-journald','systemd-timesyncd')]
+        [ValidateNotNullOrEmpty()][ValidateSet('chrony','corosync','cron','ksmtuned','lxcfs','postfix','proxmox-firewall','pve-cluster','pve-firewall','pve-ha-crm','pve-ha-lrm','pve-lxc-syscalld','pve-notify-worker','pvedaemon','pvefw-logger','pveproxy','pvescheduler','pvestatd','qmeventd','spiceproxy','sshd','syslog','systemd-journald','systemd-timesyncd')]
         [string]$Service
     )
 
@@ -25628,7 +28465,7 @@ Ticket data connection.
 .PARAMETER Node
 The cluster node name.
 .PARAMETER Service
-Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
+Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pve-notify-worker,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -25642,7 +28479,7 @@ PveResponse. Return response.
         [string]$Node,
 
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('chrony','corosync','cron','ksmtuned','lxcfs','postfix','proxmox-firewall','pve-cluster','pve-firewall','pve-ha-crm','pve-ha-lrm','pve-lxc-syscalld','pvedaemon','pvefw-logger','pveproxy','pvescheduler','pvestatd','qmeventd','spiceproxy','sshd','syslog','systemd-journald','systemd-timesyncd')]
+        [ValidateNotNullOrEmpty()][ValidateSet('chrony','corosync','cron','ksmtuned','lxcfs','postfix','proxmox-firewall','pve-cluster','pve-firewall','pve-ha-crm','pve-ha-lrm','pve-lxc-syscalld','pve-notify-worker','pvedaemon','pvefw-logger','pveproxy','pvescheduler','pvestatd','qmeventd','spiceproxy','sshd','syslog','systemd-journald','systemd-timesyncd')]
         [string]$Service
     )
 
@@ -25877,6 +28714,8 @@ Default gateway address.
 Default ipv6 gateway address.
 .PARAMETER Iface
 Network interface name.
+.PARAMETER IpForward
+Enable IPv4 forwarding on the interface, which is needed for interfaces that receive routed traffic, for example the uplinks of an SDN zone with a dedicated VRF. If not set, forwarding follows the defaults of the interface.
 .PARAMETER Mtu
 MTU.
 .PARAMETER Netmask
@@ -25903,6 +28742,8 @@ Network interface type Enum: bridge,bond,eth,alias,vlan,fabric,OVSBridge,OVSBond
 vlan-id for a custom named vlan interface (ifupdown2 only).
 .PARAMETER VlanRawDevice
 Specify the raw interface for the vlan interface.
+.PARAMETER Vrf
+VRF master interface.
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -25963,6 +28804,9 @@ PveResponse. Return response.
         [string]$Iface,
 
         [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$IpForward,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
         [int]$Mtu,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -26000,7 +28844,10 @@ PveResponse. Return response.
         [int]$VlanId,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$VlanRawDevice
+        [string]$VlanRawDevice,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Vrf
     )
 
     process {
@@ -26021,6 +28868,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Gateway')) { $parameters['gateway'] = $Gateway }
         if($PSBoundParameters.ContainsKey('Gateway6')) { $parameters['gateway6'] = $Gateway6 }
         if($PSBoundParameters.ContainsKey('Iface')) { $parameters['iface'] = $Iface }
+        if($PSBoundParameters.ContainsKey('IpForward')) { $parameters['ip-forward'] = $IpForward }
         if($PSBoundParameters.ContainsKey('Mtu')) { $parameters['mtu'] = $Mtu }
         if($PSBoundParameters.ContainsKey('Netmask')) { $parameters['netmask'] = $Netmask }
         if($PSBoundParameters.ContainsKey('Netmask6')) { $parameters['netmask6'] = $Netmask6 }
@@ -26033,6 +28881,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Type')) { $parameters['type'] = $Type }
         if($PSBoundParameters.ContainsKey('VlanId')) { $parameters['vlan-id'] = $VlanId }
         if($PSBoundParameters.ContainsKey('VlanRawDevice')) { $parameters['vlan-raw-device'] = $VlanRawDevice }
+        if($PSBoundParameters.ContainsKey('Vrf')) { $parameters['vrf'] = $Vrf }
 
         if ($PSCmdlet.ShouldProcess("/nodes/$Node/network", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/nodes/$Node/network" -Parameters $parameters }
     }
@@ -26178,6 +29027,8 @@ Default gateway address.
 Default ipv6 gateway address.
 .PARAMETER Iface
 Network interface name.
+.PARAMETER IpForward
+Enable IPv4 forwarding on the interface, which is needed for interfaces that receive routed traffic, for example the uplinks of an SDN zone with a dedicated VRF. If not set, forwarding follows the defaults of the interface.
 .PARAMETER Mtu
 MTU.
 .PARAMETER Netmask
@@ -26204,6 +29055,8 @@ Network interface type Enum: bridge,bond,eth,alias,vlan,fabric,OVSBridge,OVSBond
 vlan-id for a custom named vlan interface (ifupdown2 only).
 .PARAMETER VlanRawDevice
 Specify the raw interface for the vlan interface.
+.PARAMETER Vrf
+VRF master interface.
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -26267,6 +29120,9 @@ PveResponse. Return response.
         [string]$Iface,
 
         [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$IpForward,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
         [int]$Mtu,
 
         [Parameter(ValueFromPipelineByPropertyName)]
@@ -26304,7 +29160,10 @@ PveResponse. Return response.
         [int]$VlanId,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$VlanRawDevice
+        [string]$VlanRawDevice,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Vrf
     )
 
     process {
@@ -26325,6 +29184,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
         if($PSBoundParameters.ContainsKey('Gateway')) { $parameters['gateway'] = $Gateway }
         if($PSBoundParameters.ContainsKey('Gateway6')) { $parameters['gateway6'] = $Gateway6 }
+        if($PSBoundParameters.ContainsKey('IpForward')) { $parameters['ip-forward'] = $IpForward }
         if($PSBoundParameters.ContainsKey('Mtu')) { $parameters['mtu'] = $Mtu }
         if($PSBoundParameters.ContainsKey('Netmask')) { $parameters['netmask'] = $Netmask }
         if($PSBoundParameters.ContainsKey('Netmask6')) { $parameters['netmask6'] = $Netmask6 }
@@ -26337,6 +29197,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Type')) { $parameters['type'] = $Type }
         if($PSBoundParameters.ContainsKey('VlanId')) { $parameters['vlan-id'] = $VlanId }
         if($PSBoundParameters.ContainsKey('VlanRawDevice')) { $parameters['vlan-raw-device'] = $VlanRawDevice }
+        if($PSBoundParameters.ContainsKey('Vrf')) { $parameters['vrf'] = $Vrf }
 
         if ($PSCmdlet.ShouldProcess("/nodes/$Node/network/$Iface", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/nodes/$Node/network/$Iface" -Parameters $parameters }
     }
@@ -26789,6 +29650,41 @@ PveResponse. Return response.
     }
 }
 
+function Get-PveNodesScanNvmeof
+{
+<#
+.DESCRIPTION
+List the NVMe over TCP subsystems offered to this node by a discovery controller.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.PARAMETER Portal
+IPv4 or bracketed IPv6 discovery address with an optional port. Without a port, try 8009 then 4420.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Portal
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Portal')) { $parameters['portal'] = $Portal }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/scan/nvmeof" -Parameters $parameters
+    }
+}
+
 function Get-PveNodesScanLvm
 {
 <#
@@ -27034,6 +29930,268 @@ PveResponse. Return response.
 
     process {
         return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/hardware/usb"
+    }
+}
+
+function Get-PveNodesSan
+{
+<#
+.DESCRIPTION
+Directory index.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/san"
+    }
+}
+
+function Get-PveNodesSanIscsi
+{
+<#
+.DESCRIPTION
+Node iSCSI index.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/san/iscsi"
+    }
+}
+
+function Get-PveNodesSanIscsiStatus
+{
+<#
+.DESCRIPTION
+Report the iSCSI initiator identity and availability.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/san/iscsi/status"
+    }
+}
+
+function Get-PveNodesSanIscsiTarget
+{
+<#
+.DESCRIPTION
+List iSCSI targets and their sessions and devices.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/san/iscsi/target"
+    }
+}
+
+function Get-PveNodesSanNvmeof
+{
+<#
+.DESCRIPTION
+Node NVMe over Fabrics index.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/san/nvmeof"
+    }
+}
+
+function Get-PveNodesSanNvmeofStatus
+{
+<#
+.DESCRIPTION
+Report the NVMe host identity and nvme-cli availability.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/san/nvmeof/status"
+    }
+}
+
+function Get-PveNodesSanNvmeofController
+{
+<#
+.DESCRIPTION
+List connected NVMe over Fabrics controllers and their states.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/san/nvmeof/controller"
+    }
+}
+
+function Remove-PveNodesSanNvmeofController
+{
+<#
+.DESCRIPTION
+Disconnect one fabrics controller. Refuse when a namespace in use has no other usable path. A storage still listing the portal reconnects it on activation.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Controller
+The fabrics controller name, for example nvme3.
+.PARAMETER Node
+The cluster node name.
+.PARAMETER Portal
+Refuse unless the controller still has this portal.
+.PARAMETER Subsysnqn
+Refuse unless the controller still has this subsystem NQN.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Controller,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Portal,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Subsysnqn
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Portal')) { $parameters['portal'] = $Portal }
+        if($PSBoundParameters.ContainsKey('Subsysnqn')) { $parameters['subsysnqn'] = $Subsysnqn }
+
+        if ($PSCmdlet.ShouldProcess("/nodes/$Node/san/nvmeof/controller/$Controller", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/nodes/$Node/san/nvmeof/controller/$Controller" -Parameters $parameters }
+    }
+}
+
+function Get-PveNodesSanLuns
+{
+<#
+.DESCRIPTION
+List the SAN LUNs of the node with their paths and cached usage.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/san/luns"
     }
 }
 
@@ -28275,9 +31433,9 @@ Create an LVM Volume Group
 .PARAMETER PveTicket
 Ticket data connection.
 .PARAMETER AddStorage
-Configure storage using the Volume Group
+Configure storage using the Volume Group. On a SAN LUN, this adds a new shared storage for all nodes. On a local disk, the storage is for this node, or this node joins a matching storage of that ID.
 .PARAMETER Device
-The block device you want to create the volume group on
+The block device you want to create the volume group on. Multipath mapped devices are supported.
 .PARAMETER Name
 The storage identifier.
 .PARAMETER Node
@@ -28318,7 +31476,7 @@ function Remove-PveNodesDisksLvm
 {
 <#
 .DESCRIPTION
-Remove an LVM Volume Group.
+Remove an LVM Volume Group. Refused if a shared storage is configured with a volume group of that name.
 .PARAMETER PveTicket
 Ticket data connection.
 .PARAMETER CleanupConfig
@@ -28929,7 +32087,7 @@ Wipe a disk or partition.
 .PARAMETER PveTicket
 Ticket data connection.
 .PARAMETER Disk
-Block device name
+Block device name. A SAN LUN can also be given by a by-id or mapper name.
 .PARAMETER Node
 The cluster node name.
 .OUTPUTS
@@ -29051,6 +32209,33 @@ PveResponse. Return response.
     }
 }
 
+function Get-PveNodesAptUpdateChangelogs
+{
+<#
+.DESCRIPTION
+Get the changelog entries for pending updates, grouped by source package.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/apt/update-changelogs"
+    }
+}
+
 function Get-PveNodesAptChangelog
 {
 <#
@@ -29089,6 +32274,195 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('Version')) { $parameters['version'] = $Version }
 
         return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/apt/changelog" -Parameters $parameters
+    }
+}
+
+function Get-PveNodesAptHistory
+{
+<#
+.DESCRIPTION
+List past APT transactions and their package changes, newest first.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Limit
+List at most this many transactions.
+.PARAMETER Node
+The cluster node name.
+.PARAMETER Package
+Only list transactions that changed this package.
+.PARAMETER Since
+Only list transactions that started at or after this Unix epoch.
+.PARAMETER Until
+Only list transactions that started at or before this Unix epoch.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Limit,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Package,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Since,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Until
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Limit')) { $parameters['limit'] = $Limit }
+        if($PSBoundParameters.ContainsKey('Package')) { $parameters['package'] = $Package }
+        if($PSBoundParameters.ContainsKey('Since')) { $parameters['since'] = $Since }
+        if($PSBoundParameters.ContainsKey('Until')) { $parameters['until'] = $Until }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/apt/history" -Parameters $parameters
+    }
+}
+
+function Get-PveNodesAptTermlog
+{
+<#
+.DESCRIPTION
+Get the terminal output of a past APT transaction.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Format
+Format of the output, 'styled' keeps bold, dim and the basic foreground colors as SGR escape sequences, each setting the complete style and none spanning a line break. Enum: plain,styled
+.PARAMETER Node
+The cluster node name.
+.PARAMETER StartIndex
+Start index of the transaction, as listed in the APT history.
+.PARAMETER StartTime
+Start time of the transaction, as listed in the APT history.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('plain','styled')]
+        [string]$Format,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [long]$StartIndex,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [int]$StartTime
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Format')) { $parameters['format'] = $Format }
+        if($PSBoundParameters.ContainsKey('StartIndex')) { $parameters['start-index'] = $StartIndex }
+        if($PSBoundParameters.ContainsKey('StartTime')) { $parameters['start-time'] = $StartTime }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/apt/termlog" -Parameters $parameters
+    }
+}
+
+function Get-PveNodesAptInstalledChangelog
+{
+<#
+.DESCRIPTION
+Get the Debian changelog that an installed package ships, optionally limited to a version range.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Name
+Name of the installed package.
+.PARAMETER Node
+The cluster node name.
+.PARAMETER SinceVersion
+Only list the entries of versions later than this one.
+.PARAMETER ToVersion
+Only list the entries of versions up to including this one, or only the newest entry if the changelog does not list this version.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Name,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$SinceVersion,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ToVersion
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Name')) { $parameters['name'] = $Name }
+        if($PSBoundParameters.ContainsKey('SinceVersion')) { $parameters['since-version'] = $SinceVersion }
+        if($PSBoundParameters.ContainsKey('ToVersion')) { $parameters['to-version'] = $ToVersion }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/apt/installed-changelog" -Parameters $parameters
+    }
+}
+
+function Get-PveNodesAptTransactionChangelogs
+{
+<#
+.DESCRIPTION
+Get the changelog entries for the package changes of a past APT transaction, from the changelogs of the installed packages.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Node
+The cluster node name.
+.PARAMETER StartIndex
+Start index of the transaction, as listed in the APT history.
+.PARAMETER StartTime
+Start time of the transaction, as listed in the APT history.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [long]$StartIndex,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [int]$StartTime
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('StartIndex')) { $parameters['start-index'] = $StartIndex }
+        if($PSBoundParameters.ContainsKey('StartTime')) { $parameters['start-time'] = $StartTime }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/apt/transaction-changelogs" -Parameters $parameters
     }
 }
 
@@ -29680,7 +33054,7 @@ Conntrack established timeout.
 .PARAMETER NfConntrackTcpTimeoutSynRecv
 Conntrack syn recv timeout.
 .PARAMETER Nftables
-Enable nftables based firewall (tech preview)
+Enable nftables based firewall.
 .PARAMETER Node
 The cluster node name.
 .PARAMETER Nosmurfs
@@ -30160,7 +33534,7 @@ Renew existing certificate from CA.
 .PARAMETER PveTicket
 Ticket data connection.
 .PARAMETER Force
-Force renewal even if expiry is more than 30 days away.
+Force renewal even if the certificate is not yet due for renewal.
 .PARAMETER Node
 The cluster node name.
 .OUTPUTS
@@ -30517,7 +33891,7 @@ function Get-PveNodesSdnFabricsNeighbors
 {
 <#
 .DESCRIPTION
-Get all neighbors for a fabric.
+Get all neighbors for a fabric, empty if this node is not part of it.
 .PARAMETER PveTicket
 Ticket data connection.
 .PARAMETER Fabric
@@ -30549,7 +33923,7 @@ function Get-PveNodesSdnFabricsInterfaces
 {
 <#
 .DESCRIPTION
-Get all interfaces for a fabric.
+Get all interfaces for a fabric, empty if this node is not part of it.
 .PARAMETER PveTicket
 Ticket data connection.
 .PARAMETER Fabric
@@ -30793,6 +34167,226 @@ PveResponse. Return response.
 
     process {
         return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/sdn/vnets/$Vnet/mac-vrf"
+    }
+}
+
+function Get-PveNodesAccessLog
+{
+<#
+.DESCRIPTION
+Read a page of the API access log of pveproxy and spiceproxy, including its rotated copies, newest requests first. A page ends once enough requests matched or after reading 512 MiB of log data, also without any match, and the next page continues at its 'next-cursor'. The values of query parameters are redacted for all but root@pam.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER After
+Only the requests logged after this position, the 'head-cursor' of an earlier page, to follow the log. Cannot be combined with 'cursor'.
+.PARAMETER AuthId
+Only requests whose user or API token contains this text, ignoring case, so a user also matches its own API tokens.
+.PARAMETER AuthIdExact
+Whether 'auth-id' only matches itself as a whole, so a user does not match its API tokens, and '-' matches requests without any.
+.PARAMETER Client
+Only requests from this client address.
+.PARAMETER Cursor
+Continue with the requests logged before this position, the 'next-cursor' of the previous page.
+.PARAMETER Limit
+The maximum number of requests to return.
+.PARAMETER MaxStatus
+Only responses with a known HTTP status code of at most this value.
+.PARAMETER Method
+Only requests with this HTTP method.
+.PARAMETER MinStatus
+Only responses with a known HTTP status code of at least this value.
+.PARAMETER Node
+The cluster node name.
+.PARAMETER Path
+Only requests whose path contains this text.
+.PARAMETER PathGroup
+Only requests whose path falls into this group, as the statistics list them.
+.PARAMETER Search
+Only requests whose client address, user or path contains this text, ignoring case.
+.PARAMETER Since
+Only requests logged at or after this UNIX epoch.
+.PARAMETER Until
+Only requests logged at or before this UNIX epoch.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$After,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$AuthId,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$AuthIdExact,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Client,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Cursor,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Limit,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$MaxStatus,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Method,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$MinStatus,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Path,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$PathGroup,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Search,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [long]$Since,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [long]$Until
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('After')) { $parameters['after'] = $After }
+        if($PSBoundParameters.ContainsKey('AuthId')) { $parameters['auth-id'] = $AuthId }
+        if($PSBoundParameters.ContainsKey('AuthIdExact')) { $parameters['auth-id-exact'] = $AuthIdExact }
+        if($PSBoundParameters.ContainsKey('Client')) { $parameters['client'] = $Client }
+        if($PSBoundParameters.ContainsKey('Cursor')) { $parameters['cursor'] = $Cursor }
+        if($PSBoundParameters.ContainsKey('Limit')) { $parameters['limit'] = $Limit }
+        if($PSBoundParameters.ContainsKey('MaxStatus')) { $parameters['max-status'] = $MaxStatus }
+        if($PSBoundParameters.ContainsKey('Method')) { $parameters['method'] = $Method }
+        if($PSBoundParameters.ContainsKey('MinStatus')) { $parameters['min-status'] = $MinStatus }
+        if($PSBoundParameters.ContainsKey('Path')) { $parameters['path'] = $Path }
+        if($PSBoundParameters.ContainsKey('PathGroup')) { $parameters['path-group'] = $PathGroup }
+        if($PSBoundParameters.ContainsKey('Search')) { $parameters['search'] = $Search }
+        if($PSBoundParameters.ContainsKey('Since')) { $parameters['since'] = $Since }
+        if($PSBoundParameters.ContainsKey('Until')) { $parameters['until'] = $Until }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/access-log" -Parameters $parameters
+    }
+}
+
+function Get-PveNodesAccessLogStats
+{
+<#
+.DESCRIPTION
+Count the requests of the API access log of pveproxy and spiceproxy, including its rotated copies, in a time range, which defaults to the last day. As the log is not ordered by time, the counting reads through the files like a page of the access log does, as much as one page at most, and tells which parts of the files it covered.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER AuthId
+Only requests whose user or API token contains this text, ignoring case, so a user also matches its own API tokens.
+.PARAMETER AuthIdExact
+Whether 'auth-id' only matches itself as a whole, so a user does not match its API tokens, and '-' matches requests without any.
+.PARAMETER Bucket
+The length of a histogram bucket in seconds, chosen for at most 300 buckets if not set.
+.PARAMETER Client
+Only requests from this client address.
+.PARAMETER MaxStatus
+Only responses with a known HTTP status code of at most this value.
+.PARAMETER Method
+Only requests with this HTTP method.
+.PARAMETER MinStatus
+Only responses with a known HTTP status code of at least this value.
+.PARAMETER Node
+The cluster node name.
+.PARAMETER Path
+Only requests whose path contains this text.
+.PARAMETER PathGroup
+Only requests whose path falls into this group, as the statistics list them.
+.PARAMETER Search
+Only requests whose client address, user or path contains this text, ignoring case.
+.PARAMETER Since
+Only requests logged at or after this UNIX epoch.
+.PARAMETER Top
+The number of values with the most requests to list.
+.PARAMETER Until
+Only requests logged at or before this UNIX epoch.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$AuthId,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$AuthIdExact,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [long]$Bucket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Client,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$MaxStatus,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Method,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$MinStatus,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Path,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$PathGroup,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Search,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [long]$Since,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Top,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [long]$Until
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('AuthId')) { $parameters['auth-id'] = $AuthId }
+        if($PSBoundParameters.ContainsKey('AuthIdExact')) { $parameters['auth-id-exact'] = $AuthIdExact }
+        if($PSBoundParameters.ContainsKey('Bucket')) { $parameters['bucket'] = $Bucket }
+        if($PSBoundParameters.ContainsKey('Client')) { $parameters['client'] = $Client }
+        if($PSBoundParameters.ContainsKey('MaxStatus')) { $parameters['max-status'] = $MaxStatus }
+        if($PSBoundParameters.ContainsKey('Method')) { $parameters['method'] = $Method }
+        if($PSBoundParameters.ContainsKey('MinStatus')) { $parameters['min-status'] = $MinStatus }
+        if($PSBoundParameters.ContainsKey('Path')) { $parameters['path'] = $Path }
+        if($PSBoundParameters.ContainsKey('PathGroup')) { $parameters['path-group'] = $PathGroup }
+        if($PSBoundParameters.ContainsKey('Search')) { $parameters['search'] = $Search }
+        if($PSBoundParameters.ContainsKey('Since')) { $parameters['since'] = $Since }
+        if($PSBoundParameters.ContainsKey('Top')) { $parameters['top'] = $Top }
+        if($PSBoundParameters.ContainsKey('Until')) { $parameters['until'] = $Until }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/nodes/$Node/access-log/stats" -Parameters $parameters
     }
 }
 
@@ -31999,15 +35593,95 @@ PveResponse. Return response.
     }
 }
 
-function Get-PveStorage
+function Set-PveNodesMaintenance
 {
 <#
 .DESCRIPTION
-Storage index.
+Enable or disable maintenance mode for the node. Currently, this only requests the HA node maintenance mode.
 .PARAMETER PveTicket
 Ticket data connection.
-.PARAMETER Type
-Only list storage of specific type Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,pbs,rbd,zfs,zfspool
+.PARAMETER MaintenanceMode
+Specifies whether the maintenance mode for the specified node should be enabled or disabled. Enum: enable,disable
+.PARAMETER Node
+The cluster node name.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [ValidateNotNullOrEmpty()][ValidateSet('enable','disable')]
+        [string]$MaintenanceMode,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Node
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('MaintenanceMode')) { $parameters['maintenance-mode'] = $MaintenanceMode }
+
+        if ($PSCmdlet.ShouldProcess("/nodes/$Node/maintenance", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/nodes/$Node/maintenance" -Parameters $parameters }
+    }
+}
+
+function Get-PvePlugins
+{
+<#
+.DESCRIPTION
+Directory index.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/plugins"
+    }
+}
+
+function Get-PvePluginsStorage
+{
+<#
+.DESCRIPTION
+Directory index.
+.PARAMETER PveTicket
+Ticket data connection.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/plugins/storage"
+    }
+}
+
+function Get-PvePluginsStoragePlugin
+{
+<#
+.DESCRIPTION
+List all available storage plugins and their metadata.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Origin
+Only list plugins of this origin. Enum: builtin,custom
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -32018,3008 +35692,43 @@ PveResponse. Return response.
         [PveTicket]$PveTicket,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('btrfs','cephfs','cifs','dir','esxi','iscsi','iscsidirect','lvm','lvmthin','nfs','pbs','rbd','zfs','zfspool')]
+        [ValidateSet('builtin','custom')]
+        [string]$Origin
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Origin')) { $parameters['origin'] = $Origin }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/plugins/storage/plugin" -Parameters $parameters
+    }
+}
+
+function Get-PvePluginsStoragePluginIdx
+{
+<#
+.DESCRIPTION
+Fetch metadata of a storage plugin.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Type
+The type of the storage plugin. Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,nvmeof,pbs,rbd,zfs,zfspool
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [ValidateNotNullOrEmpty()][ValidateSet('btrfs','cephfs','cifs','dir','esxi','iscsi','iscsidirect','lvm','lvmthin','nfs','nvmeof','pbs','rbd','zfs','zfspool')]
         [string]$Type
     )
 
     process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Type')) { $parameters['type'] = $Type }
-
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/storage" -Parameters $parameters
-    }
-}
-
-function New-PveStorage
-{
-<#
-.DESCRIPTION
-Create a new storage.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Authsupported
-Authsupported.
-.PARAMETER Base
-Base volume. This volume is automatically activated.
-.PARAMETER Blocksize
-ZFS block size
-.PARAMETER Bwlimit
-Set I/O bandwidth limit for various operations (in KiB/s).
-.PARAMETER ComstarHg
-host group for comstar views
-.PARAMETER ComstarTg
-target group for comstar views
-.PARAMETER Content
-Allowed content types. NOTE: the value 'rootdir' is used for Containers, and value 'images' for VMs.
-.PARAMETER ContentDirs
-Overrides for default content type directories.
-.PARAMETER CreateBasePath
-Create the base directory if it doesn't exist.
-.PARAMETER CreateSubdirs
-Populate the directory with the default structure.
-.PARAMETER DataPool
-Data Pool (for erasure coding only)
-.PARAMETER Datastore
-Proxmox Backup Server datastore name.
-.PARAMETER Disable
-Flag to disable the storage.
-.PARAMETER Domain
-CIFS domain.
-.PARAMETER EncryptionKey
-Encryption key. Use 'autogen' to generate one automatically without passphrase.
-.PARAMETER Export
-NFS export path.
-.PARAMETER Fingerprint
-Certificate SHA 256 fingerprint.
-.PARAMETER Format
-Default image format. Enum: raw,qcow2,subvol,vmdk
-.PARAMETER FsName
-The Ceph filesystem name.
-.PARAMETER Fuse
-Mount CephFS through FUSE.
-.PARAMETER IsMountpoint
-Assume the given path is an externally managed mountpoint and consider the storage offline if it is not mounted. Using a boolean (yes/no) value serves as a shortcut to using the target path in this field.
-.PARAMETER Iscsiprovider
-iscsi provider
-.PARAMETER Keyring
-Client keyring contents (for external clusters).
-.PARAMETER Krbd
-Always access rbd through krbd kernel module.
-.PARAMETER LioTpg
-target portal group for Linux LIO targets
-.PARAMETER MasterPubkey
-Base64-encoded, PEM-formatted public RSA key. Used to encrypt a copy of the encryption-key which will be added to each encrypted backup.
-.PARAMETER MaxProtectedBackups
-Maximal number of protected backups per guest. Use '-1' for unlimited.
-.PARAMETER Mkdir
-Create the directory if it doesn't exist and populate it with default sub-dirs. NOTE: Deprecated, use the 'create-base-path' and 'create-subdirs' options instead.
-.PARAMETER Monhost
-IP addresses of monitors (for external clusters).
-.PARAMETER Mountpoint
-mount point
-.PARAMETER Namespace
-Namespace.
-.PARAMETER Nocow
-Set the NOCOW flag on files. Disables data checksumming and causes data errors to be unrecoverable from while allowing direct I/O. Only use this if data does not need to be any more safe than on a single ext4 formatted disk with no underlying raid system.
-.PARAMETER Nodes
-List of nodes for which the storage configuration applies.
-.PARAMETER Nowritecache
-disable write caching on the target
-.PARAMETER Options
-NFS/CIFS mount options (see 'man nfs' or 'man mount.cifs')
-.PARAMETER Password
-Password for accessing the share/datastore.
-.PARAMETER Path
-File system path.
-.PARAMETER Pool
-Pool.
-.PARAMETER Port
-Use this port to connect to the storage instead of the default one (for example, with PBS or ESXi). For NFS and CIFS, use the 'options' option to configure the port via the mount options.
-.PARAMETER Portal
-iSCSI portal (IP or DNS name with optional port).
-.PARAMETER Preallocation
-Preallocation mode for raw and qcow2 images. Using 'metadata' on raw images results in preallocation=off. Enum: off,metadata,falloc,full
-.PARAMETER PruneBackups
-The retention options with shorter intervals are processed first with --keep-last being the very first one. Each option covers a specific period of time. We say that backups within this period are covered by this option. The next option does not take care of already covered backups and only considers older backups.
-.PARAMETER Saferemove
-Zero-out data when removing LVs.
-.PARAMETER SaferemoveStepsize
-Wipe step size in MiB. It will be capped to the maximum supported by the storage. Enum: 1,2,4,8,16,32
-.PARAMETER SaferemoveThroughput
-Wipe throughput (cstream -t parameter value).
-.PARAMETER Server
-Server IP or DNS name.
-.PARAMETER Share
-CIFS share.
-.PARAMETER Shared
-Indicate that this is a single storage with the same contents on all nodes (or all listed in the 'nodes' option). It will not make the contents of a local storage automatically accessible to other nodes, it just marks an already shared storage as such!
-.PARAMETER SkipCertVerification
-Disable TLS certificate verification, only enable on fully trusted networks!
-.PARAMETER Smbversion
-SMB protocol version. 'default' if not set, negotiates the highest SMB2+ version supported by both the client and server. Enum: default,2.0,2.1,3,3.0,3.11
-.PARAMETER SnapshotAsVolumeChain
-Enable support for creating storage-vendor agnostic snapshot through volume backing-chains.
-.PARAMETER Sparse
-use sparse volumes
-.PARAMETER Storage
-The storage identifier.
-.PARAMETER Subdir
-Subdir to mount.
-.PARAMETER TaggedOnly
-Only list logical volumes tagged with 'pve-vm-ID'.
-.PARAMETER Target
-iSCSI target.
-.PARAMETER Thinpool
-LVM thin pool LV name.
-.PARAMETER Type
-Storage type. Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,pbs,rbd,zfs,zfspool
-.PARAMETER Username
-RBD Id.
-.PARAMETER Vgname
-Volume group name.
-.PARAMETER ZfsBasePath
-Base path where to look for the created ZFS block devices. Set automatically during creation if not specified. Usually '/dev/zvol'.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Authsupported,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Base,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Blocksize,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Bwlimit,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$ComstarHg,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$ComstarTg,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Content,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$ContentDirs,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$CreateBasePath,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$CreateSubdirs,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$DataPool,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Datastore,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Disable,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Domain,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$EncryptionKey,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Export,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Fingerprint,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('raw','qcow2','subvol','vmdk')]
-        [string]$Format,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$FsName,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Fuse,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$IsMountpoint,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Iscsiprovider,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Keyring,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Krbd,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$LioTpg,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$MasterPubkey,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [int]$MaxProtectedBackups,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Mkdir,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Monhost,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Mountpoint,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Namespace,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Nocow,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Nodes,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Nowritecache,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Options,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [SecureString]$Password,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Path,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Pool,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [int]$Port,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Portal,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('off','metadata','falloc','full')]
-        [string]$Preallocation,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$PruneBackups,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Saferemove,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('1','2','4','8','16','32')]
-        [int]$SaferemoveStepsize,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$SaferemoveThroughput,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Server,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Share,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Shared,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$SkipCertVerification,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('default','2.0','2.1','3','3.0','3.11')]
-        [string]$Smbversion,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$SnapshotAsVolumeChain,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Sparse,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Storage,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Subdir,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$TaggedOnly,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Target,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Thinpool,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('btrfs','cephfs','cifs','dir','esxi','iscsi','iscsidirect','lvm','lvmthin','nfs','pbs','rbd','zfs','zfspool')]
-        [string]$Type,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Username,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Vgname,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$ZfsBasePath
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Authsupported')) { $parameters['authsupported'] = $Authsupported }
-        if($PSBoundParameters.ContainsKey('Base')) { $parameters['base'] = $Base }
-        if($PSBoundParameters.ContainsKey('Blocksize')) { $parameters['blocksize'] = $Blocksize }
-        if($PSBoundParameters.ContainsKey('Bwlimit')) { $parameters['bwlimit'] = $Bwlimit }
-        if($PSBoundParameters.ContainsKey('ComstarHg')) { $parameters['comstar_hg'] = $ComstarHg }
-        if($PSBoundParameters.ContainsKey('ComstarTg')) { $parameters['comstar_tg'] = $ComstarTg }
-        if($PSBoundParameters.ContainsKey('Content')) { $parameters['content'] = $Content }
-        if($PSBoundParameters.ContainsKey('ContentDirs')) { $parameters['content-dirs'] = $ContentDirs }
-        if($PSBoundParameters.ContainsKey('CreateBasePath')) { $parameters['create-base-path'] = $CreateBasePath }
-        if($PSBoundParameters.ContainsKey('CreateSubdirs')) { $parameters['create-subdirs'] = $CreateSubdirs }
-        if($PSBoundParameters.ContainsKey('DataPool')) { $parameters['data-pool'] = $DataPool }
-        if($PSBoundParameters.ContainsKey('Datastore')) { $parameters['datastore'] = $Datastore }
-        if($PSBoundParameters.ContainsKey('Disable')) { $parameters['disable'] = $Disable }
-        if($PSBoundParameters.ContainsKey('Domain')) { $parameters['domain'] = $Domain }
-        if($PSBoundParameters.ContainsKey('EncryptionKey')) { $parameters['encryption-key'] = $EncryptionKey }
-        if($PSBoundParameters.ContainsKey('Export')) { $parameters['export'] = $Export }
-        if($PSBoundParameters.ContainsKey('Fingerprint')) { $parameters['fingerprint'] = $Fingerprint }
-        if($PSBoundParameters.ContainsKey('Format')) { $parameters['format'] = $Format }
-        if($PSBoundParameters.ContainsKey('FsName')) { $parameters['fs-name'] = $FsName }
-        if($PSBoundParameters.ContainsKey('Fuse')) { $parameters['fuse'] = $Fuse }
-        if($PSBoundParameters.ContainsKey('IsMountpoint')) { $parameters['is_mountpoint'] = $IsMountpoint }
-        if($PSBoundParameters.ContainsKey('Iscsiprovider')) { $parameters['iscsiprovider'] = $Iscsiprovider }
-        if($PSBoundParameters.ContainsKey('Keyring')) { $parameters['keyring'] = $Keyring }
-        if($PSBoundParameters.ContainsKey('Krbd')) { $parameters['krbd'] = $Krbd }
-        if($PSBoundParameters.ContainsKey('LioTpg')) { $parameters['lio_tpg'] = $LioTpg }
-        if($PSBoundParameters.ContainsKey('MasterPubkey')) { $parameters['master-pubkey'] = $MasterPubkey }
-        if($PSBoundParameters.ContainsKey('MaxProtectedBackups')) { $parameters['max-protected-backups'] = $MaxProtectedBackups }
-        if($PSBoundParameters.ContainsKey('Mkdir')) { $parameters['mkdir'] = $Mkdir }
-        if($PSBoundParameters.ContainsKey('Monhost')) { $parameters['monhost'] = $Monhost }
-        if($PSBoundParameters.ContainsKey('Mountpoint')) { $parameters['mountpoint'] = $Mountpoint }
-        if($PSBoundParameters.ContainsKey('Namespace')) { $parameters['namespace'] = $Namespace }
-        if($PSBoundParameters.ContainsKey('Nocow')) { $parameters['nocow'] = $Nocow }
-        if($PSBoundParameters.ContainsKey('Nodes')) { $parameters['nodes'] = $Nodes }
-        if($PSBoundParameters.ContainsKey('Nowritecache')) { $parameters['nowritecache'] = $Nowritecache }
-        if($PSBoundParameters.ContainsKey('Options')) { $parameters['options'] = $Options }
-        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
-        if($PSBoundParameters.ContainsKey('Path')) { $parameters['path'] = $Path }
-        if($PSBoundParameters.ContainsKey('Pool')) { $parameters['pool'] = $Pool }
-        if($PSBoundParameters.ContainsKey('Port')) { $parameters['port'] = $Port }
-        if($PSBoundParameters.ContainsKey('Portal')) { $parameters['portal'] = $Portal }
-        if($PSBoundParameters.ContainsKey('Preallocation')) { $parameters['preallocation'] = $Preallocation }
-        if($PSBoundParameters.ContainsKey('PruneBackups')) { $parameters['prune-backups'] = $PruneBackups }
-        if($PSBoundParameters.ContainsKey('Saferemove')) { $parameters['saferemove'] = $Saferemove }
-        if($PSBoundParameters.ContainsKey('SaferemoveStepsize')) { $parameters['saferemove-stepsize'] = $SaferemoveStepsize }
-        if($PSBoundParameters.ContainsKey('SaferemoveThroughput')) { $parameters['saferemove_throughput'] = $SaferemoveThroughput }
-        if($PSBoundParameters.ContainsKey('Server')) { $parameters['server'] = $Server }
-        if($PSBoundParameters.ContainsKey('Share')) { $parameters['share'] = $Share }
-        if($PSBoundParameters.ContainsKey('Shared')) { $parameters['shared'] = $Shared }
-        if($PSBoundParameters.ContainsKey('SkipCertVerification')) { $parameters['skip-cert-verification'] = $SkipCertVerification }
-        if($PSBoundParameters.ContainsKey('Smbversion')) { $parameters['smbversion'] = $Smbversion }
-        if($PSBoundParameters.ContainsKey('SnapshotAsVolumeChain')) { $parameters['snapshot-as-volume-chain'] = $SnapshotAsVolumeChain }
-        if($PSBoundParameters.ContainsKey('Sparse')) { $parameters['sparse'] = $Sparse }
-        if($PSBoundParameters.ContainsKey('Storage')) { $parameters['storage'] = $Storage }
-        if($PSBoundParameters.ContainsKey('Subdir')) { $parameters['subdir'] = $Subdir }
-        if($PSBoundParameters.ContainsKey('TaggedOnly')) { $parameters['tagged_only'] = $TaggedOnly }
-        if($PSBoundParameters.ContainsKey('Target')) { $parameters['target'] = $Target }
-        if($PSBoundParameters.ContainsKey('Thinpool')) { $parameters['thinpool'] = $Thinpool }
-        if($PSBoundParameters.ContainsKey('Type')) { $parameters['type'] = $Type }
-        if($PSBoundParameters.ContainsKey('Username')) { $parameters['username'] = $Username }
-        if($PSBoundParameters.ContainsKey('Vgname')) { $parameters['vgname'] = $Vgname }
-        if($PSBoundParameters.ContainsKey('ZfsBasePath')) { $parameters['zfs-base-path'] = $ZfsBasePath }
-
-        if ($PSCmdlet.ShouldProcess("/storage", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/storage" -Parameters $parameters }
-    }
-}
-
-function Remove-PveStorage
-{
-<#
-.DESCRIPTION
-Delete storage configuration.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Storage
-The storage identifier.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Storage
-    )
-
-    process {
-        if ($PSCmdlet.ShouldProcess("/storage/$Storage", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/storage/$Storage" }
-    }
-}
-
-function Get-PveStorageIdx
-{
-<#
-.DESCRIPTION
-Read storage configuration.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Storage
-The storage identifier.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Storage
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/storage/$Storage"
-    }
-}
-
-function Set-PveStorage
-{
-<#
-.DESCRIPTION
-Update storage configuration.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Blocksize
-ZFS block size
-.PARAMETER Bwlimit
-Set I/O bandwidth limit for various operations (in KiB/s).
-.PARAMETER ComstarHg
-host group for comstar views
-.PARAMETER ComstarTg
-target group for comstar views
-.PARAMETER Content
-Allowed content types. NOTE: the value 'rootdir' is used for Containers, and value 'images' for VMs.
-.PARAMETER ContentDirs
-Overrides for default content type directories.
-.PARAMETER CreateBasePath
-Create the base directory if it doesn't exist.
-.PARAMETER CreateSubdirs
-Populate the directory with the default structure.
-.PARAMETER DataPool
-Data Pool (for erasure coding only)
-.PARAMETER Delete
-A list of settings you want to delete.
-.PARAMETER Digest
-Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
-.PARAMETER Disable
-Flag to disable the storage.
-.PARAMETER Domain
-CIFS domain.
-.PARAMETER EncryptionKey
-Encryption key. Use 'autogen' to generate one automatically without passphrase.
-.PARAMETER Fingerprint
-Certificate SHA 256 fingerprint.
-.PARAMETER Format
-Default image format. Enum: raw,qcow2,subvol,vmdk
-.PARAMETER FsName
-The Ceph filesystem name.
-.PARAMETER Fuse
-Mount CephFS through FUSE.
-.PARAMETER IsMountpoint
-Assume the given path is an externally managed mountpoint and consider the storage offline if it is not mounted. Using a boolean (yes/no) value serves as a shortcut to using the target path in this field.
-.PARAMETER Keyring
-Client keyring contents (for external clusters).
-.PARAMETER Krbd
-Always access rbd through krbd kernel module.
-.PARAMETER LioTpg
-target portal group for Linux LIO targets
-.PARAMETER MasterPubkey
-Base64-encoded, PEM-formatted public RSA key. Used to encrypt a copy of the encryption-key which will be added to each encrypted backup.
-.PARAMETER MaxProtectedBackups
-Maximal number of protected backups per guest. Use '-1' for unlimited.
-.PARAMETER Mkdir
-Create the directory if it doesn't exist and populate it with default sub-dirs. NOTE: Deprecated, use the 'create-base-path' and 'create-subdirs' options instead.
-.PARAMETER Monhost
-IP addresses of monitors (for external clusters).
-.PARAMETER Mountpoint
-mount point
-.PARAMETER Namespace
-Namespace.
-.PARAMETER Nocow
-Set the NOCOW flag on files. Disables data checksumming and causes data errors to be unrecoverable from while allowing direct I/O. Only use this if data does not need to be any more safe than on a single ext4 formatted disk with no underlying raid system.
-.PARAMETER Nodes
-List of nodes for which the storage configuration applies.
-.PARAMETER Nowritecache
-disable write caching on the target
-.PARAMETER Options
-NFS/CIFS mount options (see 'man nfs' or 'man mount.cifs')
-.PARAMETER Password
-Password for accessing the share/datastore.
-.PARAMETER Pool
-Pool.
-.PARAMETER Port
-Use this port to connect to the storage instead of the default one (for example, with PBS or ESXi). For NFS and CIFS, use the 'options' option to configure the port via the mount options.
-.PARAMETER Preallocation
-Preallocation mode for raw and qcow2 images. Using 'metadata' on raw images results in preallocation=off. Enum: off,metadata,falloc,full
-.PARAMETER PruneBackups
-The retention options with shorter intervals are processed first with --keep-last being the very first one. Each option covers a specific period of time. We say that backups within this period are covered by this option. The next option does not take care of already covered backups and only considers older backups.
-.PARAMETER Saferemove
-Zero-out data when removing LVs.
-.PARAMETER SaferemoveStepsize
-Wipe step size in MiB. It will be capped to the maximum supported by the storage. Enum: 1,2,4,8,16,32
-.PARAMETER SaferemoveThroughput
-Wipe throughput (cstream -t parameter value).
-.PARAMETER Server
-Server IP or DNS name.
-.PARAMETER Shared
-Indicate that this is a single storage with the same contents on all nodes (or all listed in the 'nodes' option). It will not make the contents of a local storage automatically accessible to other nodes, it just marks an already shared storage as such!
-.PARAMETER SkipCertVerification
-Disable TLS certificate verification, only enable on fully trusted networks!
-.PARAMETER Smbversion
-SMB protocol version. 'default' if not set, negotiates the highest SMB2+ version supported by both the client and server. Enum: default,2.0,2.1,3,3.0,3.11
-.PARAMETER SnapshotAsVolumeChain
-Enable support for creating storage-vendor agnostic snapshot through volume backing-chains.
-.PARAMETER Sparse
-use sparse volumes
-.PARAMETER Storage
-The storage identifier.
-.PARAMETER Subdir
-Subdir to mount.
-.PARAMETER TaggedOnly
-Only list logical volumes tagged with 'pve-vm-ID'.
-.PARAMETER Username
-RBD Id.
-.PARAMETER ZfsBasePath
-Base path where to look for the created ZFS block devices. Set automatically during creation if not specified. Usually '/dev/zvol'.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Blocksize,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Bwlimit,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$ComstarHg,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$ComstarTg,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Content,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$ContentDirs,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$CreateBasePath,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$CreateSubdirs,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$DataPool,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Delete,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Digest,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Disable,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Domain,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$EncryptionKey,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Fingerprint,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('raw','qcow2','subvol','vmdk')]
-        [string]$Format,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$FsName,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Fuse,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$IsMountpoint,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Keyring,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Krbd,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$LioTpg,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$MasterPubkey,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [int]$MaxProtectedBackups,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Mkdir,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Monhost,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Mountpoint,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Namespace,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Nocow,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Nodes,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Nowritecache,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Options,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [SecureString]$Password,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Pool,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [int]$Port,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('off','metadata','falloc','full')]
-        [string]$Preallocation,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$PruneBackups,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Saferemove,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('1','2','4','8','16','32')]
-        [int]$SaferemoveStepsize,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$SaferemoveThroughput,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Server,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Shared,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$SkipCertVerification,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('default','2.0','2.1','3','3.0','3.11')]
-        [string]$Smbversion,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$SnapshotAsVolumeChain,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Sparse,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Storage,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Subdir,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$TaggedOnly,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Username,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$ZfsBasePath
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Blocksize')) { $parameters['blocksize'] = $Blocksize }
-        if($PSBoundParameters.ContainsKey('Bwlimit')) { $parameters['bwlimit'] = $Bwlimit }
-        if($PSBoundParameters.ContainsKey('ComstarHg')) { $parameters['comstar_hg'] = $ComstarHg }
-        if($PSBoundParameters.ContainsKey('ComstarTg')) { $parameters['comstar_tg'] = $ComstarTg }
-        if($PSBoundParameters.ContainsKey('Content')) { $parameters['content'] = $Content }
-        if($PSBoundParameters.ContainsKey('ContentDirs')) { $parameters['content-dirs'] = $ContentDirs }
-        if($PSBoundParameters.ContainsKey('CreateBasePath')) { $parameters['create-base-path'] = $CreateBasePath }
-        if($PSBoundParameters.ContainsKey('CreateSubdirs')) { $parameters['create-subdirs'] = $CreateSubdirs }
-        if($PSBoundParameters.ContainsKey('DataPool')) { $parameters['data-pool'] = $DataPool }
-        if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
-        if($PSBoundParameters.ContainsKey('Digest')) { $parameters['digest'] = $Digest }
-        if($PSBoundParameters.ContainsKey('Disable')) { $parameters['disable'] = $Disable }
-        if($PSBoundParameters.ContainsKey('Domain')) { $parameters['domain'] = $Domain }
-        if($PSBoundParameters.ContainsKey('EncryptionKey')) { $parameters['encryption-key'] = $EncryptionKey }
-        if($PSBoundParameters.ContainsKey('Fingerprint')) { $parameters['fingerprint'] = $Fingerprint }
-        if($PSBoundParameters.ContainsKey('Format')) { $parameters['format'] = $Format }
-        if($PSBoundParameters.ContainsKey('FsName')) { $parameters['fs-name'] = $FsName }
-        if($PSBoundParameters.ContainsKey('Fuse')) { $parameters['fuse'] = $Fuse }
-        if($PSBoundParameters.ContainsKey('IsMountpoint')) { $parameters['is_mountpoint'] = $IsMountpoint }
-        if($PSBoundParameters.ContainsKey('Keyring')) { $parameters['keyring'] = $Keyring }
-        if($PSBoundParameters.ContainsKey('Krbd')) { $parameters['krbd'] = $Krbd }
-        if($PSBoundParameters.ContainsKey('LioTpg')) { $parameters['lio_tpg'] = $LioTpg }
-        if($PSBoundParameters.ContainsKey('MasterPubkey')) { $parameters['master-pubkey'] = $MasterPubkey }
-        if($PSBoundParameters.ContainsKey('MaxProtectedBackups')) { $parameters['max-protected-backups'] = $MaxProtectedBackups }
-        if($PSBoundParameters.ContainsKey('Mkdir')) { $parameters['mkdir'] = $Mkdir }
-        if($PSBoundParameters.ContainsKey('Monhost')) { $parameters['monhost'] = $Monhost }
-        if($PSBoundParameters.ContainsKey('Mountpoint')) { $parameters['mountpoint'] = $Mountpoint }
-        if($PSBoundParameters.ContainsKey('Namespace')) { $parameters['namespace'] = $Namespace }
-        if($PSBoundParameters.ContainsKey('Nocow')) { $parameters['nocow'] = $Nocow }
-        if($PSBoundParameters.ContainsKey('Nodes')) { $parameters['nodes'] = $Nodes }
-        if($PSBoundParameters.ContainsKey('Nowritecache')) { $parameters['nowritecache'] = $Nowritecache }
-        if($PSBoundParameters.ContainsKey('Options')) { $parameters['options'] = $Options }
-        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
-        if($PSBoundParameters.ContainsKey('Pool')) { $parameters['pool'] = $Pool }
-        if($PSBoundParameters.ContainsKey('Port')) { $parameters['port'] = $Port }
-        if($PSBoundParameters.ContainsKey('Preallocation')) { $parameters['preallocation'] = $Preallocation }
-        if($PSBoundParameters.ContainsKey('PruneBackups')) { $parameters['prune-backups'] = $PruneBackups }
-        if($PSBoundParameters.ContainsKey('Saferemove')) { $parameters['saferemove'] = $Saferemove }
-        if($PSBoundParameters.ContainsKey('SaferemoveStepsize')) { $parameters['saferemove-stepsize'] = $SaferemoveStepsize }
-        if($PSBoundParameters.ContainsKey('SaferemoveThroughput')) { $parameters['saferemove_throughput'] = $SaferemoveThroughput }
-        if($PSBoundParameters.ContainsKey('Server')) { $parameters['server'] = $Server }
-        if($PSBoundParameters.ContainsKey('Shared')) { $parameters['shared'] = $Shared }
-        if($PSBoundParameters.ContainsKey('SkipCertVerification')) { $parameters['skip-cert-verification'] = $SkipCertVerification }
-        if($PSBoundParameters.ContainsKey('Smbversion')) { $parameters['smbversion'] = $Smbversion }
-        if($PSBoundParameters.ContainsKey('SnapshotAsVolumeChain')) { $parameters['snapshot-as-volume-chain'] = $SnapshotAsVolumeChain }
-        if($PSBoundParameters.ContainsKey('Sparse')) { $parameters['sparse'] = $Sparse }
-        if($PSBoundParameters.ContainsKey('Subdir')) { $parameters['subdir'] = $Subdir }
-        if($PSBoundParameters.ContainsKey('TaggedOnly')) { $parameters['tagged_only'] = $TaggedOnly }
-        if($PSBoundParameters.ContainsKey('Username')) { $parameters['username'] = $Username }
-        if($PSBoundParameters.ContainsKey('ZfsBasePath')) { $parameters['zfs-base-path'] = $ZfsBasePath }
-
-        if ($PSCmdlet.ShouldProcess("/storage/$Storage", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/storage/$Storage" -Parameters $parameters }
-    }
-}
-
-function Get-PveAccess
-{
-<#
-.DESCRIPTION
-Directory index.
-.PARAMETER PveTicket
-Ticket data connection.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access"
-    }
-}
-
-function Get-PveAccessUsers
-{
-<#
-.DESCRIPTION
-User index.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Enabled
-Optional filter for enable property.
-.PARAMETER Full
-Include group and token information.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Enabled,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Full
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Enabled')) { $parameters['enabled'] = $Enabled }
-        if($PSBoundParameters.ContainsKey('Full')) { $parameters['full'] = $Full }
-
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/users" -Parameters $parameters
-    }
-}
-
-function New-PveAccessUsers
-{
-<#
-.DESCRIPTION
-Create new user.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Comment
---
-.PARAMETER Email
---
-.PARAMETER Enable
-Enable the account (default). You can set this to '0' to disable the account
-.PARAMETER Expire
-Account expiration date (seconds since epoch). '0' means no expiration date.
-.PARAMETER Firstname
---
-.PARAMETER Groups
---
-.PARAMETER Keys
-Keys for two factor auth (yubico).
-.PARAMETER Lastname
---
-.PARAMETER Password
-Initial password.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Comment,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Email,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Enable,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [int]$Expire,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Firstname,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Groups,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Keys,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Lastname,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [SecureString]$Password,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
-        if($PSBoundParameters.ContainsKey('Email')) { $parameters['email'] = $Email }
-        if($PSBoundParameters.ContainsKey('Enable')) { $parameters['enable'] = $Enable }
-        if($PSBoundParameters.ContainsKey('Expire')) { $parameters['expire'] = $Expire }
-        if($PSBoundParameters.ContainsKey('Firstname')) { $parameters['firstname'] = $Firstname }
-        if($PSBoundParameters.ContainsKey('Groups')) { $parameters['groups'] = $Groups }
-        if($PSBoundParameters.ContainsKey('Keys')) { $parameters['keys'] = $Keys }
-        if($PSBoundParameters.ContainsKey('Lastname')) { $parameters['lastname'] = $Lastname }
-        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
-        if($PSBoundParameters.ContainsKey('Userid')) { $parameters['userid'] = $Userid }
-
-        if ($PSCmdlet.ShouldProcess("/access/users", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/users" -Parameters $parameters }
-    }
-}
-
-function Remove-PveAccessUsers
-{
-<#
-.DESCRIPTION
-Delete user.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        if ($PSCmdlet.ShouldProcess("/access/users/$Userid", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/access/users/$Userid" }
-    }
-}
-
-function Get-PveAccessUsersIdx
-{
-<#
-.DESCRIPTION
-Get user configuration.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/users/$Userid"
-    }
-}
-
-function Set-PveAccessUsers
-{
-<#
-.DESCRIPTION
-Update user configuration.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Append
---
-.PARAMETER Comment
---
-.PARAMETER Email
---
-.PARAMETER Enable
-Enable the account (default). You can set this to '0' to disable the account
-.PARAMETER Expire
-Account expiration date (seconds since epoch). '0' means no expiration date.
-.PARAMETER Firstname
---
-.PARAMETER Groups
---
-.PARAMETER Keys
-Keys for two factor auth (yubico).
-.PARAMETER Lastname
---
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Append,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Comment,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Email,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Enable,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [int]$Expire,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Firstname,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Groups,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Keys,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Lastname,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Append')) { $parameters['append'] = $Append }
-        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
-        if($PSBoundParameters.ContainsKey('Email')) { $parameters['email'] = $Email }
-        if($PSBoundParameters.ContainsKey('Enable')) { $parameters['enable'] = $Enable }
-        if($PSBoundParameters.ContainsKey('Expire')) { $parameters['expire'] = $Expire }
-        if($PSBoundParameters.ContainsKey('Firstname')) { $parameters['firstname'] = $Firstname }
-        if($PSBoundParameters.ContainsKey('Groups')) { $parameters['groups'] = $Groups }
-        if($PSBoundParameters.ContainsKey('Keys')) { $parameters['keys'] = $Keys }
-        if($PSBoundParameters.ContainsKey('Lastname')) { $parameters['lastname'] = $Lastname }
-
-        if ($PSCmdlet.ShouldProcess("/access/users/$Userid", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/users/$Userid" -Parameters $parameters }
-    }
-}
-
-function Get-PveAccessUsersTfa
-{
-<#
-.DESCRIPTION
-Get user TFA types (Personal and Realm).
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Multiple
-Request all entries as an array.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Multiple,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Multiple')) { $parameters['multiple'] = $Multiple }
-
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/users/$Userid/tfa" -Parameters $parameters
-    }
-}
-
-function Set-PveAccessUsersUnlockTfa
-{
-<#
-.DESCRIPTION
-Unlock a user's TFA authentication.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        if ($PSCmdlet.ShouldProcess("/access/users/$Userid/unlock-tfa", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/users/$Userid/unlock-tfa" }
-    }
-}
-
-function Get-PveAccessUsersToken
-{
-<#
-.DESCRIPTION
-Get user API tokens.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/users/$Userid/token"
-    }
-}
-
-function Remove-PveAccessUsersToken
-{
-<#
-.DESCRIPTION
-Remove API token for a specific user.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Tokenid
-User-specific token identifier.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Tokenid,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        if ($PSCmdlet.ShouldProcess("/access/users/$Userid/token/$Tokenid", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/access/users/$Userid/token/$Tokenid" }
-    }
-}
-
-function Get-PveAccessUsersTokenIdx
-{
-<#
-.DESCRIPTION
-Get specific API token information.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Tokenid
-User-specific token identifier.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Tokenid,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/users/$Userid/token/$Tokenid"
-    }
-}
-
-function New-PveAccessUsersToken
-{
-<#
-.DESCRIPTION
-Generate a new API token for a specific user. NOTE: returns API token value, which needs to be stored as it cannot be retrieved afterwards!
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Comment
---
-.PARAMETER Expire
-API token expiration date (seconds since epoch). '0' means no expiration date.
-.PARAMETER Privsep
-Restrict API token privileges with separate ACLs (default), or give full privileges of corresponding user.
-.PARAMETER Tokenid
-User-specific token identifier.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Comment,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [int]$Expire,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Privsep,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Tokenid,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
-        if($PSBoundParameters.ContainsKey('Expire')) { $parameters['expire'] = $Expire }
-        if($PSBoundParameters.ContainsKey('Privsep')) { $parameters['privsep'] = $Privsep }
-
-        if ($PSCmdlet.ShouldProcess("/access/users/$Userid/token/$Tokenid", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/users/$Userid/token/$Tokenid" -Parameters $parameters }
-    }
-}
-
-function Set-PveAccessUsersToken
-{
-<#
-.DESCRIPTION
-Update API token for a specific user. NOTE: when 'regenerate' is set, the returned token value needs to be stored as it cannot be retrieved afterwards!
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Comment
---
-.PARAMETER Delete
-A list of settings you want to delete.
-.PARAMETER Expire
-API token expiration date (seconds since epoch). '0' means no expiration date.
-.PARAMETER Privsep
-Restrict API token privileges with separate ACLs (default), or give full privileges of corresponding user.
-.PARAMETER Regenerate
-Regenerate the token's secret value. All users of the previous secret will lose access after this operation.
-.PARAMETER Tokenid
-User-specific token identifier.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Comment,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Delete,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [int]$Expire,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Privsep,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Regenerate,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Tokenid,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
-        if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
-        if($PSBoundParameters.ContainsKey('Expire')) { $parameters['expire'] = $Expire }
-        if($PSBoundParameters.ContainsKey('Privsep')) { $parameters['privsep'] = $Privsep }
-        if($PSBoundParameters.ContainsKey('Regenerate')) { $parameters['regenerate'] = $Regenerate }
-
-        if ($PSCmdlet.ShouldProcess("/access/users/$Userid/token/$Tokenid", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/users/$Userid/token/$Tokenid" -Parameters $parameters }
-    }
-}
-
-function Get-PveAccessGroups
-{
-<#
-.DESCRIPTION
-Group index.
-.PARAMETER PveTicket
-Ticket data connection.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/groups"
-    }
-}
-
-function New-PveAccessGroups
-{
-<#
-.DESCRIPTION
-Create new group.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Comment
---
-.PARAMETER Groupid
---
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Comment,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Groupid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
-        if($PSBoundParameters.ContainsKey('Groupid')) { $parameters['groupid'] = $Groupid }
-
-        if ($PSCmdlet.ShouldProcess("/access/groups", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/groups" -Parameters $parameters }
-    }
-}
-
-function Remove-PveAccessGroups
-{
-<#
-.DESCRIPTION
-Delete group.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Groupid
---
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Groupid
-    )
-
-    process {
-        if ($PSCmdlet.ShouldProcess("/access/groups/$Groupid", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/access/groups/$Groupid" }
-    }
-}
-
-function Get-PveAccessGroupsIdx
-{
-<#
-.DESCRIPTION
-Get group configuration.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Groupid
---
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Groupid
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/groups/$Groupid"
-    }
-}
-
-function Set-PveAccessGroups
-{
-<#
-.DESCRIPTION
-Update group data.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Comment
---
-.PARAMETER Groupid
---
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Comment,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Groupid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
-
-        if ($PSCmdlet.ShouldProcess("/access/groups/$Groupid", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/groups/$Groupid" -Parameters $parameters }
-    }
-}
-
-function Get-PveAccessRoles
-{
-<#
-.DESCRIPTION
-Role index.
-.PARAMETER PveTicket
-Ticket data connection.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/roles"
-    }
-}
-
-function New-PveAccessRoles
-{
-<#
-.DESCRIPTION
-Create new role.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Privs
---
-.PARAMETER Roleid
---
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Privs,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Roleid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Privs')) { $parameters['privs'] = $Privs }
-        if($PSBoundParameters.ContainsKey('Roleid')) { $parameters['roleid'] = $Roleid }
-
-        if ($PSCmdlet.ShouldProcess("/access/roles", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/roles" -Parameters $parameters }
-    }
-}
-
-function Remove-PveAccessRoles
-{
-<#
-.DESCRIPTION
-Delete role.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Roleid
---
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Roleid
-    )
-
-    process {
-        if ($PSCmdlet.ShouldProcess("/access/roles/$Roleid", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/access/roles/$Roleid" }
-    }
-}
-
-function Get-PveAccessRolesIdx
-{
-<#
-.DESCRIPTION
-Get role configuration.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Roleid
---
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Roleid
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/roles/$Roleid"
-    }
-}
-
-function Set-PveAccessRoles
-{
-<#
-.DESCRIPTION
-Update an existing role.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Append
---
-.PARAMETER Privs
---
-.PARAMETER Roleid
---
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Append,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Privs,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Roleid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Append')) { $parameters['append'] = $Append }
-        if($PSBoundParameters.ContainsKey('Privs')) { $parameters['privs'] = $Privs }
-
-        if ($PSCmdlet.ShouldProcess("/access/roles/$Roleid", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/roles/$Roleid" -Parameters $parameters }
-    }
-}
-
-function Get-PveAccessAcl
-{
-<#
-.DESCRIPTION
-Get Access Control List (ACLs).
-.PARAMETER PveTicket
-Ticket data connection.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/acl"
-    }
-}
-
-function Set-PveAccessAcl
-{
-<#
-.DESCRIPTION
-Update Access Control List (add or remove permissions).
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Delete
-Remove permissions (instead of adding it).
-.PARAMETER Groups
-List of groups.
-.PARAMETER Path
-Access control path
-.PARAMETER Propagate
-Allow to propagate (inherit) permissions.
-.PARAMETER Roles
-List of roles.
-.PARAMETER Tokens
-List of API tokens.
-.PARAMETER Users
-List of users.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Delete,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Groups,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Path,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Propagate,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Roles,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Tokens,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Users
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
-        if($PSBoundParameters.ContainsKey('Groups')) { $parameters['groups'] = $Groups }
-        if($PSBoundParameters.ContainsKey('Path')) { $parameters['path'] = $Path }
-        if($PSBoundParameters.ContainsKey('Propagate')) { $parameters['propagate'] = $Propagate }
-        if($PSBoundParameters.ContainsKey('Roles')) { $parameters['roles'] = $Roles }
-        if($PSBoundParameters.ContainsKey('Tokens')) { $parameters['tokens'] = $Tokens }
-        if($PSBoundParameters.ContainsKey('Users')) { $parameters['users'] = $Users }
-
-        if ($PSCmdlet.ShouldProcess("/access/acl", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/acl" -Parameters $parameters }
-    }
-}
-
-function Get-PveAccessDomains
-{
-<#
-.DESCRIPTION
-Authentication domain index.
-.PARAMETER PveTicket
-Ticket data connection.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/domains"
-    }
-}
-
-function New-PveAccessDomains
-{
-<#
-.DESCRIPTION
-Add an authentication server.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER AcrValues
-Specifies the Authentication Context Class Reference values that theAuthorization Server is being requested to use for the Auth Request.
-.PARAMETER Audiences
-A list of audiences that the OpenID Issuer may include that are accepted in addition to 'client-id'.
-.PARAMETER Autocreate
-Automatically create users if they do not exist.
-.PARAMETER BaseDn
-LDAP base domain name
-.PARAMETER BindDn
-LDAP bind domain name
-.PARAMETER Capath
-Path to the CA certificate store
-.PARAMETER CaseSensitive
-username is case-sensitive
-.PARAMETER Cert
-Path to the client certificate
-.PARAMETER Certkey
-Path to the client certificate key
-.PARAMETER CheckConnection
-Check bind connection to the server.
-.PARAMETER ClientId
-OpenID Client ID
-.PARAMETER ClientKey
-OpenID Client Key
-.PARAMETER Comment
-Description.
-.PARAMETER Default
-Use this as default realm
-.PARAMETER Domain
-AD domain name
-.PARAMETER Filter
-LDAP filter for user sync.
-.PARAMETER GroupClasses
-The objectclasses for groups.
-.PARAMETER GroupDn
-LDAP base domain name for group sync. If not set, the base_dn will be used.
-.PARAMETER GroupFilter
-LDAP filter for group sync.
-.PARAMETER GroupNameAttr
-LDAP attribute representing a groups name. If not set or found, the first value of the DN will be used as name.
-.PARAMETER GroupsAutocreate
-Automatically create groups if they do not exist.
-.PARAMETER GroupsClaim
-OpenID claim used to retrieve groups with.
-.PARAMETER GroupsOverwrite
-All groups will be overwritten for the user on login.
-.PARAMETER IssuerUrl
-OpenID Issuer Url
-.PARAMETER Mode
-LDAP protocol mode. Enum: ldap,ldaps,ldap+starttls
-.PARAMETER Password
-LDAP bind password. Will be stored in '/etc/pve/priv/realm/<REALM>.pw'.
-.PARAMETER Port
-Server port.
-.PARAMETER Prompt
-Specifies whether the Authorization Server prompts the End-User for reauthentication and consent.
-.PARAMETER QueryUserinfo
-Enables querying the userinfo endpoint for claims values.
-.PARAMETER Realm
-Authentication domain ID
-.PARAMETER Scopes
-Specifies the scopes (user details) that should be authorized and returned, for example 'email' or 'profile'.
-.PARAMETER Secure
-Use secure LDAPS protocol. DEPRECATED: use 'mode' instead.
-.PARAMETER Server1
-Server IP address (or DNS name)
-.PARAMETER Server2
-Fallback Server IP address (or DNS name)
-.PARAMETER Sslversion
-LDAPS TLS/SSL version. It's not recommended to use version older than 1.2! Enum: tlsv1,tlsv1_1,tlsv1_2,tlsv1_3
-.PARAMETER SyncDefaultsOptions
-The default options for behavior of synchronizations.
-.PARAMETER SyncAttributes
-Comma separated list of key=value pairs for specifying which LDAP attributes map to which PVE user field. For example, to map the LDAP attribute 'mail' to PVEs 'email', write  'email=mail'. By default, each PVE user field is represented  by an LDAP attribute of the same name.
-.PARAMETER Tfa
-Use Two-factor authentication.
-.PARAMETER Type
-Realm type. Enum: ad,ldap,openid,pam,pve
-.PARAMETER UserAttr
-LDAP user attribute name
-.PARAMETER UserClasses
-The objectclasses for users.
-.PARAMETER UsernameClaim
-OpenID claim used to generate the unique username.
-.PARAMETER Verify
-Verify the server's SSL certificate
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$AcrValues,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Audiences,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Autocreate,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$BaseDn,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$BindDn,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Capath,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$CaseSensitive,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Cert,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Certkey,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$CheckConnection,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$ClientId,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$ClientKey,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Comment,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Default,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Domain,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Filter,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$GroupClasses,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$GroupDn,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$GroupFilter,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$GroupNameAttr,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$GroupsAutocreate,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$GroupsClaim,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$GroupsOverwrite,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$IssuerUrl,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('ldap','ldaps','ldap+starttls')]
-        [string]$Mode,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [SecureString]$Password,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [int]$Port,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Prompt,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$QueryUserinfo,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Realm,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Scopes,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Secure,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Server1,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Server2,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('tlsv1','tlsv1_1','tlsv1_2','tlsv1_3')]
-        [string]$Sslversion,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$SyncDefaultsOptions,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$SyncAttributes,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Tfa,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('ad','ldap','openid','pam','pve')]
-        [string]$Type,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$UserAttr,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$UserClasses,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$UsernameClaim,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Verify
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('AcrValues')) { $parameters['acr-values'] = $AcrValues }
-        if($PSBoundParameters.ContainsKey('Audiences')) { $parameters['audiences'] = $Audiences }
-        if($PSBoundParameters.ContainsKey('Autocreate')) { $parameters['autocreate'] = $Autocreate }
-        if($PSBoundParameters.ContainsKey('BaseDn')) { $parameters['base_dn'] = $BaseDn }
-        if($PSBoundParameters.ContainsKey('BindDn')) { $parameters['bind_dn'] = $BindDn }
-        if($PSBoundParameters.ContainsKey('Capath')) { $parameters['capath'] = $Capath }
-        if($PSBoundParameters.ContainsKey('CaseSensitive')) { $parameters['case-sensitive'] = $CaseSensitive }
-        if($PSBoundParameters.ContainsKey('Cert')) { $parameters['cert'] = $Cert }
-        if($PSBoundParameters.ContainsKey('Certkey')) { $parameters['certkey'] = $Certkey }
-        if($PSBoundParameters.ContainsKey('CheckConnection')) { $parameters['check-connection'] = $CheckConnection }
-        if($PSBoundParameters.ContainsKey('ClientId')) { $parameters['client-id'] = $ClientId }
-        if($PSBoundParameters.ContainsKey('ClientKey')) { $parameters['client-key'] = $ClientKey }
-        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
-        if($PSBoundParameters.ContainsKey('Default')) { $parameters['default'] = $Default }
-        if($PSBoundParameters.ContainsKey('Domain')) { $parameters['domain'] = $Domain }
-        if($PSBoundParameters.ContainsKey('Filter')) { $parameters['filter'] = $Filter }
-        if($PSBoundParameters.ContainsKey('GroupClasses')) { $parameters['group_classes'] = $GroupClasses }
-        if($PSBoundParameters.ContainsKey('GroupDn')) { $parameters['group_dn'] = $GroupDn }
-        if($PSBoundParameters.ContainsKey('GroupFilter')) { $parameters['group_filter'] = $GroupFilter }
-        if($PSBoundParameters.ContainsKey('GroupNameAttr')) { $parameters['group_name_attr'] = $GroupNameAttr }
-        if($PSBoundParameters.ContainsKey('GroupsAutocreate')) { $parameters['groups-autocreate'] = $GroupsAutocreate }
-        if($PSBoundParameters.ContainsKey('GroupsClaim')) { $parameters['groups-claim'] = $GroupsClaim }
-        if($PSBoundParameters.ContainsKey('GroupsOverwrite')) { $parameters['groups-overwrite'] = $GroupsOverwrite }
-        if($PSBoundParameters.ContainsKey('IssuerUrl')) { $parameters['issuer-url'] = $IssuerUrl }
-        if($PSBoundParameters.ContainsKey('Mode')) { $parameters['mode'] = $Mode }
-        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
-        if($PSBoundParameters.ContainsKey('Port')) { $parameters['port'] = $Port }
-        if($PSBoundParameters.ContainsKey('Prompt')) { $parameters['prompt'] = $Prompt }
-        if($PSBoundParameters.ContainsKey('QueryUserinfo')) { $parameters['query-userinfo'] = $QueryUserinfo }
-        if($PSBoundParameters.ContainsKey('Realm')) { $parameters['realm'] = $Realm }
-        if($PSBoundParameters.ContainsKey('Scopes')) { $parameters['scopes'] = $Scopes }
-        if($PSBoundParameters.ContainsKey('Secure')) { $parameters['secure'] = $Secure }
-        if($PSBoundParameters.ContainsKey('Server1')) { $parameters['server1'] = $Server1 }
-        if($PSBoundParameters.ContainsKey('Server2')) { $parameters['server2'] = $Server2 }
-        if($PSBoundParameters.ContainsKey('Sslversion')) { $parameters['sslversion'] = $Sslversion }
-        if($PSBoundParameters.ContainsKey('SyncDefaultsOptions')) { $parameters['sync-defaults-options'] = $SyncDefaultsOptions }
-        if($PSBoundParameters.ContainsKey('SyncAttributes')) { $parameters['sync_attributes'] = $SyncAttributes }
-        if($PSBoundParameters.ContainsKey('Tfa')) { $parameters['tfa'] = $Tfa }
-        if($PSBoundParameters.ContainsKey('Type')) { $parameters['type'] = $Type }
-        if($PSBoundParameters.ContainsKey('UserAttr')) { $parameters['user_attr'] = $UserAttr }
-        if($PSBoundParameters.ContainsKey('UserClasses')) { $parameters['user_classes'] = $UserClasses }
-        if($PSBoundParameters.ContainsKey('UsernameClaim')) { $parameters['username-claim'] = $UsernameClaim }
-        if($PSBoundParameters.ContainsKey('Verify')) { $parameters['verify'] = $Verify }
-
-        if ($PSCmdlet.ShouldProcess("/access/domains", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/domains" -Parameters $parameters }
-    }
-}
-
-function Remove-PveAccessDomains
-{
-<#
-.DESCRIPTION
-Delete an authentication server.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Realm
-Authentication domain ID
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Realm
-    )
-
-    process {
-        if ($PSCmdlet.ShouldProcess("/access/domains/$Realm", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/access/domains/$Realm" }
-    }
-}
-
-function Get-PveAccessDomainsIdx
-{
-<#
-.DESCRIPTION
-Get auth server configuration.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Realm
-Authentication domain ID
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Realm
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/domains/$Realm"
-    }
-}
-
-function Set-PveAccessDomains
-{
-<#
-.DESCRIPTION
-Update authentication server settings.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER AcrValues
-Specifies the Authentication Context Class Reference values that theAuthorization Server is being requested to use for the Auth Request.
-.PARAMETER Audiences
-A list of audiences that the OpenID Issuer may include that are accepted in addition to 'client-id'.
-.PARAMETER Autocreate
-Automatically create users if they do not exist.
-.PARAMETER BaseDn
-LDAP base domain name
-.PARAMETER BindDn
-LDAP bind domain name
-.PARAMETER Capath
-Path to the CA certificate store
-.PARAMETER CaseSensitive
-username is case-sensitive
-.PARAMETER Cert
-Path to the client certificate
-.PARAMETER Certkey
-Path to the client certificate key
-.PARAMETER CheckConnection
-Check bind connection to the server.
-.PARAMETER ClientId
-OpenID Client ID
-.PARAMETER ClientKey
-OpenID Client Key
-.PARAMETER Comment
-Description.
-.PARAMETER Default
-Use this as default realm
-.PARAMETER Delete
-A list of settings you want to delete.
-.PARAMETER Digest
-Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
-.PARAMETER Domain
-AD domain name
-.PARAMETER Filter
-LDAP filter for user sync.
-.PARAMETER GroupClasses
-The objectclasses for groups.
-.PARAMETER GroupDn
-LDAP base domain name for group sync. If not set, the base_dn will be used.
-.PARAMETER GroupFilter
-LDAP filter for group sync.
-.PARAMETER GroupNameAttr
-LDAP attribute representing a groups name. If not set or found, the first value of the DN will be used as name.
-.PARAMETER GroupsAutocreate
-Automatically create groups if they do not exist.
-.PARAMETER GroupsClaim
-OpenID claim used to retrieve groups with.
-.PARAMETER GroupsOverwrite
-All groups will be overwritten for the user on login.
-.PARAMETER IssuerUrl
-OpenID Issuer Url
-.PARAMETER Mode
-LDAP protocol mode. Enum: ldap,ldaps,ldap+starttls
-.PARAMETER Password
-LDAP bind password. Will be stored in '/etc/pve/priv/realm/<REALM>.pw'.
-.PARAMETER Port
-Server port.
-.PARAMETER Prompt
-Specifies whether the Authorization Server prompts the End-User for reauthentication and consent.
-.PARAMETER QueryUserinfo
-Enables querying the userinfo endpoint for claims values.
-.PARAMETER Realm
-Authentication domain ID
-.PARAMETER Scopes
-Specifies the scopes (user details) that should be authorized and returned, for example 'email' or 'profile'.
-.PARAMETER Secure
-Use secure LDAPS protocol. DEPRECATED: use 'mode' instead.
-.PARAMETER Server1
-Server IP address (or DNS name)
-.PARAMETER Server2
-Fallback Server IP address (or DNS name)
-.PARAMETER Sslversion
-LDAPS TLS/SSL version. It's not recommended to use version older than 1.2! Enum: tlsv1,tlsv1_1,tlsv1_2,tlsv1_3
-.PARAMETER SyncDefaultsOptions
-The default options for behavior of synchronizations.
-.PARAMETER SyncAttributes
-Comma separated list of key=value pairs for specifying which LDAP attributes map to which PVE user field. For example, to map the LDAP attribute 'mail' to PVEs 'email', write  'email=mail'. By default, each PVE user field is represented  by an LDAP attribute of the same name.
-.PARAMETER Tfa
-Use Two-factor authentication.
-.PARAMETER UserAttr
-LDAP user attribute name
-.PARAMETER UserClasses
-The objectclasses for users.
-.PARAMETER Verify
-Verify the server's SSL certificate
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$AcrValues,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Audiences,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Autocreate,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$BaseDn,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$BindDn,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Capath,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$CaseSensitive,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Cert,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Certkey,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$CheckConnection,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$ClientId,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$ClientKey,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Comment,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Default,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Delete,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Digest,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Domain,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Filter,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$GroupClasses,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$GroupDn,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$GroupFilter,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$GroupNameAttr,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$GroupsAutocreate,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$GroupsClaim,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$GroupsOverwrite,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$IssuerUrl,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('ldap','ldaps','ldap+starttls')]
-        [string]$Mode,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [SecureString]$Password,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [int]$Port,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Prompt,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$QueryUserinfo,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Realm,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Scopes,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Secure,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Server1,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Server2,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('tlsv1','tlsv1_1','tlsv1_2','tlsv1_3')]
-        [string]$Sslversion,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$SyncDefaultsOptions,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$SyncAttributes,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Tfa,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$UserAttr,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$UserClasses,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Verify
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('AcrValues')) { $parameters['acr-values'] = $AcrValues }
-        if($PSBoundParameters.ContainsKey('Audiences')) { $parameters['audiences'] = $Audiences }
-        if($PSBoundParameters.ContainsKey('Autocreate')) { $parameters['autocreate'] = $Autocreate }
-        if($PSBoundParameters.ContainsKey('BaseDn')) { $parameters['base_dn'] = $BaseDn }
-        if($PSBoundParameters.ContainsKey('BindDn')) { $parameters['bind_dn'] = $BindDn }
-        if($PSBoundParameters.ContainsKey('Capath')) { $parameters['capath'] = $Capath }
-        if($PSBoundParameters.ContainsKey('CaseSensitive')) { $parameters['case-sensitive'] = $CaseSensitive }
-        if($PSBoundParameters.ContainsKey('Cert')) { $parameters['cert'] = $Cert }
-        if($PSBoundParameters.ContainsKey('Certkey')) { $parameters['certkey'] = $Certkey }
-        if($PSBoundParameters.ContainsKey('CheckConnection')) { $parameters['check-connection'] = $CheckConnection }
-        if($PSBoundParameters.ContainsKey('ClientId')) { $parameters['client-id'] = $ClientId }
-        if($PSBoundParameters.ContainsKey('ClientKey')) { $parameters['client-key'] = $ClientKey }
-        if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
-        if($PSBoundParameters.ContainsKey('Default')) { $parameters['default'] = $Default }
-        if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
-        if($PSBoundParameters.ContainsKey('Digest')) { $parameters['digest'] = $Digest }
-        if($PSBoundParameters.ContainsKey('Domain')) { $parameters['domain'] = $Domain }
-        if($PSBoundParameters.ContainsKey('Filter')) { $parameters['filter'] = $Filter }
-        if($PSBoundParameters.ContainsKey('GroupClasses')) { $parameters['group_classes'] = $GroupClasses }
-        if($PSBoundParameters.ContainsKey('GroupDn')) { $parameters['group_dn'] = $GroupDn }
-        if($PSBoundParameters.ContainsKey('GroupFilter')) { $parameters['group_filter'] = $GroupFilter }
-        if($PSBoundParameters.ContainsKey('GroupNameAttr')) { $parameters['group_name_attr'] = $GroupNameAttr }
-        if($PSBoundParameters.ContainsKey('GroupsAutocreate')) { $parameters['groups-autocreate'] = $GroupsAutocreate }
-        if($PSBoundParameters.ContainsKey('GroupsClaim')) { $parameters['groups-claim'] = $GroupsClaim }
-        if($PSBoundParameters.ContainsKey('GroupsOverwrite')) { $parameters['groups-overwrite'] = $GroupsOverwrite }
-        if($PSBoundParameters.ContainsKey('IssuerUrl')) { $parameters['issuer-url'] = $IssuerUrl }
-        if($PSBoundParameters.ContainsKey('Mode')) { $parameters['mode'] = $Mode }
-        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
-        if($PSBoundParameters.ContainsKey('Port')) { $parameters['port'] = $Port }
-        if($PSBoundParameters.ContainsKey('Prompt')) { $parameters['prompt'] = $Prompt }
-        if($PSBoundParameters.ContainsKey('QueryUserinfo')) { $parameters['query-userinfo'] = $QueryUserinfo }
-        if($PSBoundParameters.ContainsKey('Scopes')) { $parameters['scopes'] = $Scopes }
-        if($PSBoundParameters.ContainsKey('Secure')) { $parameters['secure'] = $Secure }
-        if($PSBoundParameters.ContainsKey('Server1')) { $parameters['server1'] = $Server1 }
-        if($PSBoundParameters.ContainsKey('Server2')) { $parameters['server2'] = $Server2 }
-        if($PSBoundParameters.ContainsKey('Sslversion')) { $parameters['sslversion'] = $Sslversion }
-        if($PSBoundParameters.ContainsKey('SyncDefaultsOptions')) { $parameters['sync-defaults-options'] = $SyncDefaultsOptions }
-        if($PSBoundParameters.ContainsKey('SyncAttributes')) { $parameters['sync_attributes'] = $SyncAttributes }
-        if($PSBoundParameters.ContainsKey('Tfa')) { $parameters['tfa'] = $Tfa }
-        if($PSBoundParameters.ContainsKey('UserAttr')) { $parameters['user_attr'] = $UserAttr }
-        if($PSBoundParameters.ContainsKey('UserClasses')) { $parameters['user_classes'] = $UserClasses }
-        if($PSBoundParameters.ContainsKey('Verify')) { $parameters['verify'] = $Verify }
-
-        if ($PSCmdlet.ShouldProcess("/access/domains/$Realm", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/domains/$Realm" -Parameters $parameters }
-    }
-}
-
-function New-PveAccessDomainsSync
-{
-<#
-.DESCRIPTION
-Syncs users and/or groups from the configured LDAP to user.cfg. NOTE: Synced groups will have the name 'name-$realm', so make sure those groups do not exist to prevent overwriting.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER DryRun
-If set, does not write anything.
-.PARAMETER EnableNew
-Enable newly synced users immediately.
-.PARAMETER Full
-DEPRECATED: use 'remove-vanished' instead. If set, uses the LDAP Directory as source of truth, deleting users or groups not returned from the sync and removing all locally modified properties of synced users. If not set, only syncs information which is present in the synced data, and does not delete or modify anything else.
-.PARAMETER Purge
-DEPRECATED: use 'remove-vanished' instead. Remove ACLs for users or groups which were removed from the config during a sync.
-.PARAMETER Realm
-Authentication domain ID
-.PARAMETER RemoveVanished
-A semicolon-separated list of things to remove when they or the user vanishes during a sync. The following values are possible: 'entry' removes the user/group when not returned from the sync. 'properties' removes the set properties on existing user/group that do not appear in the source (even custom ones). 'acl' removes acls when the user/group is not returned from the sync. Instead of a list it also can be 'none' (the default).
-.PARAMETER Scope
-Select what to sync. Enum: users,groups,both
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$DryRun,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$EnableNew,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Full,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Purge,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Realm,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$RemoveVanished,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('users','groups','both')]
-        [string]$Scope
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('DryRun')) { $parameters['dry-run'] = $DryRun }
-        if($PSBoundParameters.ContainsKey('EnableNew')) { $parameters['enable-new'] = $EnableNew }
-        if($PSBoundParameters.ContainsKey('Full')) { $parameters['full'] = $Full }
-        if($PSBoundParameters.ContainsKey('Purge')) { $parameters['purge'] = $Purge }
-        if($PSBoundParameters.ContainsKey('RemoveVanished')) { $parameters['remove-vanished'] = $RemoveVanished }
-        if($PSBoundParameters.ContainsKey('Scope')) { $parameters['scope'] = $Scope }
-
-        if ($PSCmdlet.ShouldProcess("/access/domains/$Realm/sync", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/domains/$Realm/sync" -Parameters $parameters }
-    }
-}
-
-function Get-PveAccessOpenid
-{
-<#
-.DESCRIPTION
-Directory index.
-.PARAMETER PveTicket
-Ticket data connection.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/openid"
-    }
-}
-
-function New-PveAccessOpenidAuthUrl
-{
-<#
-.DESCRIPTION
-Get the OpenId Authorization Url for the specified realm.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Realm
-Authentication domain ID
-.PARAMETER RedirectUrl
-Redirection Url. The client should set this to the used server url (location.origin).
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Realm,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$RedirectUrl
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Realm')) { $parameters['realm'] = $Realm }
-        if($PSBoundParameters.ContainsKey('RedirectUrl')) { $parameters['redirect-url'] = $RedirectUrl }
-
-        if ($PSCmdlet.ShouldProcess("/access/openid/auth-url", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/openid/auth-url" -Parameters $parameters }
-    }
-}
-
-function New-PveAccessOpenidLogin
-{
-<#
-.DESCRIPTION
-Verify OpenID authorization code and create a ticket.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Code
-OpenId authorization code.
-.PARAMETER RedirectUrl
-Redirection Url. The client should set this to the used server url (location.origin).
-.PARAMETER State
-OpenId state.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Code,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$RedirectUrl,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$State
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Code')) { $parameters['code'] = $Code }
-        if($PSBoundParameters.ContainsKey('RedirectUrl')) { $parameters['redirect-url'] = $RedirectUrl }
-        if($PSBoundParameters.ContainsKey('State')) { $parameters['state'] = $State }
-
-        if ($PSCmdlet.ShouldProcess("/access/openid/login", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/openid/login" -Parameters $parameters }
-    }
-}
-
-function Get-PveAccessTfa
-{
-<#
-.DESCRIPTION
-List TFA configurations of users.
-.PARAMETER PveTicket
-Ticket data connection.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/tfa"
-    }
-}
-
-function Get-PveAccessTfaIdx
-{
-<#
-.DESCRIPTION
-List TFA configurations of users.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/tfa/$Userid"
-    }
-}
-
-function New-PveAccessTfa
-{
-<#
-.DESCRIPTION
-Add a TFA entry for a user.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Challenge
-When responding to a u2f challenge: the original challenge string
-.PARAMETER Description
-A description to distinguish multiple entries from one another
-.PARAMETER Password
-The current password of the user performing the change.
-.PARAMETER Totp
-A totp URI.
-.PARAMETER Type
-TFA Entry Type. Enum: totp,u2f,webauthn,recovery,yubico
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.PARAMETER Value
-The current value for the provided totp URI, or a Webauthn/U2F challenge response
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Challenge,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Description,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [SecureString]$Password,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Totp,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [ValidateNotNullOrEmpty()][ValidateSet('totp','u2f','webauthn','recovery','yubico')]
-        [string]$Type,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Value
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Challenge')) { $parameters['challenge'] = $Challenge }
-        if($PSBoundParameters.ContainsKey('Description')) { $parameters['description'] = $Description }
-        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
-        if($PSBoundParameters.ContainsKey('Totp')) { $parameters['totp'] = $Totp }
-        if($PSBoundParameters.ContainsKey('Type')) { $parameters['type'] = $Type }
-        if($PSBoundParameters.ContainsKey('Value')) { $parameters['value'] = $Value }
-
-        if ($PSCmdlet.ShouldProcess("/access/tfa/$Userid", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/tfa/$Userid" -Parameters $parameters }
-    }
-}
-
-function Remove-PveAccessTfa
-{
-<#
-.DESCRIPTION
-Delete a TFA entry by ID.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Id
-A TFA entry id.
-.PARAMETER Password
-The current password of the user performing the change.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Id,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [SecureString]$Password,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
-
-        if ($PSCmdlet.ShouldProcess("/access/tfa/$Userid/$Id", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/access/tfa/$Userid/$Id" -Parameters $parameters }
-    }
-}
-
-function Get-PveAccessTfaIdx1
-{
-<#
-.DESCRIPTION
-Fetch a requested TFA entry if present.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Id
-A TFA entry id.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Id,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/tfa/$Userid/$Id"
-    }
-}
-
-function Set-PveAccessTfa
-{
-<#
-.DESCRIPTION
-Add a TFA entry for a user.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Description
-A description to distinguish multiple entries from one another
-.PARAMETER Enable
-Whether the entry should be enabled for login.
-.PARAMETER Id
-A TFA entry id.
-.PARAMETER Password
-The current password of the user performing the change.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Description,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$Enable,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Id,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [SecureString]$Password,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Description')) { $parameters['description'] = $Description }
-        if($PSBoundParameters.ContainsKey('Enable')) { $parameters['enable'] = $Enable }
-        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
-
-        if ($PSCmdlet.ShouldProcess("/access/tfa/$Userid/$Id", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/tfa/$Userid/$Id" -Parameters $parameters }
-    }
-}
-
-function Get-PveAccessTicket
-{
-<#
-.DESCRIPTION
-Dummy. Useful for formatters which want to provide a login page.
-.PARAMETER PveTicket
-Ticket data connection.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket
-    )
-
-    process {
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/ticket"
-    }
-}
-
-function New-PveAccessTicket
-{
-<#
-.DESCRIPTION
-Create or verify authentication ticket.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER NewFormat
-This parameter is now ignored and assumed to be 1.
-.PARAMETER Otp
-One-time password for Two-factor authentication.
-.PARAMETER Password
-The secret password. This can also be a valid ticket.
-.PARAMETER Path
-Verify ticket, and check if user have access 'privs' on 'path'
-.PARAMETER Privs
-Verify ticket, and check if user have access 'privs' on 'path'
-.PARAMETER Realm
-You can optionally pass the realm using this parameter. Normally the realm is simply added to the username <username>@<realm>.
-.PARAMETER TfaChallenge
-The signed TFA challenge string the user wants to respond to.
-.PARAMETER Username
-User name
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [bool]$NewFormat,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Otp,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [SecureString]$Password,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Path,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Privs,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Realm,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$TfaChallenge,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Username
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('NewFormat')) { $parameters['new-format'] = $NewFormat }
-        if($PSBoundParameters.ContainsKey('Otp')) { $parameters['otp'] = $Otp }
-        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
-        if($PSBoundParameters.ContainsKey('Path')) { $parameters['path'] = $Path }
-        if($PSBoundParameters.ContainsKey('Privs')) { $parameters['privs'] = $Privs }
-        if($PSBoundParameters.ContainsKey('Realm')) { $parameters['realm'] = $Realm }
-        if($PSBoundParameters.ContainsKey('TfaChallenge')) { $parameters['tfa-challenge'] = $TfaChallenge }
-        if($PSBoundParameters.ContainsKey('Username')) { $parameters['username'] = $Username }
-
-        if ($PSCmdlet.ShouldProcess("/access/ticket", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/ticket" -Parameters $parameters }
-    }
-}
-
-function New-PveAccessVncticket
-{
-<#
-.DESCRIPTION
-verify VNC authentication ticket.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Authid
-UserId or token
-.PARAMETER Path
-Verify ticket, and check if user have access 'privs' on 'path'
-.PARAMETER Port
-Verify that the ticket is valid for this port.
-.PARAMETER Privs
-Verify ticket, and check if user have access 'privs' on 'path'
-.PARAMETER Vncticket
-The VNC ticket.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Authid,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Path,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [int]$Port,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Privs,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Vncticket
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Authid')) { $parameters['authid'] = $Authid }
-        if($PSBoundParameters.ContainsKey('Path')) { $parameters['path'] = $Path }
-        if($PSBoundParameters.ContainsKey('Port')) { $parameters['port'] = $Port }
-        if($PSBoundParameters.ContainsKey('Privs')) { $parameters['privs'] = $Privs }
-        if($PSBoundParameters.ContainsKey('Vncticket')) { $parameters['vncticket'] = $Vncticket }
-
-        if ($PSCmdlet.ShouldProcess("/access/vncticket", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/access/vncticket" -Parameters $parameters }
-    }
-}
-
-function Set-PveAccessPassword
-{
-<#
-.DESCRIPTION
-Change user password.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER ConfirmationPassword
-The current password of the user performing the change.
-.PARAMETER Password
-The new password.
-.PARAMETER Userid
-Full User ID, in the `name@realm` format.
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding(SupportsShouldProcess)]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [SecureString]$ConfirmationPassword,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [SecureString]$Password,
-
-        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('ConfirmationPassword')) { $parameters['confirmation-password'] = (ConvertFrom-SecureString -SecureString $ConfirmationPassword -AsPlainText) }
-        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
-        if($PSBoundParameters.ContainsKey('Userid')) { $parameters['userid'] = $Userid }
-
-        if ($PSCmdlet.ShouldProcess("/access/password", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/access/password" -Parameters $parameters }
-    }
-}
-
-function Get-PveAccessPermissions
-{
-<#
-.DESCRIPTION
-Retrieve effective permissions of given user/token.
-.PARAMETER PveTicket
-Ticket data connection.
-.PARAMETER Path
-Only dump this specific path, not the whole tree.
-.PARAMETER Userid
-User ID or full API token ID
-.OUTPUTS
-PveResponse. Return response.
-#>
-    [OutputType([PveResponse])]
-    [CmdletBinding()]
-    Param(
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [PveTicket]$PveTicket,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Path,
-
-        [Parameter(ValueFromPipelineByPropertyName)]
-        [string]$Userid
-    )
-
-    process {
-        $parameters = @{}
-        if($PSBoundParameters.ContainsKey('Path')) { $parameters['path'] = $Path }
-        if($PSBoundParameters.ContainsKey('Userid')) { $parameters['userid'] = $Userid }
-
-        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/access/permissions" -Parameters $parameters
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/plugins/storage/plugin/$Type"
     }
 }
 
@@ -35063,7 +35772,7 @@ Ticket data connection.
 .PARAMETER Poolid
 --
 .PARAMETER Type
--- Enum: qemu,lxc,storage
+-- Enum: qemu,lxc,storage,network
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -35077,7 +35786,7 @@ PveResponse. Return response.
         [string]$Poolid,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('qemu','lxc','storage')]
+        [ValidateSet('qemu','lxc','storage','network')]
         [string]$Type
     )
 
@@ -35138,7 +35847,9 @@ Allow adding a guest even if already in another pool. The guest will be removed 
 .PARAMETER Comment
 --
 .PARAMETER Delete
-Remove the passed VMIDs and/or storage IDs instead of adding them.
+Remove the passed VMIDs, storage IDs and/or network resources instead of adding them.
+.PARAMETER Network
+List of network resources to add or remove from this pool. 'vnet/<zone>/<vnet>' allows network devices on the VNet without VLAN tag or trunks, a trailing '/<tag>' allows that VLAN tag, and '/*' allows the VNet with or without any VLAN tag. This only controls the network device configuration, a device without VLAN tag can still carry tagged guest traffic on a VLAN-aware VNet.
 .PARAMETER Poolid
 --
 .PARAMETER Storage
@@ -35163,6 +35874,9 @@ PveResponse. Return response.
         [Parameter(ValueFromPipelineByPropertyName)]
         [bool]$Delete,
 
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Network,
+
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
         [string]$Poolid,
 
@@ -35178,6 +35892,7 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('AllowMove')) { $parameters['allow-move'] = $AllowMove }
         if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
         if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
+        if($PSBoundParameters.ContainsKey('Network')) { $parameters['network'] = $Network }
         if($PSBoundParameters.ContainsKey('Poolid')) { $parameters['poolid'] = $Poolid }
         if($PSBoundParameters.ContainsKey('Storage')) { $parameters['storage'] = $Storage }
         if($PSBoundParameters.ContainsKey('Vms')) { $parameters['vms'] = $Vms }
@@ -35223,7 +35938,7 @@ Ticket data connection.
 .PARAMETER Poolid
 --
 .PARAMETER Type
--- Enum: qemu,lxc,storage
+-- Enum: qemu,lxc,storage,network
 .OUTPUTS
 PveResponse. Return response.
 #>
@@ -35237,7 +35952,7 @@ PveResponse. Return response.
         [string]$Poolid,
 
         [Parameter(ValueFromPipelineByPropertyName)]
-        [ValidateSet('qemu','lxc','storage')]
+        [ValidateSet('qemu','lxc','storage','network')]
         [string]$Type
     )
 
@@ -35261,7 +35976,9 @@ Allow adding a guest even if already in another pool. The guest will be removed 
 .PARAMETER Comment
 --
 .PARAMETER Delete
-Remove the passed VMIDs and/or storage IDs instead of adding them.
+Remove the passed VMIDs, storage IDs and/or network resources instead of adding them.
+.PARAMETER Network
+List of network resources to add or remove from this pool. 'vnet/<zone>/<vnet>' allows network devices on the VNet without VLAN tag or trunks, a trailing '/<tag>' allows that VLAN tag, and '/*' allows the VNet with or without any VLAN tag. This only controls the network device configuration, a device without VLAN tag can still carry tagged guest traffic on a VLAN-aware VNet.
 .PARAMETER Poolid
 --
 .PARAMETER Storage
@@ -35286,6 +36003,9 @@ PveResponse. Return response.
         [Parameter(ValueFromPipelineByPropertyName)]
         [bool]$Delete,
 
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Network,
+
         [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
         [string]$Poolid,
 
@@ -35301,10 +36021,881 @@ PveResponse. Return response.
         if($PSBoundParameters.ContainsKey('AllowMove')) { $parameters['allow-move'] = $AllowMove }
         if($PSBoundParameters.ContainsKey('Comment')) { $parameters['comment'] = $Comment }
         if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
+        if($PSBoundParameters.ContainsKey('Network')) { $parameters['network'] = $Network }
         if($PSBoundParameters.ContainsKey('Storage')) { $parameters['storage'] = $Storage }
         if($PSBoundParameters.ContainsKey('Vms')) { $parameters['vms'] = $Vms }
 
         if ($PSCmdlet.ShouldProcess("/pools/$Poolid", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/pools/$Poolid" -Parameters $parameters }
+    }
+}
+
+function Get-PveStorage
+{
+<#
+.DESCRIPTION
+Storage index.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Type
+Only list storage of specific type Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,nvmeof,pbs,rbd,zfs,zfspool
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('btrfs','cephfs','cifs','dir','esxi','iscsi','iscsidirect','lvm','lvmthin','nfs','nvmeof','pbs','rbd','zfs','zfspool')]
+        [string]$Type
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Type')) { $parameters['type'] = $Type }
+
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/storage" -Parameters $parameters
+    }
+}
+
+function New-PveStorage
+{
+<#
+.DESCRIPTION
+Create a new storage.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Storage
+The storage identifier.
+.PARAMETER Type
+Storage type. Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,nvmeof,pbs,rbd,zfs,zfspool
+.PARAMETER Content
+Allowed content types. NOTE: the value 'rootdir' is used for Containers, and value 'images' for VMs. A storage can instead be restricted to some of their volume types: 'vm-vol' for the disks of VMs, 'vm-state' for the saved states of VMs, and 'ct-vol' for the volumes of Containers.
+.PARAMETER CreateBasePath
+Create the base directory if it doesn't exist.
+.PARAMETER CreateSubdirs
+Populate the base directory with the default structure.
+.PARAMETER Disable
+Flag to disable the storage.
+.PARAMETER Format
+Default image format. Enum: raw,qcow2,subvol,vmdk
+.PARAMETER IsMountpoint
+Assume the given path is an externally managed mountpoint and consider the storage offline if it is not mounted. Using a boolean (yes/no) value serves as a shortcut to using the target path in this field.
+.PARAMETER MaxProtectedBackups
+Maximal number of protected backups per guest. Use '-1' for unlimited.
+.PARAMETER Mkdir
+Create the directory if it doesn't exist and populate it with default sub-dirs. NOTE: Deprecated, use the 'create-base-path' and 'create-subdirs' options instead.
+.PARAMETER Nocow
+Set the NOCOW flag on files. Disables data checksumming and causes data errors to be unrecoverable from while allowing direct I/O. Only use this if data does not need to be any more safe than on a single ext4 formatted disk with no underlying raid system.
+.PARAMETER Nodes
+List of nodes for which the storage configuration applies.
+.PARAMETER Path
+Path of the storage in the local file system, for example its base directory or mount point.
+.PARAMETER Preallocation
+Preallocation mode for raw and qcow2 images. Using 'metadata' on raw images results in preallocation=off. Enum: off,metadata,falloc,full
+.PARAMETER PruneBackups
+The retention options with shorter intervals are processed first with --keep-last being the very first one. Each option covers a specific period of time. We say that backups within this period are covered by this option. The next option does not take care of already covered backups and only considers older backups.
+.PARAMETER Shared
+Indicate that this is a single storage with the same contents on all nodes (or all listed in the 'nodes' option). It will not make the contents of a local storage automatically accessible to other nodes, it just marks an already shared storage as such!
+.PARAMETER Bwlimit
+Set I/O bandwidth limit for various operations (in KiB/s).
+.PARAMETER ContentDirs
+Overrides for default content type directories.
+.PARAMETER FsName
+The name or identifier of the filesystem.
+.PARAMETER Fuse
+Mount the filesystem through FUSE.
+.PARAMETER Keyring
+Client keyring contents (for external clusters).
+.PARAMETER Monhost
+IP addresses of monitors (for external clusters).
+.PARAMETER Options
+Comma-separated list of mount options. See 'man nfs', 'man mount.cifs', or 'man mount.ceph' for more information.
+.PARAMETER Subdir
+Subdir to mount.
+.PARAMETER Username
+The username for authentication. For RBD and CephFS, the Ceph client ID without the 'client.' prefix.
+.PARAMETER Domain
+The name of the user domain (workgroup) to use.
+.PARAMETER Password
+The password used for authentication.
+.PARAMETER Server
+IP address or hostname of the server.
+.PARAMETER Share
+The name of the share to use.
+.PARAMETER Smbversion
+SMB protocol version. 'default' if not set, negotiates the highest SMB2+ version supported by both the client and server. Enum: default,2.0,2.1,3,3.0,3.11
+.PARAMETER SnapshotAsVolumeChain
+Enable support for creating storage-vendor agnostic snapshot through volume backing-chains.
+.PARAMETER Port
+Use this port to connect to the storage instead of the default one (for example, with PBS or ESXi). For NFS and CIFS, use the 'options' option to configure the port via the mount options.
+.PARAMETER SkipCertVerification
+Disable TLS certificate verification, only enable on fully trusted networks!
+.PARAMETER ManagedMultipath
+Manage multipath access to the storage's LUNs and include them in the cluster-wide path-health monitoring.
+.PARAMETER Portal
+iSCSI portal (IP or hostname, optionally with port).
+.PARAMETER Target
+iSCSI target name (an iSCSI Qualified Name - IQN).
+.PARAMETER Base
+Volume ID of the base volume (automatically activated).
+.PARAMETER OnVolumeRemove
+Optional actions when removing LVs.
+.PARAMETER Saferemove
+Zero-out data when removing LVs.
+.PARAMETER SaferemoveStepsize
+Wipe step size in MiB. It will be capped to the maximum supported by the storage. Enum: 1,2,4,8,16,32
+.PARAMETER SaferemoveThroughput
+Wipe throughput in bytes per second (optional suffix: k, m, or g).
+.PARAMETER TaggedOnly
+Only list logical volumes tagged with 'pve-vm-ID'.
+.PARAMETER Vgname
+LVM volume group name.
+.PARAMETER Thinpool
+Name of the LVM thin pool logical volume.
+.PARAMETER Export
+Path exported by the NFS server (e.g., /srv/nfs).
+.PARAMETER FastIoFailTmo
+Seconds before I/O through a reconnecting path fails. -1 disables this timeout; I/O can remain queued while paths reconnect.
+.PARAMETER Portals
+TCP portals of the NVMe subsystem, as IPv4 or bracketed IPv6 addresses with an optional port (default 4420).
+.PARAMETER Subsysnqn
+The NQN of the NVMe subsystem.
+.PARAMETER Datastore
+Proxmox Backup Server datastore name.
+.PARAMETER EncryptionKey
+Encryption key. Use 'autogen' to generate one automatically without passphrase.
+.PARAMETER Fingerprint
+Certificate SHA 256 fingerprint.
+.PARAMETER MasterPubkey
+Base64-encoded, PEM-formatted public RSA key. Used to encrypt a copy of the encryption-key which will be added to each encrypted backup.
+.PARAMETER Namespace
+The namespace used for grouping, isolation, or partitioning purposes.
+.PARAMETER DataPool
+Data pool name for erasure-coded images.
+.PARAMETER Krbd
+Always access rbd through krbd kernel module.
+.PARAMETER Pool
+Name of the pool that stores images.
+.PARAMETER Blocksize
+ZFS block size.
+.PARAMETER ComstarHg
+Host group for COMSTAR views.
+.PARAMETER ComstarTg
+Target group for COMSTAR views.
+.PARAMETER Iscsiprovider
+The iSCSI target implementation used on the remote machine.
+.PARAMETER LioTpg
+Target portal group for Linux LIO targets.
+.PARAMETER Nowritecache
+Disable write caching on the iSCSI target.
+.PARAMETER Sparse
+Use sparse (thin-provisioned) volumes.
+.PARAMETER ZfsBasePath
+Base path where to look for the created ZFS block devices. Set automatically during creation if not specified. Usually '/dev/zvol'.
+.PARAMETER Mountpoint
+Path to the directory where the storage is mounted.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Storage,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [ValidateNotNullOrEmpty()][ValidateSet('btrfs','cephfs','cifs','dir','esxi','iscsi','iscsidirect','lvm','lvmthin','nfs','nvmeof','pbs','rbd','zfs','zfspool')]
+        [string]$Type,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Content,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$CreateBasePath,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$CreateSubdirs,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Disable,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('raw','qcow2','subvol','vmdk')]
+        [string]$Format,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$IsMountpoint,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$MaxProtectedBackups,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Mkdir,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Nocow,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Nodes,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Path,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('off','metadata','falloc','full')]
+        [string]$Preallocation,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$PruneBackups,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Shared,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Bwlimit,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ContentDirs,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$FsName,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Fuse,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Keyring,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Monhost,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Options,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Subdir,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Username,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Domain,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [SecureString]$Password,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Server,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Share,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('default','2.0','2.1','3','3.0','3.11')]
+        [string]$Smbversion,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$SnapshotAsVolumeChain,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Port,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$SkipCertVerification,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$ManagedMultipath,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Portal,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Target,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Base,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$OnVolumeRemove,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Saferemove,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('1','2','4','8','16','32')]
+        [int]$SaferemoveStepsize,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$SaferemoveThroughput,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$TaggedOnly,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Vgname,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Thinpool,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Export,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$FastIoFailTmo,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Portals,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Subsysnqn,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Datastore,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$EncryptionKey,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Fingerprint,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$MasterPubkey,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Namespace,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$DataPool,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Krbd,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Pool,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Blocksize,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ComstarHg,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ComstarTg,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Iscsiprovider,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$LioTpg,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Nowritecache,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Sparse,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ZfsBasePath,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Mountpoint
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Storage')) { $parameters['storage'] = $Storage }
+        if($PSBoundParameters.ContainsKey('Type')) { $parameters['type'] = $Type }
+        if($PSBoundParameters.ContainsKey('Content')) { $parameters['content'] = $Content }
+        if($PSBoundParameters.ContainsKey('CreateBasePath')) { $parameters['create-base-path'] = $CreateBasePath }
+        if($PSBoundParameters.ContainsKey('CreateSubdirs')) { $parameters['create-subdirs'] = $CreateSubdirs }
+        if($PSBoundParameters.ContainsKey('Disable')) { $parameters['disable'] = $Disable }
+        if($PSBoundParameters.ContainsKey('Format')) { $parameters['format'] = $Format }
+        if($PSBoundParameters.ContainsKey('IsMountpoint')) { $parameters['is_mountpoint'] = $IsMountpoint }
+        if($PSBoundParameters.ContainsKey('MaxProtectedBackups')) { $parameters['max-protected-backups'] = $MaxProtectedBackups }
+        if($PSBoundParameters.ContainsKey('Mkdir')) { $parameters['mkdir'] = $Mkdir }
+        if($PSBoundParameters.ContainsKey('Nocow')) { $parameters['nocow'] = $Nocow }
+        if($PSBoundParameters.ContainsKey('Nodes')) { $parameters['nodes'] = $Nodes }
+        if($PSBoundParameters.ContainsKey('Path')) { $parameters['path'] = $Path }
+        if($PSBoundParameters.ContainsKey('Preallocation')) { $parameters['preallocation'] = $Preallocation }
+        if($PSBoundParameters.ContainsKey('PruneBackups')) { $parameters['prune-backups'] = $PruneBackups }
+        if($PSBoundParameters.ContainsKey('Shared')) { $parameters['shared'] = $Shared }
+        if($PSBoundParameters.ContainsKey('Bwlimit')) { $parameters['bwlimit'] = $Bwlimit }
+        if($PSBoundParameters.ContainsKey('ContentDirs')) { $parameters['content-dirs'] = $ContentDirs }
+        if($PSBoundParameters.ContainsKey('FsName')) { $parameters['fs-name'] = $FsName }
+        if($PSBoundParameters.ContainsKey('Fuse')) { $parameters['fuse'] = $Fuse }
+        if($PSBoundParameters.ContainsKey('Keyring')) { $parameters['keyring'] = $Keyring }
+        if($PSBoundParameters.ContainsKey('Monhost')) { $parameters['monhost'] = $Monhost }
+        if($PSBoundParameters.ContainsKey('Options')) { $parameters['options'] = $Options }
+        if($PSBoundParameters.ContainsKey('Subdir')) { $parameters['subdir'] = $Subdir }
+        if($PSBoundParameters.ContainsKey('Username')) { $parameters['username'] = $Username }
+        if($PSBoundParameters.ContainsKey('Domain')) { $parameters['domain'] = $Domain }
+        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
+        if($PSBoundParameters.ContainsKey('Server')) { $parameters['server'] = $Server }
+        if($PSBoundParameters.ContainsKey('Share')) { $parameters['share'] = $Share }
+        if($PSBoundParameters.ContainsKey('Smbversion')) { $parameters['smbversion'] = $Smbversion }
+        if($PSBoundParameters.ContainsKey('SnapshotAsVolumeChain')) { $parameters['snapshot-as-volume-chain'] = $SnapshotAsVolumeChain }
+        if($PSBoundParameters.ContainsKey('Port')) { $parameters['port'] = $Port }
+        if($PSBoundParameters.ContainsKey('SkipCertVerification')) { $parameters['skip-cert-verification'] = $SkipCertVerification }
+        if($PSBoundParameters.ContainsKey('ManagedMultipath')) { $parameters['managed-multipath'] = $ManagedMultipath }
+        if($PSBoundParameters.ContainsKey('Portal')) { $parameters['portal'] = $Portal }
+        if($PSBoundParameters.ContainsKey('Target')) { $parameters['target'] = $Target }
+        if($PSBoundParameters.ContainsKey('Base')) { $parameters['base'] = $Base }
+        if($PSBoundParameters.ContainsKey('OnVolumeRemove')) { $parameters['on-volume-remove'] = $OnVolumeRemove }
+        if($PSBoundParameters.ContainsKey('Saferemove')) { $parameters['saferemove'] = $Saferemove }
+        if($PSBoundParameters.ContainsKey('SaferemoveStepsize')) { $parameters['saferemove-stepsize'] = $SaferemoveStepsize }
+        if($PSBoundParameters.ContainsKey('SaferemoveThroughput')) { $parameters['saferemove_throughput'] = $SaferemoveThroughput }
+        if($PSBoundParameters.ContainsKey('TaggedOnly')) { $parameters['tagged_only'] = $TaggedOnly }
+        if($PSBoundParameters.ContainsKey('Vgname')) { $parameters['vgname'] = $Vgname }
+        if($PSBoundParameters.ContainsKey('Thinpool')) { $parameters['thinpool'] = $Thinpool }
+        if($PSBoundParameters.ContainsKey('Export')) { $parameters['export'] = $Export }
+        if($PSBoundParameters.ContainsKey('FastIoFailTmo')) { $parameters['fast-io-fail-tmo'] = $FastIoFailTmo }
+        if($PSBoundParameters.ContainsKey('Portals')) { $parameters['portals'] = $Portals }
+        if($PSBoundParameters.ContainsKey('Subsysnqn')) { $parameters['subsysnqn'] = $Subsysnqn }
+        if($PSBoundParameters.ContainsKey('Datastore')) { $parameters['datastore'] = $Datastore }
+        if($PSBoundParameters.ContainsKey('EncryptionKey')) { $parameters['encryption-key'] = $EncryptionKey }
+        if($PSBoundParameters.ContainsKey('Fingerprint')) { $parameters['fingerprint'] = $Fingerprint }
+        if($PSBoundParameters.ContainsKey('MasterPubkey')) { $parameters['master-pubkey'] = $MasterPubkey }
+        if($PSBoundParameters.ContainsKey('Namespace')) { $parameters['namespace'] = $Namespace }
+        if($PSBoundParameters.ContainsKey('DataPool')) { $parameters['data-pool'] = $DataPool }
+        if($PSBoundParameters.ContainsKey('Krbd')) { $parameters['krbd'] = $Krbd }
+        if($PSBoundParameters.ContainsKey('Pool')) { $parameters['pool'] = $Pool }
+        if($PSBoundParameters.ContainsKey('Blocksize')) { $parameters['blocksize'] = $Blocksize }
+        if($PSBoundParameters.ContainsKey('ComstarHg')) { $parameters['comstar_hg'] = $ComstarHg }
+        if($PSBoundParameters.ContainsKey('ComstarTg')) { $parameters['comstar_tg'] = $ComstarTg }
+        if($PSBoundParameters.ContainsKey('Iscsiprovider')) { $parameters['iscsiprovider'] = $Iscsiprovider }
+        if($PSBoundParameters.ContainsKey('LioTpg')) { $parameters['lio_tpg'] = $LioTpg }
+        if($PSBoundParameters.ContainsKey('Nowritecache')) { $parameters['nowritecache'] = $Nowritecache }
+        if($PSBoundParameters.ContainsKey('Sparse')) { $parameters['sparse'] = $Sparse }
+        if($PSBoundParameters.ContainsKey('ZfsBasePath')) { $parameters['zfs-base-path'] = $ZfsBasePath }
+        if($PSBoundParameters.ContainsKey('Mountpoint')) { $parameters['mountpoint'] = $Mountpoint }
+
+        if ($PSCmdlet.ShouldProcess("/storage", 'POST')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Create -Resource "/storage" -Parameters $parameters }
+    }
+}
+
+function Remove-PveStorage
+{
+<#
+.DESCRIPTION
+Delete storage configuration.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Digest
+Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+.PARAMETER Storage
+The storage identifier.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Digest,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Storage
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Digest')) { $parameters['digest'] = $Digest }
+
+        if ($PSCmdlet.ShouldProcess("/storage/$Storage", 'DELETE')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Delete -Resource "/storage/$Storage" -Parameters $parameters }
+    }
+}
+
+function Get-PveStorageIdx
+{
+<#
+.DESCRIPTION
+Read storage configuration.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Storage
+The storage identifier.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding()]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Storage
+    )
+
+    process {
+        return Invoke-PveRestApi -PveTicket $PveTicket -Method Get -Resource "/storage/$Storage"
+    }
+}
+
+function Set-PveStorage
+{
+<#
+.DESCRIPTION
+Update storage configuration.
+.PARAMETER PveTicket
+Ticket data connection.
+.PARAMETER Delete
+A list of settings you want to delete.
+.PARAMETER Digest
+Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+.PARAMETER Storage
+The storage identifier.
+.PARAMETER Type
+Storage type. Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,nvmeof,pbs,rbd,zfs,zfspool
+.PARAMETER Content
+Allowed content types. NOTE: the value 'rootdir' is used for Containers, and value 'images' for VMs. A storage can instead be restricted to some of their volume types: 'vm-vol' for the disks of VMs, 'vm-state' for the saved states of VMs, and 'ct-vol' for the volumes of Containers.
+.PARAMETER CreateBasePath
+Create the base directory if it doesn't exist.
+.PARAMETER CreateSubdirs
+Populate the base directory with the default structure.
+.PARAMETER Disable
+Flag to disable the storage.
+.PARAMETER Format
+Default image format. Enum: raw,qcow2,subvol,vmdk
+.PARAMETER IsMountpoint
+Assume the given path is an externally managed mountpoint and consider the storage offline if it is not mounted. Using a boolean (yes/no) value serves as a shortcut to using the target path in this field.
+.PARAMETER MaxProtectedBackups
+Maximal number of protected backups per guest. Use '-1' for unlimited.
+.PARAMETER Mkdir
+Create the directory if it doesn't exist and populate it with default sub-dirs. NOTE: Deprecated, use the 'create-base-path' and 'create-subdirs' options instead.
+.PARAMETER Nocow
+Set the NOCOW flag on files. Disables data checksumming and causes data errors to be unrecoverable from while allowing direct I/O. Only use this if data does not need to be any more safe than on a single ext4 formatted disk with no underlying raid system.
+.PARAMETER Nodes
+List of nodes for which the storage configuration applies.
+.PARAMETER Preallocation
+Preallocation mode for raw and qcow2 images. Using 'metadata' on raw images results in preallocation=off. Enum: off,metadata,falloc,full
+.PARAMETER PruneBackups
+The retention options with shorter intervals are processed first with --keep-last being the very first one. Each option covers a specific period of time. We say that backups within this period are covered by this option. The next option does not take care of already covered backups and only considers older backups.
+.PARAMETER Shared
+Indicate that this is a single storage with the same contents on all nodes (or all listed in the 'nodes' option). It will not make the contents of a local storage automatically accessible to other nodes, it just marks an already shared storage as such!
+.PARAMETER Bwlimit
+Set I/O bandwidth limit for various operations (in KiB/s).
+.PARAMETER ContentDirs
+Overrides for default content type directories.
+.PARAMETER FsName
+The name or identifier of the filesystem.
+.PARAMETER Fuse
+Mount the filesystem through FUSE.
+.PARAMETER Keyring
+Client keyring contents (for external clusters).
+.PARAMETER Monhost
+IP addresses of monitors (for external clusters).
+.PARAMETER Options
+Comma-separated list of mount options. See 'man nfs', 'man mount.cifs', or 'man mount.ceph' for more information.
+.PARAMETER Subdir
+Subdir to mount.
+.PARAMETER Username
+The username for authentication. For RBD and CephFS, the Ceph client ID without the 'client.' prefix.
+.PARAMETER Domain
+The name of the user domain (workgroup) to use.
+.PARAMETER Password
+The password used for authentication.
+.PARAMETER Smbversion
+SMB protocol version. 'default' if not set, negotiates the highest SMB2+ version supported by both the client and server. Enum: default,2.0,2.1,3,3.0,3.11
+.PARAMETER Port
+Use this port to connect to the storage instead of the default one (for example, with PBS or ESXi). For NFS and CIFS, use the 'options' option to configure the port via the mount options.
+.PARAMETER SkipCertVerification
+Disable TLS certificate verification, only enable on fully trusted networks!
+.PARAMETER ManagedMultipath
+Manage multipath access to the storage's LUNs and include them in the cluster-wide path-health monitoring.
+.PARAMETER OnVolumeRemove
+Optional actions when removing LVs.
+.PARAMETER Saferemove
+Zero-out data when removing LVs.
+.PARAMETER SaferemoveStepsize
+Wipe step size in MiB. It will be capped to the maximum supported by the storage. Enum: 1,2,4,8,16,32
+.PARAMETER SaferemoveThroughput
+Wipe throughput in bytes per second (optional suffix: k, m, or g).
+.PARAMETER SnapshotAsVolumeChain
+Enable support for creating storage-vendor agnostic snapshot through volume backing-chains.
+.PARAMETER TaggedOnly
+Only list logical volumes tagged with 'pve-vm-ID'.
+.PARAMETER FastIoFailTmo
+Seconds before I/O through a reconnecting path fails. -1 disables this timeout; I/O can remain queued while paths reconnect.
+.PARAMETER Portals
+TCP portals of the NVMe subsystem, as IPv4 or bracketed IPv6 addresses with an optional port (default 4420).
+.PARAMETER EncryptionKey
+Encryption key. Use 'autogen' to generate one automatically without passphrase.
+.PARAMETER Fingerprint
+Certificate SHA 256 fingerprint.
+.PARAMETER MasterPubkey
+Base64-encoded, PEM-formatted public RSA key. Used to encrypt a copy of the encryption-key which will be added to each encrypted backup.
+.PARAMETER Namespace
+The namespace used for grouping, isolation, or partitioning purposes.
+.PARAMETER DataPool
+Data pool name for erasure-coded images.
+.PARAMETER Krbd
+Always access rbd through krbd kernel module.
+.PARAMETER Pool
+Name of the pool that stores images.
+.PARAMETER ComstarHg
+Host group for COMSTAR views.
+.PARAMETER ComstarTg
+Target group for COMSTAR views.
+.PARAMETER LioTpg
+Target portal group for Linux LIO targets.
+.PARAMETER Nowritecache
+Disable write caching on the iSCSI target.
+.PARAMETER Sparse
+Use sparse (thin-provisioned) volumes.
+.PARAMETER ZfsBasePath
+Base path where to look for the created ZFS block devices. Set automatically during creation if not specified. Usually '/dev/zvol'.
+.PARAMETER Blocksize
+ZFS block size.
+.PARAMETER Mountpoint
+Path to the directory where the storage is mounted.
+.OUTPUTS
+PveResponse. Return response.
+#>
+    [OutputType([PveResponse])]
+    [CmdletBinding(SupportsShouldProcess)]
+    Param(
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [PveTicket]$PveTicket,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Delete,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Digest,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [string]$Storage,
+
+        [Parameter(Mandatory,ValueFromPipelineByPropertyName)]
+        [ValidateNotNullOrEmpty()][ValidateSet('btrfs','cephfs','cifs','dir','esxi','iscsi','iscsidirect','lvm','lvmthin','nfs','nvmeof','pbs','rbd','zfs','zfspool')]
+        [string]$Type,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Content,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$CreateBasePath,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$CreateSubdirs,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Disable,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('raw','qcow2','subvol','vmdk')]
+        [string]$Format,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$IsMountpoint,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$MaxProtectedBackups,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Mkdir,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Nocow,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Nodes,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('off','metadata','falloc','full')]
+        [string]$Preallocation,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$PruneBackups,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Shared,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Bwlimit,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ContentDirs,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$FsName,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Fuse,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Keyring,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Monhost,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Options,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Subdir,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Username,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Domain,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [SecureString]$Password,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('default','2.0','2.1','3','3.0','3.11')]
+        [string]$Smbversion,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$Port,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$SkipCertVerification,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$ManagedMultipath,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$OnVolumeRemove,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Saferemove,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [ValidateSet('1','2','4','8','16','32')]
+        [int]$SaferemoveStepsize,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$SaferemoveThroughput,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$SnapshotAsVolumeChain,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$TaggedOnly,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [int]$FastIoFailTmo,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Portals,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$EncryptionKey,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Fingerprint,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$MasterPubkey,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Namespace,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$DataPool,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Krbd,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Pool,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ComstarHg,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ComstarTg,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$LioTpg,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Nowritecache,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [bool]$Sparse,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$ZfsBasePath,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Blocksize,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Mountpoint
+    )
+
+    process {
+        $parameters = @{}
+        if($PSBoundParameters.ContainsKey('Delete')) { $parameters['delete'] = $Delete }
+        if($PSBoundParameters.ContainsKey('Digest')) { $parameters['digest'] = $Digest }
+        if($PSBoundParameters.ContainsKey('Type')) { $parameters['type'] = $Type }
+        if($PSBoundParameters.ContainsKey('Content')) { $parameters['content'] = $Content }
+        if($PSBoundParameters.ContainsKey('CreateBasePath')) { $parameters['create-base-path'] = $CreateBasePath }
+        if($PSBoundParameters.ContainsKey('CreateSubdirs')) { $parameters['create-subdirs'] = $CreateSubdirs }
+        if($PSBoundParameters.ContainsKey('Disable')) { $parameters['disable'] = $Disable }
+        if($PSBoundParameters.ContainsKey('Format')) { $parameters['format'] = $Format }
+        if($PSBoundParameters.ContainsKey('IsMountpoint')) { $parameters['is_mountpoint'] = $IsMountpoint }
+        if($PSBoundParameters.ContainsKey('MaxProtectedBackups')) { $parameters['max-protected-backups'] = $MaxProtectedBackups }
+        if($PSBoundParameters.ContainsKey('Mkdir')) { $parameters['mkdir'] = $Mkdir }
+        if($PSBoundParameters.ContainsKey('Nocow')) { $parameters['nocow'] = $Nocow }
+        if($PSBoundParameters.ContainsKey('Nodes')) { $parameters['nodes'] = $Nodes }
+        if($PSBoundParameters.ContainsKey('Preallocation')) { $parameters['preallocation'] = $Preallocation }
+        if($PSBoundParameters.ContainsKey('PruneBackups')) { $parameters['prune-backups'] = $PruneBackups }
+        if($PSBoundParameters.ContainsKey('Shared')) { $parameters['shared'] = $Shared }
+        if($PSBoundParameters.ContainsKey('Bwlimit')) { $parameters['bwlimit'] = $Bwlimit }
+        if($PSBoundParameters.ContainsKey('ContentDirs')) { $parameters['content-dirs'] = $ContentDirs }
+        if($PSBoundParameters.ContainsKey('FsName')) { $parameters['fs-name'] = $FsName }
+        if($PSBoundParameters.ContainsKey('Fuse')) { $parameters['fuse'] = $Fuse }
+        if($PSBoundParameters.ContainsKey('Keyring')) { $parameters['keyring'] = $Keyring }
+        if($PSBoundParameters.ContainsKey('Monhost')) { $parameters['monhost'] = $Monhost }
+        if($PSBoundParameters.ContainsKey('Options')) { $parameters['options'] = $Options }
+        if($PSBoundParameters.ContainsKey('Subdir')) { $parameters['subdir'] = $Subdir }
+        if($PSBoundParameters.ContainsKey('Username')) { $parameters['username'] = $Username }
+        if($PSBoundParameters.ContainsKey('Domain')) { $parameters['domain'] = $Domain }
+        if($PSBoundParameters.ContainsKey('Password')) { $parameters['password'] = (ConvertFrom-SecureString -SecureString $Password -AsPlainText) }
+        if($PSBoundParameters.ContainsKey('Smbversion')) { $parameters['smbversion'] = $Smbversion }
+        if($PSBoundParameters.ContainsKey('Port')) { $parameters['port'] = $Port }
+        if($PSBoundParameters.ContainsKey('SkipCertVerification')) { $parameters['skip-cert-verification'] = $SkipCertVerification }
+        if($PSBoundParameters.ContainsKey('ManagedMultipath')) { $parameters['managed-multipath'] = $ManagedMultipath }
+        if($PSBoundParameters.ContainsKey('OnVolumeRemove')) { $parameters['on-volume-remove'] = $OnVolumeRemove }
+        if($PSBoundParameters.ContainsKey('Saferemove')) { $parameters['saferemove'] = $Saferemove }
+        if($PSBoundParameters.ContainsKey('SaferemoveStepsize')) { $parameters['saferemove-stepsize'] = $SaferemoveStepsize }
+        if($PSBoundParameters.ContainsKey('SaferemoveThroughput')) { $parameters['saferemove_throughput'] = $SaferemoveThroughput }
+        if($PSBoundParameters.ContainsKey('SnapshotAsVolumeChain')) { $parameters['snapshot-as-volume-chain'] = $SnapshotAsVolumeChain }
+        if($PSBoundParameters.ContainsKey('TaggedOnly')) { $parameters['tagged_only'] = $TaggedOnly }
+        if($PSBoundParameters.ContainsKey('FastIoFailTmo')) { $parameters['fast-io-fail-tmo'] = $FastIoFailTmo }
+        if($PSBoundParameters.ContainsKey('Portals')) { $parameters['portals'] = $Portals }
+        if($PSBoundParameters.ContainsKey('EncryptionKey')) { $parameters['encryption-key'] = $EncryptionKey }
+        if($PSBoundParameters.ContainsKey('Fingerprint')) { $parameters['fingerprint'] = $Fingerprint }
+        if($PSBoundParameters.ContainsKey('MasterPubkey')) { $parameters['master-pubkey'] = $MasterPubkey }
+        if($PSBoundParameters.ContainsKey('Namespace')) { $parameters['namespace'] = $Namespace }
+        if($PSBoundParameters.ContainsKey('DataPool')) { $parameters['data-pool'] = $DataPool }
+        if($PSBoundParameters.ContainsKey('Krbd')) { $parameters['krbd'] = $Krbd }
+        if($PSBoundParameters.ContainsKey('Pool')) { $parameters['pool'] = $Pool }
+        if($PSBoundParameters.ContainsKey('ComstarHg')) { $parameters['comstar_hg'] = $ComstarHg }
+        if($PSBoundParameters.ContainsKey('ComstarTg')) { $parameters['comstar_tg'] = $ComstarTg }
+        if($PSBoundParameters.ContainsKey('LioTpg')) { $parameters['lio_tpg'] = $LioTpg }
+        if($PSBoundParameters.ContainsKey('Nowritecache')) { $parameters['nowritecache'] = $Nowritecache }
+        if($PSBoundParameters.ContainsKey('Sparse')) { $parameters['sparse'] = $Sparse }
+        if($PSBoundParameters.ContainsKey('ZfsBasePath')) { $parameters['zfs-base-path'] = $ZfsBasePath }
+        if($PSBoundParameters.ContainsKey('Blocksize')) { $parameters['blocksize'] = $Blocksize }
+        if($PSBoundParameters.ContainsKey('Mountpoint')) { $parameters['mountpoint'] = $Mountpoint }
+
+        if ($PSCmdlet.ShouldProcess("/storage/$Storage", 'PUT')) { return Invoke-PveRestApi -PveTicket $PveTicket -Method Set -Resource "/storage/$Storage" -Parameters $parameters }
     }
 }
 
