@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 The version follows Proxmox VE: 9.2.x is built on the API of Proxmox VE 9.2.
 
+## [9.3.0] - 2026-12-09
+
+### Added
+- Cmdlets for the 36 new endpoints of the Proxmox VE 9.3 API: 716 (680 before), none removed ([#97](https://github.com/Corsinvest/cv4pve-api-powershell/issues/97))
+  - `Set-PveNodesMaintenance`: node maintenance mode
+  - `Get-PveNodesAccessLog`, `Get-PveNodesAccessLogStats`: API access log of pveproxy and spiceproxy
+  - `Get-PveNodesAptHistory`, `Get-PveNodesAptTermlog`, `Get-PveNodesAptInstalledChangelog`, `Get-PveNodesAptTransactionChangelogs`, `Get-PveNodesAptUpdateChangelogs`: APT transactions and changelogs
+  - `Get-`/`Set-PveClusterMultipathOverrides`, `Get-`/`New-`/`Set-`/`Remove-PveClusterMultipathWwid`: cluster multipath configuration
+  - `Get-PveClusterSanStatus`, `Get-PveNodesSan*` (LUNs, iSCSI, NVMe over Fabrics), `Remove-PveNodesSanNvmeofController`, `Get-PveNodesScanNvmeof`: SAN
+  - `Get-PveNodesQemuAgentGetCpustats`, `Get-PveNodesQemuAgentGetDisks`, `Get-PveNodesQemuAgentGetDiskstats`, `Get-PveNodesQemuAgentGetLoad`: QEMU guest agent
+  - `Get-PvePluginsStoragePlugin`, `Get-PvePluginsStoragePluginIdx`: storage plugins and their metadata
+
 ## [9.2.5] - 2026-11-11
 
 ### Fixed
