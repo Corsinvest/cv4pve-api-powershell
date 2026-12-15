@@ -103,6 +103,8 @@ Skip refresh PveTicket Last global variable
 $PveTicket = Connect-PveCluster -HostsAndPorts 192.168.128.115 -Credentials (Get-Credential -Username 'root')
 .OUTPUTS
 PveTicket. Return ticket connection.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/connect-pvecluster/
 #>
     [CmdletBinding()]
     [OutputType([PveTicket])]
@@ -234,6 +236,8 @@ data
 This must be used before any other cmdlets are used
 .OUTPUTS
 Return object request
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/invoke-pverestapi/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -418,6 +422,8 @@ Convert System.DateTime objects to UNIX time.
 Date time
 .OUTPUTS
 [Int32]. Return Unix Time.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/convertto-pveunixtime/
 #>
     [CmdletBinding()]
     [OutputType([long])]
@@ -439,6 +445,8 @@ Convert Unix Time in DateTime
 Unix Time
 .OUTPUTS
 DateTime. Return DateTime from Unix Time.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/convertfrom-pveunixtime/
 #>
     [CmdletBinding()]
     [OutputType([DateTime])]
@@ -465,6 +473,8 @@ Path of Spice remove viewer.
 - Windows C:\Program Files\VirtViewer v?.?-???\bin\remote-viewer.exe
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/invoke-pvespice/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -524,6 +534,8 @@ Millisecond timeout
 Start-PveGuest -VmIdOrName web01 | Wait-PveTaskIsFinish -Timeout 60000
 .OUTPUTS
 Bool. $True when the task is finished, $False when it is still running at the Timeout. Throws if the status of the task cannot be read.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/wait-pvetaskisfinish/
 #>
     [OutputType([bool])]
     [CmdletBinding(DefaultParameterSetName = 'Response')]
@@ -585,6 +597,8 @@ Status-Text for Write-Progress, default is "Waiting...", is shown in front of re
 Id for Write-Progress, change when other Write-Progress is already shown
 .OUTPUTS
 Bool. $True when the task is finished, $False when it is still running at the Timeout. Throws if the status of the task cannot be read.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/wait-pvetaskisfinishedwithprogress/
 #>
     [OutputType([bool])]
     [CmdletBinding(DefaultParameterSetName = 'Response')]
@@ -655,6 +669,8 @@ Ticket data connection.
 Upid task e.g UPID:pve1:00004A1A:0964214C:5EECEF11:vzdump:134:root@pam:
 .OUTPUTS
 Bool. Return tas is running. Throws if the status of the task cannot be read (node down, missing privilege).
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvetaskisrunning/
 #>
     [OutputType([bool])]
     [CmdletBinding()]
@@ -685,6 +701,8 @@ $r = Start-PveGuest -VmIdOrName web01
 if (Wait-PveTaskIsFinish -Upid $r.Response.data -Timeout 60000) { Get-PveTaskExitStatus -Upid $r.Response.data }
 .OUTPUTS
 String. Exit status of the task, empty while it is running. Throws if the status of the task cannot be read.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvetaskexitstatus/
 #>
     [OutputType([string])]
     [CmdletBinding()]
@@ -773,6 +791,8 @@ Ticket data connection.
 The Name of the node.
 .OUTPUTS
 PSCustomObject. Return Node/s data.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenode/
 #>
     [OutputType([PSCustomObject])]
     [CmdletBinding()]
@@ -817,6 +837,8 @@ Without it, all VM/CT.
 Get-PveGuest -VmIdOrName '@tag-production,-@node-pve3'
 .OUTPUTS
 PSCustomObject. VM/CT resources of the cluster (vmid, name, node, type, status, pool, tags...), each once, sorted by node and id.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveguest/
 #>
     [OutputType([PSCustomObject])]
     [CmdletBinding()]
@@ -953,6 +975,8 @@ Ticket data connection.
 VM/CT, the selection of Get-PveGuest (id, name, range, @node-, @pool-, @tag-...).
 .OUTPUTS
 PveResponse. Return response, one per VM/CT.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/unlock-pveguest/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -985,6 +1009,8 @@ Ticket data connection.
 VM/CT, the selection of Get-PveGuest (id, name, range, @node-, @pool-, @tag-...).
 .OUTPUTS
 PveResponse. Return response, one per VM/CT.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/start-pveguest/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1024,6 +1050,8 @@ With -Shutdown: stop the guest if it has not shut down within Timeout.
 Stop-PveGuest -VmIdOrName web01 -Shutdown -Timeout 60 -ForceStop
 .OUTPUTS
 PveResponse. Return response, one per VM/CT.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/stop-pveguest/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(DefaultParameterSetName = 'Stop', SupportsShouldProcess)]
@@ -1074,6 +1102,8 @@ Ticket data connection.
 VM/CT, the selection of Get-PveGuest (id, name, range, @node-, @pool-, @tag-...).
 .OUTPUTS
 PveResponse. Return response, one per VM/CT.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/suspend-pveguest/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1105,6 +1135,8 @@ Ticket data connection.
 VM/CT, the selection of Get-PveGuest (id, name, range, @node-, @pool-, @tag-...).
 .OUTPUTS
 PveResponse. Return response, one per VM/CT.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/resume-pveguest/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1136,6 +1168,8 @@ Ticket data connection.
 VM/CT, the selection of Get-PveGuest (id, name, range, @node-, @pool-, @tag-...).
 .OUTPUTS
 PveResponse. Return response, one per VM/CT.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/reset-pveguest/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1170,6 +1204,8 @@ VM/CT, the selection of Get-PveGuest (id, name, range, @node-, @pool-, @tag-...)
 Seconds to wait for the shutdown before the guest is started again.
 .OUTPUTS
 PveResponse. Return response, one per VM/CT.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/restart-pveguest/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1209,6 +1245,8 @@ Ticket data connection.
 VM/CT, the selection of Get-PveGuest (id, name, range, @node-, @pool-, @tag-...).
 .OUTPUTS
 PveResponse. Return response, one per VM/CT.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveguestsnapshot/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -1245,6 +1283,8 @@ A textual description or comment.
 Save the vmstate (VM only, ignored for containers).
 .OUTPUTS
 PveResponse. Return response, one per VM/CT.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveguestsnapshot/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1300,6 +1340,8 @@ VM/CT, the selection of Get-PveGuest (id, name, range, @node-, @pool-, @tag-...)
 The name of the snapshot.
 .OUTPUTS
 PveResponse. Return response, one per VM/CT.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveguestsnapshot/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1337,6 +1379,8 @@ VM/CT, the selection of Get-PveGuest (id, name, range, @node-, @pool-, @tag-...)
 The name of the snapshot.
 .OUTPUTS
 PveResponse. Return response, one per VM/CT.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/undo-pveguestsnapshot/
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1459,6 +1503,10 @@ Directory index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccess/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -1485,6 +1533,10 @@ Optional filter for enable property.
 Include group and token information.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessusers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/users
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -1537,6 +1589,10 @@ Initial password.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveaccessusers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/users
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1603,6 +1659,10 @@ Ticket data connection.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveaccessusers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/users/{userid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1630,6 +1690,10 @@ Ticket data connection.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessusersidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/users/{userid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -1675,6 +1739,10 @@ Keys for two factor auth (yubico).
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveaccessusers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/users/{userid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1742,6 +1810,10 @@ Request all entries as an array.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessuserstfa/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/users/{userid}/tfa
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -1775,6 +1847,10 @@ Ticket data connection.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveaccessusersunlocktfa/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/users/{userid}/unlock-tfa
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1802,6 +1878,10 @@ Ticket data connection.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessuserstoken/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/users/{userid}/token
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -1831,6 +1911,10 @@ User-specific token identifier.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveaccessuserstoken/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/users/{userid}/token/{tokenid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1863,6 +1947,10 @@ User-specific token identifier.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessuserstokenidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/users/{userid}/token/{tokenid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -1901,6 +1989,10 @@ User-specific token identifier.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveaccessuserstoken/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/users/{userid}/token/{tokenid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -1957,6 +2049,10 @@ User-specific token identifier.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveaccessuserstoken/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/users/{userid}/token/{tokenid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -2007,6 +2103,10 @@ Group index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessgroups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/groups
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -2033,6 +2133,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveaccessgroups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/groups
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -2067,6 +2171,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveaccessgroups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/groups/{groupid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -2094,6 +2202,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessgroupsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/groups/{groupid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -2123,6 +2235,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveaccessgroups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/groups/{groupid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -2154,6 +2270,10 @@ Role index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessroles/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/roles
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -2180,6 +2300,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveaccessroles/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/roles
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -2214,6 +2338,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveaccessroles/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/roles/{roleid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -2241,6 +2369,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessrolesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/roles/{roleid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -2272,6 +2404,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveaccessroles/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/roles/{roleid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -2307,6 +2443,10 @@ Get Access Control List (ACLs).
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessacl/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/acl
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -2343,6 +2483,10 @@ List of API tokens.
 List of users.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveaccessacl/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/acl
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -2395,6 +2539,10 @@ Authentication domain index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessdomains/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/domains
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -2503,6 +2651,10 @@ OpenID claim used to generate the unique username.
 Verify the server's SSL certificate
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveaccessdomains/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/domains
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -2704,6 +2856,10 @@ Ticket data connection.
 Authentication domain ID
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveaccessdomains/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/domains/{realm}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -2731,6 +2887,10 @@ Ticket data connection.
 Authentication domain ID
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessdomainsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/domains/{realm}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -2842,6 +3002,10 @@ The objectclasses for users.
 Verify the server's SSL certificate
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveaccessdomains/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/domains/{realm}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3053,6 +3217,10 @@ A semicolon-separated list of things to remove when they or the user vanishes du
 Select what to sync. Enum: users,groups,both
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveaccessdomainssync/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/domains/{realm}/sync
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3105,6 +3273,10 @@ Directory index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessopenid/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/openid
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -3131,6 +3303,10 @@ Authentication domain ID
 Redirection Url. The client should set this to the used server url (location.origin).
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveaccessopenidauthurl/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/openid/auth-url
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3169,6 +3345,10 @@ Redirection Url. The client should set this to the used server url (location.ori
 OpenId state.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveaccessopenidlogin/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/openid/login
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3205,6 +3385,10 @@ List TFA configurations of users.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccesstfa/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/tfa
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -3229,6 +3413,10 @@ Ticket data connection.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccesstfaidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/tfa/{userid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -3268,6 +3456,10 @@ Full User ID, in the `name@realm` format.
 The current value for the provided totp URI, or a Webauthn/U2F challenge response
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveaccesstfa/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/tfa/{userid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3326,6 +3518,10 @@ The current password of the user performing the change.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveaccesstfa/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/tfa/{userid}/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3364,6 +3560,10 @@ A TFA entry id.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccesstfaidx1/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/tfa/{userid}/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -3402,6 +3602,10 @@ The current password of the user performing the change.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveaccesstfa/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/tfa/{userid}/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3444,6 +3648,10 @@ Dummy. Useful for formatters which want to provide a login page.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessticket/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/ticket
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -3482,6 +3690,10 @@ The signed TFA challenge string the user wants to respond to.
 User name
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveaccessticket/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/ticket
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3548,6 +3760,10 @@ Verify ticket, and check if user have access 'privs' on 'path'
 The VNC ticket.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveaccessvncticket/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/vncticket
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3598,6 +3814,10 @@ The new password.
 Full User ID, in the `name@realm` format.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveaccesspassword/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/password
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3638,6 +3858,10 @@ Only dump this specific path, not the whole tree.
 User ID or full API token ID
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccesspermissions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/access/permissions
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -3670,6 +3894,10 @@ Cluster index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvecluster/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -3692,6 +3920,10 @@ List replication jobs.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterreplication/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/replication
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -3734,6 +3966,10 @@ Target node.
 Section type. Enum: local
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterreplication/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/replication
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3806,6 +4042,10 @@ Replication Job ID. The ID is composed of a Guest ID and a job number, separated
 Keep replicated data at target (do not remove).
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterreplication/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/replication/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3843,6 +4083,10 @@ Ticket data connection.
 Replication Job ID. The ID is composed of a Guest ID and a job number, separated by a hyphen, i.e. '<GUEST>-<JOBNUM>'.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterreplicationidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/replication/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -3888,6 +4132,10 @@ Whether to skip freezing and thawing the guest's filesystems for consistency dur
 For internal use, to detect if the guest was stolen.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusterreplication/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/replication/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -3952,6 +4200,10 @@ Metrics index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermetrics/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/metrics
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -3974,6 +4226,10 @@ List configured metric servers.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermetricsserver/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/metrics/server
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -3998,6 +4254,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustermetricsserver/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/metrics/server/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -4025,6 +4285,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermetricsserveridx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/metrics/server/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -4098,6 +4362,10 @@ Plugin type. Enum: graphite,influxdb,opentelemetry
 Set to 0 to disable certificate verification for https endpoints.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustermetricsserver/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/metrics/server/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -4272,6 +4540,10 @@ The InfluxDB access token. Only necessary when using the http v2 api. If the v2 
 Set to 0 to disable certificate verification for https endpoints.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustermetricsserver/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/metrics/server/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -4407,6 +4679,10 @@ Only return metrics from nodes passed as comma-separated list
 Only include metrics with a timestamp > start-time.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermetricsexport/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/metrics/export
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -4447,6 +4723,10 @@ Index for notification-related API endpoints.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotifications/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -4469,6 +4749,10 @@ Returns known notification metadata fields
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsmatcherfields/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/matcher-fields
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -4491,6 +4775,10 @@ Returns known notification metadata fields and their known values
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsmatcherfieldvalues/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/matcher-field-values
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -4513,6 +4801,10 @@ Index for all available endpoint types.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsendpoints/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -4535,6 +4827,10 @@ Returns a list of all sendmail endpoints
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsendpointssendmail/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/sendmail
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -4571,6 +4867,10 @@ List of users
 The name of the endpoint.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusternotificationsendpointssendmail/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/sendmail
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -4625,6 +4925,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusternotificationsendpointssendmail/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/sendmail/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -4652,6 +4956,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsendpointssendmailidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/sendmail/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -4695,6 +5003,10 @@ List of users
 The name of the endpoint.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusternotificationsendpointssendmail/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/sendmail/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -4754,6 +5066,10 @@ Returns a list of all gotify endpoints
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsendpointsgotify/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/gotify
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -4786,6 +5102,10 @@ Server URL
 Secret token
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusternotificationsendpointsgotify/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/gotify
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -4832,6 +5152,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusternotificationsendpointsgotify/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/gotify/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -4859,6 +5183,10 @@ Ticket data connection.
 Name of the endpoint.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsendpointsgotifyidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/gotify/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -4898,6 +5226,10 @@ Server URL
 Secret token
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusternotificationsendpointsgotify/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/gotify/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -4949,6 +5281,10 @@ Returns a list of all smtp endpoints
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsendpointssmtp/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/smtp
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -4995,6 +5331,10 @@ The address of the SMTP server.
 Username for SMTP authentication
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusternotificationsendpointssmtp/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/smtp
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -5070,6 +5410,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusternotificationsendpointssmtp/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/smtp/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -5097,6 +5441,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsendpointssmtpidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/smtp/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -5150,6 +5498,10 @@ The address of the SMTP server.
 Username for SMTP authentication
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusternotificationsendpointssmtp/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/smtp/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -5230,6 +5582,10 @@ Returns a list of all webhook endpoints
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsendpointswebhook/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/webhook
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -5268,6 +5624,10 @@ Secrets to set. These have to be formatted as a property string in the format na
 Server URL
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusternotificationsendpointswebhook/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/webhook
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -5327,6 +5687,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusternotificationsendpointswebhook/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/webhook/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -5354,6 +5718,10 @@ Ticket data connection.
 Name of the endpoint.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsendpointswebhookidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/webhook/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -5399,6 +5767,10 @@ Secrets to set. These have to be formatted as a property string in the format na
 Server URL
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusternotificationsendpointswebhook/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/endpoints/webhook/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -5463,6 +5835,10 @@ Returns a list of all entities that can be used as notification targets.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationstargets/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/targets
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -5487,6 +5863,10 @@ Ticket data connection.
 Name of the target.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusternotificationstargetstest/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/targets/{name}/test
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -5512,6 +5892,10 @@ Returns a list of all matchers
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsmatchers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/matchers
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -5554,6 +5938,10 @@ Name of the matcher.
 Targets to notify on match
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusternotificationsmatchers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/matchers
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -5621,6 +6009,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusternotificationsmatchers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/matchers/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -5650,6 +6042,10 @@ Automatically translate existing 'match-*', 'invert-match' and 'mode' to an equi
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternotificationsmatchersidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/matchers/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -5705,6 +6101,10 @@ Name of the matcher.
 Targets to notify on match
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusternotificationsmatchers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications/matchers/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -5777,6 +6177,10 @@ Cluster-wide QEMU index
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterqemu/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/qemu
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -5803,6 +6207,10 @@ Acceleration type to check node compatibility for. Enum: kvm,tcg
 Virtual processor architecture. Defaults to the host architecture. Enum: x86_64,aarch64
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterqemucpuflags/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/qemu/cpu-flags
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -5837,6 +6245,10 @@ List all custom CPU model definitions visible to the user.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterqemucustomcpumodels/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/qemu/custom-cpu-models
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -5875,6 +6287,10 @@ The physical memory address bits that are reported to the guest OS. Should be sm
 CPU model and vendor to report to the guest. Must be a QEMU/KVM supported model. Only valid for custom CPU model definitions, default models will always report themselves to the guest OS. Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,Cascadelake-Server-v6,Cascadelake-Server-v7,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,ClearwaterForest-v4,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,DiamondRapids-v2,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-Genoa-v3,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Milan-v4,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-Turin-v2,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,GraniteRapids-v6,GraniteRapids-v7,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,Icelake-Server-v8,Icelake-Server-v9,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SapphireRapids-v7,SapphireRapids-v8,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,SierraForest-v6,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Skylake-Server-v6,Westmere,Westmere-IBRS
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterqemucustomcpumodels/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/qemu/custom-cpu-models
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -5934,6 +6350,10 @@ Ticket data connection.
 The custom model to delete. The 'custom-' prefix is optional.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterqemucustomcpumodels/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/qemu/custom-cpu-models/{cputype}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -5961,6 +6381,10 @@ Ticket data connection.
 Name of the CPU model to query. The 'custom-' prefix is optional.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterqemucustomcpumodelsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/qemu/custom-cpu-models/{cputype}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -6006,6 +6430,10 @@ The physical memory address bits that are reported to the guest OS. Should be sm
 CPU model and vendor to report to the guest. Must be a QEMU/KVM supported model. Only valid for custom CPU model definitions, default models will always report themselves to the guest OS. Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,Cascadelake-Server-v6,Cascadelake-Server-v7,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,ClearwaterForest-v4,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,DiamondRapids-v2,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-Genoa-v3,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Milan-v4,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-Turin-v2,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,GraniteRapids-v6,GraniteRapids-v7,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,Icelake-Server-v8,Icelake-Server-v9,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SapphireRapids-v7,SapphireRapids-v8,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,SierraForest-v6,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Skylake-Server-v6,Westmere,Westmere-IBRS
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusterqemucustomcpumodels/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/qemu/custom-cpu-models/{cputype}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -6070,6 +6498,10 @@ Directory index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -6102,6 +6534,10 @@ Coefficient used to determine Corosync's token timeout. See the corosync.conf(5)
 Number of votes for this node.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -6147,6 +6583,10 @@ Return the version of the cluster join API available on this node.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterconfigapiversion/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/config/apiversion
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -6169,6 +6609,10 @@ Corosync node list.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterconfignodes/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/config/nodes
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -6193,6 +6637,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterconfignodes/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/config/nodes/{node}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -6232,6 +6680,10 @@ Node id for this node.
 Number of votes for this node
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterconfignodes/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/config/nodes/{node}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -6286,6 +6738,10 @@ Ticket data connection.
 The node for which the joinee gets the nodeinfo.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterconfigjoin/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/config/join
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -6328,6 +6784,10 @@ Superuser (root) password of peer node.
 Number of votes for this node
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterconfigjoin/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/config/join
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -6381,6 +6841,10 @@ Get corosync totem protocol settings.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterconfigtotem/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/config/totem
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -6403,6 +6867,10 @@ Get QDevice status
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterconfigqdevice/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/config/qdevice
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -6425,6 +6893,10 @@ Directory index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewall/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -6447,6 +6919,10 @@ List security groups.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewallgroups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/groups
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -6477,6 +6953,10 @@ Security Group name.
 Rename/update an existing security group. You can set 'rename' to the same value as 'name' to update the 'comment' of an existing group.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterfirewallgroups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/groups
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -6519,6 +6999,10 @@ Ticket data connection.
 Security Group name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterfirewallgroups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/groups/{group}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -6546,6 +7030,10 @@ Ticket data connection.
 Security Group name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewallgroupsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/groups/{group}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -6603,6 +7091,10 @@ Restrict TCP/UDP source port. You can use service names or simple numbers (0-655
 Rule type. Enum: in,out,forward,group
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterfirewallgroupsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/groups/{group}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -6698,6 +7190,10 @@ Security Group name.
 Update rule at position <pos>.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterfirewallgroupsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/groups/{group}/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -6736,6 +7232,10 @@ Security Group name.
 Update rule at position <pos>.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewallgroupsidx1/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/groups/{group}/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -6800,6 +7300,10 @@ Restrict TCP/UDP source port. You can use service names or simple numbers (0-655
 Rule type. Enum: in,out,forward,group
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusterfirewallgroups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/groups/{group}/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -6896,6 +7400,10 @@ List rules.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -6948,6 +7456,10 @@ Restrict TCP/UDP source port. You can use service names or simple numbers (0-655
 Rule type. Enum: in,out,forward,group
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -7038,6 +7550,10 @@ Prevent changes if current configuration file has a different digest. This can b
 Update rule at position <pos>.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -7071,6 +7587,10 @@ Ticket data connection.
 Update rule at position <pos>.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewallrulesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -7130,6 +7650,10 @@ Restrict TCP/UDP source port. You can use service names or simple numbers (0-655
 Rule type. Enum: in,out,forward,group
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusterfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -7223,6 +7747,10 @@ List IPSets
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewallipset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/ipset
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -7253,6 +7781,10 @@ IP set name.
 Rename an existing IPSet. You can set 'rename' to the same value as 'name' to update the 'comment' of an existing IPSet.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterfirewallipset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/ipset
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -7297,6 +7829,10 @@ Delete all members of the IPSet, if there are any.
 IP set name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterfirewallipset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/ipset/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -7330,6 +7866,10 @@ Ticket data connection.
 IP set name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewallipsetidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/ipset/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -7363,6 +7903,10 @@ IP set name.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterfirewallipsetidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/ipset/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -7408,6 +7952,10 @@ Prevent changes if current configuration file has a different digest. This can b
 IP set name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterfirewallipsetidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/ipset/{name}/{cidr}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -7446,6 +7994,10 @@ Network/IP specification in CIDR format.
 IP set name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewallipsetidx1/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/ipset/{name}/{cidr}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -7484,6 +8036,10 @@ IP set name.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusterfirewallipset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/ipset/{name}/{cidr}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -7526,6 +8082,10 @@ List aliases
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewallaliases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/aliases
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -7554,6 +8114,10 @@ Network/IP specification in CIDR format.
 Alias name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterfirewallaliases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/aliases
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -7594,6 +8158,10 @@ Prevent changes if current configuration file has a different digest. This can b
 Alias name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterfirewallaliases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/aliases/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -7627,6 +8195,10 @@ Ticket data connection.
 Alias name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewallaliasesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/aliases/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -7662,6 +8234,10 @@ Alias name.
 Rename an existing alias.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusterfirewallaliases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/aliases/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -7705,6 +8281,10 @@ Get Firewall options.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewalloptions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/options
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -7743,6 +8323,10 @@ Input policy. Enum: ACCEPT,REJECT,DROP
 Output policy. Enum: ACCEPT,REJECT,DROP
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusterfirewalloptions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/options
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -7802,6 +8386,10 @@ List available macros
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewallmacros/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/macros
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -7826,6 +8414,10 @@ Ticket data connection.
 Only list references of specified type. Enum: alias,ipset
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterfirewallrefs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/firewall/refs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -7855,6 +8447,10 @@ List vzdump backup schedule.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterbackup/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/backup
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -7953,6 +8549,10 @@ The ID of the guest system you want to backup.
 Zstd threads. N=0 uses half of the available cores, if N is set to a value bigger than 0, N is used as thread count.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterbackup/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/backup
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -8136,6 +8736,10 @@ Ticket data connection.
 The job ID.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterbackup/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/backup/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -8163,6 +8767,10 @@ Ticket data connection.
 The job ID.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterbackupidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/backup/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -8266,6 +8874,10 @@ The ID of the guest system you want to backup.
 Zstd threads. N=0 uses half of the available cores, if N is set to a value bigger than 0, N is used as thread count.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusterbackup/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/backup/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -8452,6 +9064,10 @@ Ticket data connection.
 The job ID.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterbackupincludedvolumes/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/backup/{id}/included_volumes
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -8477,6 +9093,10 @@ Index for backup info related endpoints
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterbackupinfo/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/backup-info
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -8499,6 +9119,10 @@ Shows all guests which are not covered by any backup job.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterbackupinfonotbackedup/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/backup-info/not-backed-up
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -8521,6 +9145,10 @@ Directory index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterha/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -8545,6 +9173,10 @@ Ticket data connection.
 Only list resources of specific type Enum: ct,vm
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterharesources/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/resources
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -8592,6 +9224,10 @@ Requested resource state. Enum: started,stopped,enabled,disabled,ignored
 Resource type. Enum: ct,vm
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterharesources/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/resources
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -8658,6 +9294,10 @@ Remove this resource from rules that reference it, deleting the rule if this res
 HA resource ID. This consists of a resource type followed by a resource specific name, separated with colon (example: vm:100 / ct:100). For virtual machines and containers, you can simply use the VM or CT id as a shortcut (example: 100).
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterharesources/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/resources/{sid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -8691,6 +9331,10 @@ Ticket data connection.
 HA resource ID. This consists of a resource type followed by a resource specific name, separated with colon (example: vm:100 / ct:100). For virtual machines and containers, you can simply use the VM or CT id as a shortcut (example: 100).
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterharesourcesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/resources/{sid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -8736,6 +9380,10 @@ HA resource ID. This consists of a resource type followed by a resource specific
 Requested resource state. Enum: started,stopped,enabled,disabled,ignored
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusterharesources/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/resources/{sid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -8810,6 +9458,10 @@ For intra-cluster migration. Skip checking if the configuration can be parsed su
 Whether to migrate conntrack entries for running VMs.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterharesourcesmigrate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/resources/{sid}/migrate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -8858,6 +9510,10 @@ Target node.
 HA resource ID. This consists of a resource type followed by a resource specific name, separated with colon (example: vm:100 / ct:100). For virtual machines and containers, you can simply use the VM or CT id as a shortcut (example: 100).
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterharesourcesrelocate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/resources/{sid}/relocate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -8889,6 +9545,10 @@ Get HA groups. (deprecated in favor of HA rules)
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterhagroups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/groups
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -8923,6 +9583,10 @@ Resources bound to restricted groups may only run on nodes defined by the group.
 Group type. Enum: group
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterhagroups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/groups
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -8974,6 +9638,10 @@ Ticket data connection.
 The HA group identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterhagroups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/groups/{group}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9001,6 +9669,10 @@ Ticket data connection.
 The HA group identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterhagroupsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/groups/{group}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9040,6 +9712,10 @@ The CRM tries to run services on the node with the highest priority. If a node w
 Resources bound to restricted groups may only run on nodes defined by the group.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusterhagroups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/groups/{group}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9095,6 +9771,10 @@ Limit the returned list to rules affecting the specified resource.
 Limit the returned list to the specified rule type. Enum: node-affinity,resource-affinity
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterharules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9144,6 +9824,10 @@ List of HA resource IDs. This consists of a list of resource types followed by a
 Describes whether the node affinity rule is strict or non-strict.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterharules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9204,6 +9888,10 @@ Ticket data connection.
 HA rule identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterharules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/rules/{rule}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9231,6 +9919,10 @@ Ticket data connection.
 HA rule identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterharulesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/rules/{rule}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9276,6 +9968,10 @@ List of HA resource IDs. This consists of a list of resource types followed by a
 Describes whether the node affinity rule is strict or non-strict.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusterharules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/rules/{rule}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9341,6 +10037,10 @@ Directory index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterhastatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9363,6 +10063,10 @@ Get HA manager status.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterhastatuscurrent/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/status/current
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9385,6 +10089,10 @@ Get full HA manager status, including LRM status.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterhastatusmanagerstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/status/manager_status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9409,6 +10117,10 @@ Ticket data connection.
 Controls how HA managed resources are handled while disarmed. The current state of resources is not affected. 'freeze': new commands and state changes are not applied. 'ignore': resources are removed from HA tracking and can be managed as if they were not HA managed. Enum: freeze,ignore
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterhastatusdisarmha/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/status/disarm-ha
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9438,6 +10150,10 @@ Request re-arming the HA stack after it was disarmed.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterhastatusarmha/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/status/arm-ha
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9460,6 +10176,10 @@ ACMEAccount index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusteracme/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9484,6 +10204,10 @@ Ticket data connection.
 Only list ACME plugins of a specific type Enum: dns,standalone
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusteracmeplugins/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/plugins
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9527,6 +10251,10 @@ ACME challenge type. Enum: dns,standalone
 Extra delay in seconds to wait before requesting validation. Allows to cope with a long TTL of DNS records.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusteracmeplugins/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/plugins
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9583,6 +10311,10 @@ Ticket data connection.
 Unique identifier for ACME plugin instance.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusteracmeplugins/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/plugins/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9610,6 +10342,10 @@ Ticket data connection.
 Unique identifier for ACME plugin instance.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusteracmepluginsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/plugins/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9651,6 +10387,10 @@ List of cluster node names.
 Extra delay in seconds to wait before requesting validation. Allows to cope with a long TTL of DNS records.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusteracmeplugins/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/plugins/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9707,6 +10447,10 @@ ACMEAccount index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusteracmeaccount/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/account
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9741,6 +10485,10 @@ ACME account config file name.
 URL of CA TermsOfService - setting this indicates agreement.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusteracmeaccount/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/account
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9791,6 +10539,10 @@ Ticket data connection.
 ACME account config file name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusteracmeaccount/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/account/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9818,6 +10570,10 @@ Ticket data connection.
 ACME account config file name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusteracmeaccountidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/account/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9847,6 +10603,10 @@ Contact email addresses.
 ACME account config file name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusteracmeaccount/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/account/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -9880,6 +10640,10 @@ Ticket data connection.
 URL of ACME CA directory endpoint.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusteracmetos/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/tos
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9910,6 +10674,10 @@ Ticket data connection.
 URL of ACME CA directory endpoint.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusteracmemeta/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/meta
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9938,6 +10706,10 @@ Get named known ACME directory endpoints.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusteracmedirectories/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/directories
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9960,6 +10732,10 @@ Get schema of ACME challenge types.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusteracmechallengeschema/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/challenge-schema
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -9982,6 +10758,10 @@ Cluster ceph index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterceph/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ceph
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10006,6 +10786,10 @@ Ticket data connection.
 Which metadata facet to return: 'all' enriches the per-daemon metadata with the PVE-side service state (presence of unit, data directory), 'versions' collects only per-node Ceph binary version data. Enum: all,versions
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustercephmetadata/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ceph/metadata
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10035,6 +10819,10 @@ Get ceph status.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustercephstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ceph/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10067,6 +10855,10 @@ Ceph daemon type to restart cluster-wide. Enum: mon,mgr,mds,osd
 Per-daemon timeout (in seconds) for the up-wait phase. Note: for daemons on remote nodes the same timeout also bounds the remote restart task, so the per-daemon budget can be up to 2x this value. Default sized for slow MDS journal replay or MON paxos settle on busy clusters; bump higher if the cluster routinely takes longer to stabilize after a daemon restart.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustercephrestartbulk/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ceph/restart-bulk
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -10112,6 +10904,10 @@ get the status of all ceph flags
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustercephflags/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ceph/flags
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10158,6 +10954,10 @@ OSDs are not allowed to start.
 Pauses read and writes.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustercephflags/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ceph/flags
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -10232,6 +11032,10 @@ Ticket data connection.
 The name of the flag name to get. Enum: noautoscale,nobackfill,nodeep-scrub,nodown,noin,noout,norebalance,norecover,noscrub,notieragent,noup,pause
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustercephflagsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ceph/flags/{flag}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10262,6 +11066,10 @@ The ceph flag to update Enum: noautoscale,nobackfill,nodeep-scrub,nodown,noin,no
 The new value of the flag
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustercephflagsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ceph/flags/{flag}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -10294,6 +11102,10 @@ Get the currently muted Ceph health checks.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustercephhealthmute/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ceph/health-mute
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10324,6 +11136,10 @@ How long the mute lasts, for example '2h', '3d' or '1w'. Without it the mute has
 Whether to mute (true) or unmute (false) the check.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustercephhealthmute/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ceph/health-mute/{code}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -10363,6 +11179,10 @@ Directory index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermultipath/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/multipath
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10385,6 +11205,10 @@ Read the verbatim multipath.conf override sections.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermultipathoverrides/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/multipath/overrides
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10411,6 +11235,10 @@ Prevent changes if current configuration file has a different digest. This can b
 Verbatim override sections. Omit to clear them.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustermultipathoverrides/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/multipath/overrides
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -10443,6 +11271,10 @@ List the explicit multipath entries with their alias and per-LUN settings.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermultipathwwid/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/multipath/wwid
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10477,6 +11309,10 @@ The number of paths each node should have to the LUN. A node with fewer paths re
 The WWID of the LUN to manage via multipath.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustermultipathwwid/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/multipath/wwid
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -10529,6 +11365,10 @@ Prevent changes if current configuration file has a different digest. This can b
 The WWID to remove.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustermultipathwwid/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/multipath/wwid/{wwid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -10562,6 +11402,10 @@ Ticket data connection.
 The WWID to read.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermultipathwwididx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/multipath/wwid/{wwid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10601,6 +11445,10 @@ The number of paths each node should have to the LUN. A node with fewer paths re
 The WWID to update.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustermultipathwwid/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/multipath/wwid/{wwid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -10652,6 +11500,10 @@ Directory index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersan/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/san
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10674,6 +11526,10 @@ Report the SAN status of the nodes, with their initiator names, and the multipat
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersanstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/san/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10696,6 +11552,10 @@ Index for jobs related endpoints.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterjobs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/jobs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10718,6 +11578,10 @@ List configured realm-sync-jobs.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterjobsrealmsync/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/jobs/realm-sync
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10742,6 +11606,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclusterjobsrealmsync/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/jobs/realm-sync/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -10769,6 +11637,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterjobsrealmsyncidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/jobs/realm-sync/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10810,6 +11682,10 @@ Backup schedule. The format is a subset of `systemd` calendar events.
 Select what to sync. Enum: users,groups,both
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterjobsrealmsync/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/jobs/realm-sync/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -10882,6 +11758,10 @@ Backup schedule. The format is a subset of `systemd` calendar events.
 Select what to sync. Enum: users,groups,both
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusterjobsrealmsync/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/jobs/realm-sync/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -10944,6 +11824,10 @@ Job schedule. The format is a subset of `systemd` calendar events.
 UNIX timestamp to start the calculation from. Defaults to the current time.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterjobsscheduleanalyze/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/jobs/schedule-analyze
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -10980,6 +11864,10 @@ List resource types.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermapping/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -11004,6 +11892,10 @@ Ticket data connection.
 If given, checks the configurations on the given node for correctness, and adds relevant diagnostics for the directory to the response.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermappingdir/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/dir
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -11038,6 +11930,10 @@ The ID of the directory mapping
 A list of maps for the cluster nodes.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustermappingdir/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/dir
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11076,6 +11972,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustermappingdir/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/dir/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11103,6 +12003,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermappingdiridx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/dir/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -11138,6 +12042,10 @@ The ID of the directory mapping
 A list of maps for the cluster nodes.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustermappingdir/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/dir/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11183,6 +12091,10 @@ Ticket data connection.
 If given, checks the configurations on the given node for correctness, and adds relevant diagnostics for the devices to the response.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermappingpci/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/pci
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -11221,6 +12133,10 @@ A list of maps for the cluster nodes.
 Marks the device(s) as being capable of providing mediated devices.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustermappingpci/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/pci
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11267,6 +12183,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustermappingpci/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/pci/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11294,6 +12214,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermappingpciidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/pci/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -11333,6 +12257,10 @@ A list of maps for the cluster nodes.
 Marks the device(s) as being capable of providing mediated devices.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustermappingpci/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/pci/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11386,6 +12314,10 @@ Ticket data connection.
 If given, checks the configurations on the given node for correctness, and adds relevant errors to the devices.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermappingusb/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/usb
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -11420,6 +12352,10 @@ The ID of the logical USB mapping.
 A list of maps for the cluster nodes.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustermappingusb/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/usb
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11458,6 +12394,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustermappingusb/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/usb/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11485,6 +12425,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustermappingusbidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/usb/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -11520,6 +12464,10 @@ The ID of the logical USB mapping.
 A list of maps for the cluster nodes.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustermappingusb/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping/usb/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11563,6 +12511,10 @@ List resource types.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterbulkaction/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/bulk-action
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -11585,6 +12537,10 @@ Bulk action index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterbulkactionguest/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/bulk-action/guest
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -11615,6 +12571,10 @@ Default start timeout in seconds. Only valid for VMs. (default depends on the gu
 Only consider guests from this list of VMIDs.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterbulkactiongueststart/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/bulk-action/guest/start
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11665,6 +12625,10 @@ Default shutdown timeout in seconds if none is configured for the guest.
 Only consider guests from this list of VMIDs.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterbulkactionguestshutdown/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/bulk-action/guest/shutdown
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11719,6 +12683,10 @@ If set, suspends the guests to disk. Will be resumed on next start.
 Only consider guests from this list of VMIDs.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterbulkactionguestsuspend/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/bulk-action/guest/suspend
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11775,6 +12743,10 @@ Only consider guests from this list of VMIDs.
 Enable live storage migration for local disk
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclusterbulkactionguestmigrate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/bulk-action/guest/migrate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11823,6 +12795,10 @@ Directory index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdn/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -11849,6 +12825,10 @@ the token for unlocking the global SDN configuration
 When lock-token has been provided and configuration successfully committed, release the lock automatically afterwards
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdn/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11885,6 +12865,10 @@ Display pending config.
 Display running config.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnvnets/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -11933,6 +12917,10 @@ The SDN vnet object identifier.
 Name of the zone this VNet belongs to.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnvnets/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -11994,6 +12982,10 @@ the token for unlocking the global SDN configuration
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdnvnets/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -12031,6 +13023,10 @@ Display running config.
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnvnetsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -12084,6 +13080,10 @@ The SDN vnet object identifier.
 Name of the zone this VNet belongs to.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdnvnets/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -12145,6 +13145,10 @@ Ticket data connection.
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnvnetsfirewall/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/firewall
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -12172,6 +13176,10 @@ Ticket data connection.
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnvnetsfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/firewall/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -12229,6 +13237,10 @@ Rule type. Enum: in,out,forward,group
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnvnetsfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/firewall/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -12324,6 +13336,10 @@ Update rule at position <pos>.
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdnvnetsfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -12362,6 +13378,10 @@ Update rule at position <pos>.
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnvnetsfirewallrulesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -12426,6 +13446,10 @@ Rule type. Enum: in,out,forward,group
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdnvnetsfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -12524,6 +13548,10 @@ Ticket data connection.
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnvnetsfirewalloptions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/firewall/options
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -12561,6 +13589,10 @@ Forward policy. Enum: ACCEPT,DROP
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdnvnetsfirewalloptions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/firewall/options
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -12616,6 +13648,10 @@ Display running config.
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnvnetssubnets/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/subnets
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -12669,6 +13705,10 @@ The SDN subnet object identifier.
 associated vnet
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnvnetssubnets/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/subnets
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -12735,6 +13775,10 @@ The SDN subnet object identifier.
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdnvnetssubnets/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/subnets/{subnet}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -12777,6 +13821,10 @@ The SDN subnet object identifier.
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnvnetssubnetsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/subnets/{subnet}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -12835,6 +13883,10 @@ The SDN subnet object identifier.
 associated vnet
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdnvnetssubnets/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/subnets/{subnet}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -12905,6 +13957,10 @@ The SDN vnet object identifier.
 DEPRECATED: value is ignored and parameter will be removed with PVE 10
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdnvnetsips/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/ips
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -12952,6 +14008,10 @@ The SDN vnet object identifier.
 DEPRECATED: value is ignored and parameter will be removed with PVE 10
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnvnetsips/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/ips
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -13001,6 +14061,10 @@ The SDN vnet object identifier.
 DEPRECATED: value is ignored and parameter will be removed with PVE 10
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdnvnetsips/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/ips
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -13050,6 +14114,10 @@ Display running config.
 Only list SDN zones of specific type Enum: evpn,faucet,qinq,simple,vlan,vxlan
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnzones/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/zones
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -13149,6 +14217,10 @@ UDP port that should be used for the VXLAN tunnel (default 4789).
 The SDN zone object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnzones/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/zones
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -13304,6 +14376,10 @@ the token for unlocking the global SDN configuration
 The SDN zone object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdnzones/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/zones/{zone}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -13341,6 +14417,10 @@ Display running config.
 The SDN zone object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnzonesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/zones/{zone}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -13440,6 +14520,10 @@ UDP port that should be used for the VXLAN tunnel (default 4789).
 The SDN zone object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdnzones/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/zones/{zone}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -13599,6 +14683,10 @@ Display running config.
 Only list sdn controllers of specific type Enum: bgp,evpn,faucet,isis
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdncontrollers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/controllers
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -13674,6 +14762,10 @@ Route Map that should be applied for outgoing routes
 Plugin type. Enum: bgp,evpn,faucet,isis
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdncontrollers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/controllers
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -13780,6 +14872,10 @@ The SDN controller object identifier.
 the token for unlocking the global SDN configuration
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdncontrollers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/controllers/{controller}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -13817,6 +14913,10 @@ Display pending config.
 Display running config.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdncontrollersidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/controllers/{controller}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -13892,6 +14992,10 @@ Route Map that should be applied for incoming routes
 Route Map that should be applied for outgoing routes
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdncontrollers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/controllers/{controller}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -13998,6 +15102,10 @@ Ticket data connection.
 Only list sdn ipams of specific type Enum: netbox,phpipam,pve
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnipams/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/ipams
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -14041,6 +15149,10 @@ Plugin type. Enum: netbox,phpipam,pve
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnipams/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/ipams
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -14098,6 +15210,10 @@ The SDN ipam object identifier.
 the token for unlocking the global SDN configuration
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdnipams/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/ipams/{ipam}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -14131,6 +15247,10 @@ Ticket data connection.
 The SDN ipam object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnipamsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/ipams/{ipam}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -14172,6 +15292,10 @@ the token for unlocking the global SDN configuration
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdnipams/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/ipams/{ipam}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -14229,6 +15353,10 @@ Ticket data connection.
 The SDN ipam object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnipamsstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/ipams/{ipam}/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -14256,6 +15384,10 @@ Ticket data connection.
 Only list sdn dns of specific type Enum: powerdns
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdndns/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/dns
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -14303,6 +15435,10 @@ Plugin type. Enum: powerdns
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdndns/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/dns
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -14368,6 +15504,10 @@ The SDN dns object identifier.
 the token for unlocking the global SDN configuration
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdndns/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/dns/{dns}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -14401,6 +15541,10 @@ Ticket data connection.
 The SDN dns object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdndnsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/dns/{dns}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -14444,6 +15588,10 @@ the token for unlocking the global SDN configuration
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdndns/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/dns/{dns}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -14503,6 +15651,10 @@ SDN Fabrics Index
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnfabrics/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -14529,6 +15681,10 @@ Display pending config.
 Display running config.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnfabricsfabric/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics/fabric
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -14587,6 +15743,10 @@ A prefix list that should be used for filtering routes that are to be installed 
 Simple zone whose VRF contains this fabric.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnfabricsfabric/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics/fabric
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -14666,6 +15826,10 @@ Ticket data connection.
 Identifier for SDN fabrics
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdnfabricsfabric/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics/fabric/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -14693,6 +15857,10 @@ Ticket data connection.
 Identifier for SDN fabrics
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnfabricsfabricidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics/fabric/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -14746,6 +15914,10 @@ A prefix list that should be used for filtering routes that are to be installed 
 Simple zone whose VRF contains this fabric.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdnfabricsfabric/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics/fabric/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -14830,6 +16002,10 @@ Display pending config.
 Display running config.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnfabricsnode/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics/node
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -14868,6 +16044,10 @@ Display pending config.
 Display running config.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnfabricsnodeidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics/node/{fabric_id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -14929,6 +16109,10 @@ The public key for the external node.
 The role of this node in the WireGuard fabric. Enum: internal,external
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnfabricsnode/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics/node/{fabric_id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -15010,6 +16194,10 @@ Identifier for SDN fabrics
 Identifier for nodes in an SDN fabric
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdnfabricsnode/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics/node/{fabric_id}/{node_id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -15042,6 +16230,10 @@ Identifier for SDN fabrics
 Identifier for nodes in an SDN fabric
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnfabricsnodeidx1/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics/node/{fabric_id}/{node_id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -15098,6 +16290,10 @@ The public key for the external node.
 The role of this node in the WireGuard fabric. Enum: internal,external
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdnfabricsnode/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics/node/{fabric_id}/{node_id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -15182,6 +16378,10 @@ Display pending config.
 Display running config.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnfabricsall/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/fabrics/all
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -15220,6 +16420,10 @@ Display running config.
 If 0, only returns id - otherwise returns all properties.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnprefixlists/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/prefix-lists
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -15264,6 +16468,10 @@ The SDN prefix list identifier
 the token for unlocking the global SDN configuration
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnprefixlists/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/prefix-lists
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -15308,6 +16516,10 @@ The SDN prefix list identifier
 the token for unlocking the global SDN configuration
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdnprefixlists/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/prefix-lists/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -15341,6 +16553,10 @@ Ticket data connection.
 The SDN prefix list identifier
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnprefixlistsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/prefix-lists/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -15376,6 +16592,10 @@ The SDN prefix list identifier
 the token for unlocking the global SDN configuration
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdnprefixlists/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/prefix-lists/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -15421,6 +16641,10 @@ Ticket data connection.
 The SDN prefix list identifier
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnprefixlistsentries/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/prefix-lists/{id}/entries
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -15460,6 +16684,10 @@ the token for unlocking the global SDN configuration
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnprefixlistsentries/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/prefix-lists/{id}/entries
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -15518,6 +16746,10 @@ the token for unlocking the global SDN configuration
 The '{url_seq}' part of the path.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdnprefixlistsentries/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/prefix-lists/{id}/entries/{url_seq}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -15556,6 +16788,10 @@ The SDN prefix list identifier
 The '{url_seq}' part of the path.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnprefixlistsentriesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/prefix-lists/{id}/entries/{url_seq}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -15604,6 +16840,10 @@ The '{id}' part of the path.
 The '{url_seq}' part of the path.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdnprefixlistsentries/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/prefix-lists/{id}/entries/{url_seq}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -15669,6 +16909,10 @@ Ticket data connection.
 Display running config.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnroutemaps/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/route-maps
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -15701,6 +16945,10 @@ Display pending config.
 Display running config.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnroutemapsentries/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/route-maps/entries
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -15751,6 +16999,10 @@ The SDN route map identifier
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnroutemapsentries/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/route-maps/entries
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -15818,6 +17070,10 @@ The SDN route map identifier
 Display running config.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnroutemapsentriesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/route-maps/entries/{route-map-id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -15859,6 +17115,10 @@ The index of this route map entry
 The SDN route map identifier
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdnroutemapsentriesentry/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/route-maps/entries/{route-map-id}/entry/{order}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -15897,6 +17157,10 @@ The index of this route map entry
 The SDN route map identifier
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdnroutemapsentriesentry/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/route-maps/entries/{route-map-id}/entry/{order}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -15945,6 +17209,10 @@ The SDN route map identifier
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclustersdnroutemapsentriesentry/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/route-maps/entries/{route-map-id}/entry/{order}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -16012,6 +17280,10 @@ if true, allow releasing lock without providing the token
 the token for unlocking the global SDN configuration
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pveclustersdnlock/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/lock
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -16046,6 +17318,10 @@ Ticket data connection.
 if true, allow acquiring lock even though there are pending changes
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnlock/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/lock
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -16078,6 +17354,10 @@ the token for unlocking the global SDN configuration
 When lock-token has been provided and configuration successfully rollbacked, release the lock automatically afterwards
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pveclustersdnrollback/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/rollback
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -16112,6 +17392,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustersdndryrun/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/dry-run
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -16142,6 +17426,10 @@ Ticket data connection.
 Maximum number of entries.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterlog/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/log
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -16172,6 +17460,10 @@ Ticket data connection.
 Resource type. Enum: vm,storage,node,sdn
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterresources/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/resources
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -16201,6 +17493,10 @@ List recent tasks (cluster wide).
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclustertasks/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/tasks
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -16223,6 +17519,10 @@ Get datacenter options. Without 'Sys.Audit' on '/' not all options are returned.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusteroptions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/options
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -16297,6 +17597,10 @@ Privilege options for user-settable tags
 webauthn configuration
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pveclusteroptions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/options
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -16429,6 +17733,10 @@ Get cluster status information.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusterstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -16453,6 +17761,10 @@ Ticket data connection.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveclusternextid/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/nextid
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -16481,6 +17793,10 @@ Cluster node index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodes/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -16505,6 +17821,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -16534,6 +17854,10 @@ Determine the full status of active VMs.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemu/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -16753,6 +18077,10 @@ Default storage for VM state volumes/files.
 Create a virtual hardware watchdog device.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemu/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -17171,6 +18499,10 @@ Ignore locks - only root is allowed to use this option.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesqemu/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -17217,6 +18549,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -17249,6 +18585,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemufirewall/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -17281,6 +18621,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemufirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -17343,6 +18687,10 @@ Rule type. Enum: in,out,forward,group
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemufirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -17443,6 +18791,10 @@ Update rule at position <pos>.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesqemufirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -17486,6 +18838,10 @@ Update rule at position <pos>.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemufirewallrulesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -17555,6 +18911,10 @@ Rule type. Enum: in,out,forward,group
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesqemufirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -17658,6 +19018,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemufirewallaliases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/aliases
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -17696,6 +19060,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemufirewallaliases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/aliases
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -17746,6 +19114,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesqemufirewallaliases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/aliases/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -17789,6 +19161,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemufirewallaliasesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/aliases/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -17834,6 +19210,10 @@ Rename an existing alias.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesqemufirewallaliases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/aliases/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -17887,6 +19267,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemufirewallipset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/ipset
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -17927,6 +19311,10 @@ Rename an existing IPSet. You can set 'rename' to the same value as 'name' to up
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemufirewallipset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/ipset
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -17981,6 +19369,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesqemufirewallipset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/ipset/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -18024,6 +19416,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemufirewallipsetidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/ipset/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18067,6 +19463,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemufirewallipsetidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/ipset/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -18122,6 +19522,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesqemufirewallipsetidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/ipset/{name}/{cidr}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -18170,6 +19574,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemufirewallipsetidx1/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/ipset/{name}/{cidr}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18218,6 +19626,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesqemufirewallipset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/ipset/{name}/{cidr}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -18270,6 +19682,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemufirewalloptions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/options
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18326,6 +19742,10 @@ Allow sending Router Advertisement.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesqemufirewalloptions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/options
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -18420,6 +19840,10 @@ Display log until this UNIX epoch.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemufirewalllog/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/log
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18472,6 +19896,10 @@ Only list references of specified type. Enum: alias,ipset
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemufirewallrefs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/firewall/refs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18511,6 +19939,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagent/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18545,6 +19977,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagent/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -18584,6 +20020,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagentfsfreezefreeze/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/fsfreeze-freeze
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -18616,6 +20056,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagentfsfreezestatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/fsfreeze-status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -18648,6 +20092,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagentfsfreezethaw/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/fsfreeze-thaw
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -18680,6 +20128,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagentfstrim/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/fstrim
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -18712,6 +20164,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgetcpustats/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-cpustats
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18744,6 +20200,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgetdisks/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-disks
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18776,6 +20236,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgetdiskstats/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-diskstats
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18808,6 +20272,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgetfsinfo/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-fsinfo
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18840,6 +20308,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgethostname/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-host-name
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18872,6 +20344,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgetload/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-load
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18904,6 +20380,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgetmemoryblockinfo/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-memory-block-info
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18936,6 +20416,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgetmemoryblocks/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-memory-blocks
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -18968,6 +20452,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgetosinfo/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-osinfo
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -19000,6 +20488,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgettime/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-time
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -19032,6 +20524,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgettimezone/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-timezone
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -19064,6 +20560,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgetusers/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-users
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -19096,6 +20596,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentgetvcpus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-vcpus
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -19128,6 +20632,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentinfo/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/info
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -19160,6 +20668,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentnetworkgetinterfaces/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/network-get-interfaces
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -19192,6 +20704,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagentping/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/ping
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -19224,6 +20740,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagentshutdown/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/shutdown
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -19256,6 +20776,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagentsuspenddisk/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/suspend-disk
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -19288,6 +20812,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagentsuspendhybrid/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/suspend-hybrid
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -19320,6 +20848,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagentsuspendram/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/suspend-ram
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -19358,6 +20890,10 @@ The user to set the password for.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagentsetuserpassword/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/set-user-password
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -19408,6 +20944,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagentexec/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/exec
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -19452,6 +20992,10 @@ The PID to query
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentexecstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/exec-status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -19498,6 +21042,10 @@ Offset to start reading at
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuagentfileread/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/file-read
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -19554,6 +21102,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuagentfilewrite/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/file-write
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -19606,6 +21158,10 @@ Specify the time frame you are interested in. Enum: hour,day,week,month,year
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemurrd/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/rrd
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -19658,6 +21214,10 @@ Specify the time frame you are interested in. Enum: hour,day,week,month,year
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemurrddata/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/rrddata
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -19706,6 +21266,10 @@ Fetch config values from given snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -19924,6 +21488,10 @@ Default storage for VM state volumes/files.
 Create a virtual hardware watchdog device.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -20491,6 +22059,10 @@ Default storage for VM state volumes/files.
 Create a virtual hardware watchdog device.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesqemuconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -20878,6 +22450,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemupending/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/pending
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -20910,6 +22486,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemucloudinit/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/cloudinit
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -20942,6 +22522,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesqemucloudinit/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/cloudinit
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -20976,6 +22560,10 @@ Config type. Enum: user,network,meta
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemucloudinitdump/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/cloudinit/dump
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -21019,6 +22607,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesqemuunlink/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/unlink
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21065,6 +22657,10 @@ The (unique) ID of the VM.
 Prepare for websocket upgrade (only required when using serial terminal, otherwise upgrade is always possible).
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuvncproxy/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/vncproxy
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21109,6 +22705,10 @@ opens a serial terminal (defaults to display) Enum: serial0,serial1,serial2,seri
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemutermproxy/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/termproxy
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21152,6 +22752,10 @@ The (unique) ID of the VM.
 Ticket from previous call to vncproxy.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemuvncwebsocket/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/vncwebsocket
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -21196,6 +22800,10 @@ SPICE proxy server. This can be used by the client to specify the proxy server. 
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuspiceproxy/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/spiceproxy
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21234,6 +22842,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemustatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -21266,6 +22878,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemustatuscurrent/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/status/current
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -21322,6 +22938,10 @@ The (unique) ID of the VM.
 Whether to migrate conntrack entries for running VMs.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemustatusstart/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/status/start
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21415,6 +23035,10 @@ Wait maximal timeout seconds.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemustatusstop/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/status/stop
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21471,6 +23095,10 @@ Ignore locks - only root is allowed to use this option.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemustatusreset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/status/reset
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21517,6 +23145,10 @@ Wait maximal timeout seconds.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemustatusshutdown/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/status/shutdown
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21569,6 +23201,10 @@ Wait maximal timeout seconds for the shutdown.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemustatusreboot/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/status/reboot
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21613,6 +23249,10 @@ If set, suspends the VM to disk. Will be resumed on next VM start.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemustatussuspend/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/status/suspend
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21665,6 +23305,10 @@ Override the 'sync-time-on-resume' setting from the VM's guest agent (QGA) confi
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemustatusresume/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/status/resume
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21715,6 +23359,10 @@ Ignore locks - only root is allowed to use this option.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesqemusendkey/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/sendkey
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21761,6 +23409,10 @@ The name of the snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemufeature/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/feature
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -21824,6 +23476,10 @@ Target node. Only allowed if the original VM is on shared storage.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuclone/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/clone
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21917,6 +23573,10 @@ The (unique) ID of the VM.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemumovedisk/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/move_disk
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -21992,6 +23652,10 @@ Target node.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemumigrate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/migrate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -22050,6 +23714,10 @@ Whether to migrate conntrack entries for running VMs.
 Enable live storage migration for local disk
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemumigrate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/migrate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -22141,6 +23809,10 @@ The (unique) ID of the VM.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemuremotemigrate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/remote_migrate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -22209,6 +23881,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemumonitor/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/monitor
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -22255,6 +23931,10 @@ Ignore locks - only root is allowed to use this option.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesqemuresize/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/resize
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -22306,6 +23986,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemusnapshot/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/snapshot
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -22344,6 +24028,10 @@ The (unique) ID of the VM.
 Save the vmstate
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemusnapshot/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/snapshot
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -22394,6 +24082,10 @@ The name of the snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesqemusnapshot/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/snapshot/{snapname}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -22437,6 +24129,10 @@ The name of the snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemusnapshotidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/snapshot/{snapname}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -22474,6 +24170,10 @@ The name of the snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemusnapshotconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/snapshot/{snapname}/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -22513,6 +24213,10 @@ The name of the snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesqemusnapshotconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/snapshot/{snapname}/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -22560,6 +24264,10 @@ Override the 'sync-time-on-resume' setting from the VM's guest agent (QGA) confi
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemusnapshotrollback/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/snapshot/{snapname}/rollback
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -22607,6 +24315,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemutemplate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/template
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -22650,6 +24362,10 @@ List of storages to check permission and availability. Will be checked again for
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemumtunnel/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/mtunnel
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -22696,6 +24412,10 @@ ticket return by initial 'mtunnel' API call, or retrieved via 'ticket' tunnel co
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqemumtunnelwebsocket/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/mtunnelwebsocket
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -22740,6 +24460,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesqemudbusvmstate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/dbus-vmstate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -22777,6 +24501,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxc/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -22896,6 +24624,10 @@ Reference to unused volumes. This is used internally, and should not be modified
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxc/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -23122,6 +24854,10 @@ Remove container from all related configurations. For example, backup jobs, repl
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodeslxc/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -23168,6 +24904,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -23204,6 +24944,10 @@ Fetch config values from given snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -23316,6 +25060,10 @@ Reference to unused volumes. This is used internally, and should not be modified
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodeslxcconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -23495,6 +25243,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -23527,6 +25279,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcstatuscurrent/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/status/current
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -23563,6 +25319,10 @@ Ignore locks - only root is allowed to use this option.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcstatusstart/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/status/start
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -23609,6 +25369,10 @@ Ignore locks - only root is allowed to use this option.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcstatusstop/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/status/stop
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -23655,6 +25419,10 @@ Wait maximal timeout seconds.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcstatusshutdown/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/status/shutdown
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -23697,6 +25465,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcstatussuspend/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/status/suspend
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -23729,6 +25501,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcstatusresume/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/status/resume
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -23763,6 +25539,10 @@ Wait maximal timeout seconds for the shutdown.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcstatusreboot/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/status/reboot
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -23801,6 +25581,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcsnapshot/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/snapshot
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -23837,6 +25621,10 @@ The name of the snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcsnapshot/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/snapshot
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -23883,6 +25671,10 @@ The name of the snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodeslxcsnapshot/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/snapshot/{snapname}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -23926,6 +25718,10 @@ The name of the snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcsnapshotidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/snapshot/{snapname}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -23965,6 +25761,10 @@ Whether the container should get started after rolling back successfully
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcsnapshotrollback/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/snapshot/{snapname}/rollback
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -24008,6 +25808,10 @@ The name of the snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcsnapshotconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/snapshot/{snapname}/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -24047,6 +25851,10 @@ The name of the snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodeslxcsnapshotconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/snapshot/{snapname}/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -24088,6 +25896,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcfirewall/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -24120,6 +25932,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -24182,6 +25998,10 @@ Rule type. Enum: in,out,forward,group
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -24282,6 +26102,10 @@ Update rule at position <pos>.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodeslxcfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -24325,6 +26149,10 @@ Update rule at position <pos>.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcfirewallrulesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -24394,6 +26222,10 @@ Rule type. Enum: in,out,forward,group
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodeslxcfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -24497,6 +26329,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcfirewallaliases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/aliases
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -24535,6 +26371,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcfirewallaliases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/aliases
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -24585,6 +26425,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodeslxcfirewallaliases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/aliases/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -24628,6 +26472,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcfirewallaliasesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/aliases/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -24673,6 +26521,10 @@ Rename an existing alias.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodeslxcfirewallaliases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/aliases/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -24726,6 +26578,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcfirewallipset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/ipset
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -24766,6 +26622,10 @@ Rename an existing IPSet. You can set 'rename' to the same value as 'name' to up
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcfirewallipset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/ipset
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -24820,6 +26680,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodeslxcfirewallipset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/ipset/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -24863,6 +26727,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcfirewallipsetidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/ipset/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -24906,6 +26774,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcfirewallipsetidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/ipset/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -24961,6 +26833,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodeslxcfirewallipsetidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/ipset/{name}/{cidr}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -25009,6 +26885,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcfirewallipsetidx1/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/ipset/{name}/{cidr}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -25057,6 +26937,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodeslxcfirewallipset/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/ipset/{name}/{cidr}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -25109,6 +26993,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcfirewalloptions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/options
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -25165,6 +27053,10 @@ Allow sending Router Advertisement.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodeslxcfirewalloptions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/options
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -25259,6 +27151,10 @@ Display log until this UNIX epoch.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcfirewalllog/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/log
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -25311,6 +27207,10 @@ Only list references of specified type. Enum: alias,ipset
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcfirewallrefs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/firewall/refs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -25356,6 +27256,10 @@ Specify the time frame you are interested in. Enum: hour,day,week,month,year
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcrrd/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/rrd
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -25408,6 +27312,10 @@ Specify the time frame you are interested in. Enum: hour,day,week,month,year
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcrrddata/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/rrddata
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -25458,6 +27366,10 @@ use websocket instead of standard VNC.
 sets the width of the console in pixels.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcvncproxy/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/vncproxy
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -25504,6 +27416,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxctermproxy/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/termproxy
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -25540,6 +27456,10 @@ The (unique) ID of the VM.
 Ticket from previous call to vncproxy.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcvncwebsocket/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/vncwebsocket
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -25584,6 +27504,10 @@ SPICE proxy server. This can be used by the client to specify the proxy server. 
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcspiceproxy/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/spiceproxy
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -25642,6 +27566,10 @@ Timeout in seconds for shutdown for restart migration
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcremotemigrate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/remote_migrate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -25718,6 +27646,10 @@ Target node.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcmigrate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/migrate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -25770,6 +27702,10 @@ Timeout in seconds for shutdown for restart migration
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcmigrate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/migrate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -25836,6 +27772,10 @@ The name of the snapshot.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcfeature/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/feature
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -25879,6 +27819,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxctemplate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/template
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -25929,6 +27873,10 @@ Target node. Only allowed if the original VM is on shared storage.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcclone/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/clone
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26005,6 +27953,10 @@ The new size. With the '+' sign the value is added to the actual size of the vol
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodeslxcresize/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/resize
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26068,6 +28020,10 @@ The (unique) ID of the VM.
 Volume which will be moved. Enum: rootfs,mp0,mp1,mp2,mp3,mp4,mp5,mp6,mp7,mp8,mp9,mp10,mp11,mp12,mp13,mp14,mp15,mp16,mp17,mp18,mp19,mp20,mp21,mp22,mp23,mp24,mp25,mp26,mp27,mp28,mp29,mp30,mp31,mp32,mp33,mp34,mp35,mp36,mp37,mp38,mp39,mp40,mp41,mp42,mp43,mp44,mp45,mp46,mp47,mp48,mp49,mp50,mp51,mp52,mp53,mp54,mp55,mp56,mp57,mp58,mp59,mp60,mp61,mp62,mp63,mp64,mp65,mp66,mp67,mp68,mp69,mp70,mp71,mp72,mp73,mp74,mp75,mp76,mp77,mp78,mp79,mp80,mp81,mp82,mp83,mp84,mp85,mp86,mp87,mp88,mp89,mp90,mp91,mp92,mp93,mp94,mp95,mp96,mp97,mp98,mp99,mp100,mp101,mp102,mp103,mp104,mp105,mp106,mp107,mp108,mp109,mp110,mp111,mp112,mp113,mp114,mp115,mp116,mp117,mp118,mp119,mp120,mp121,mp122,mp123,mp124,mp125,mp126,mp127,mp128,mp129,mp130,mp131,mp132,mp133,mp134,mp135,mp136,mp137,mp138,mp139,mp140,mp141,mp142,mp143,mp144,mp145,mp146,mp147,mp148,mp149,mp150,mp151,mp152,mp153,mp154,mp155,mp156,mp157,mp158,mp159,mp160,mp161,mp162,mp163,mp164,mp165,mp166,mp167,mp168,mp169,mp170,mp171,mp172,mp173,mp174,mp175,mp176,mp177,mp178,mp179,mp180,mp181,mp182,mp183,mp184,mp185,mp186,mp187,mp188,mp189,mp190,mp191,mp192,mp193,mp194,mp195,mp196,mp197,mp198,mp199,mp200,mp201,mp202,mp203,mp204,mp205,mp206,mp207,mp208,mp209,mp210,mp211,mp212,mp213,mp214,mp215,mp216,mp217,mp218,mp219,mp220,mp221,mp222,mp223,mp224,mp225,mp226,mp227,mp228,mp229,mp230,mp231,mp232,mp233,mp234,mp235,mp236,mp237,mp238,mp239,mp240,mp241,mp242,mp243,mp244,mp245,mp246,mp247,mp248,mp249,mp250,mp251,mp252,mp253,mp254,mp255,unused0,unused1,unused2,unused3,unused4,unused5,unused6,unused7,unused8,unused9,unused10,unused11,unused12,unused13,unused14,unused15,unused16,unused17,unused18,unused19,unused20,unused21,unused22,unused23,unused24,unused25,unused26,unused27,unused28,unused29,unused30,unused31,unused32,unused33,unused34,unused35,unused36,unused37,unused38,unused39,unused40,unused41,unused42,unused43,unused44,unused45,unused46,unused47,unused48,unused49,unused50,unused51,unused52,unused53,unused54,unused55,unused56,unused57,unused58,unused59,unused60,unused61,unused62,unused63,unused64,unused65,unused66,unused67,unused68,unused69,unused70,unused71,unused72,unused73,unused74,unused75,unused76,unused77,unused78,unused79,unused80,unused81,unused82,unused83,unused84,unused85,unused86,unused87,unused88,unused89,unused90,unused91,unused92,unused93,unused94,unused95,unused96,unused97,unused98,unused99,unused100,unused101,unused102,unused103,unused104,unused105,unused106,unused107,unused108,unused109,unused110,unused111,unused112,unused113,unused114,unused115,unused116,unused117,unused118,unused119,unused120,unused121,unused122,unused123,unused124,unused125,unused126,unused127,unused128,unused129,unused130,unused131,unused132,unused133,unused134,unused135,unused136,unused137,unused138,unused139,unused140,unused141,unused142,unused143,unused144,unused145,unused146,unused147,unused148,unused149,unused150,unused151,unused152,unused153,unused154,unused155,unused156,unused157,unused158,unused159,unused160,unused161,unused162,unused163,unused164,unused165,unused166,unused167,unused168,unused169,unused170,unused171,unused172,unused173,unused174,unused175,unused176,unused177,unused178,unused179,unused180,unused181,unused182,unused183,unused184,unused185,unused186,unused187,unused188,unused189,unused190,unused191,unused192,unused193,unused194,unused195,unused196,unused197,unused198,unused199,unused200,unused201,unused202,unused203,unused204,unused205,unused206,unused207,unused208,unused209,unused210,unused211,unused212,unused213,unused214,unused215,unused216,unused217,unused218,unused219,unused220,unused221,unused222,unused223,unused224,unused225,unused226,unused227,unused228,unused229,unused230,unused231,unused232,unused233,unused234,unused235,unused236,unused237,unused238,unused239,unused240,unused241,unused242,unused243,unused244,unused245,unused246,unused247,unused248,unused249,unused250,unused251,unused252,unused253,unused254,unused255
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcmovevolume/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/move_volume
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26136,6 +28092,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcpending/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/pending
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26168,6 +28128,10 @@ The cluster node name.
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcinterfaces/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/interfaces
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26204,6 +28168,10 @@ List of storages to check permission and availability. Will be checked again for
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeslxcmtunnel/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/mtunnel
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26250,6 +28218,10 @@ ticket return by initial 'mtunnel' API call, or retrieved via 'ticket' tunnel co
 The (unique) ID of the VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeslxcmtunnelwebsocket/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/mtunnelwebsocket
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26290,6 +28262,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesceph/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26317,6 +28293,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephcfg/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/cfg
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26344,6 +28324,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephcfgraw/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/cfg/raw
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26371,6 +28355,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephcfgdb/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/cfg/db
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26400,6 +28388,10 @@ List of <section>:<config key> items separated by semicolon, comma or space.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephcfgvalue/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/cfg/value
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26433,6 +28425,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephosd/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/osd
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26476,6 +28472,10 @@ Block device name for block.wal.
 Size in GiB for block.wal.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephosd/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/osd
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26541,6 +28541,10 @@ The cluster node name.
 OSD ID
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodescephosd/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/osd/{osdid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26579,6 +28583,10 @@ The cluster node name.
 OSD ID
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephosdidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/osd/{osdid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26611,6 +28619,10 @@ The cluster node name.
 OSD ID
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephosdmetadata/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/osd/{osdid}/metadata
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26645,6 +28657,10 @@ OSD ID
 OSD device type Enum: block,db,wal
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephosdlvinfo/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/osd/{osdid}/lv-info
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26684,6 +28700,10 @@ The cluster node name.
 OSD ID
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephosdin/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/osd/{osdid}/in
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26716,6 +28736,10 @@ The cluster node name.
 OSD ID
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephosdout/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/osd/{osdid}/out
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26750,6 +28774,10 @@ The cluster node name.
 OSD ID
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephosdscrub/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/osd/{osdid}/scrub
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26786,6 +28814,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephmds/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/mds
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26815,6 +28847,10 @@ The name (ID) of the mds
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodescephmds/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/mds/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26849,6 +28885,10 @@ The ID for the mds, when omitted the same as the nodename
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephmds/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/mds/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26885,6 +28925,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephmgr/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/mgr
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -26914,6 +28958,10 @@ The ID of the manager
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodescephmgr/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/mgr/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26946,6 +28994,10 @@ The ID for the manager, when omitted the same as the nodename.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephmgr/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/mgr/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -26976,6 +29028,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephmon/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/mon
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -27005,6 +29061,10 @@ Monitor ID
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodescephmon/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/mon/{monid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -27039,6 +29099,10 @@ The ID for the monitor, when omitted the same as the nodename.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephmon/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/mon/{monid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -27075,6 +29139,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephfs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/fs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -27108,6 +29176,10 @@ Remove the metadata and data pools used by this filesystem.
 Remove pveceph-managed storages configured for this filesystem.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodescephfs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/fs/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -27154,6 +29226,10 @@ The cluster node name.
 Number of placement groups for the backing data pool. The metadata pool will use a quarter of this.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephfs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/fs/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -27194,6 +29270,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephpool/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -27245,6 +29325,10 @@ The estimated target size of the pool for the PG autoscaler.
 The estimated target ratio of the pool for the PG autoscaler.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephpool/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -27332,6 +29416,10 @@ Remove the erasure code profile. Defaults to true, if applicable.
 Remove all pveceph-managed storages configured for this pool
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodescephpool/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -27378,6 +29466,10 @@ The name of the pool.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephpoolidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -27428,6 +29520,10 @@ The estimated target size of the pool for the PG autoscaler.
 The estimated target ratio of the pool for the PG autoscaler.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodescephpool/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -27502,6 +29598,10 @@ The cluster node name.
 If enabled, will display additional data(eg. statistics).
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephpoolstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool/{name}/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -27538,6 +29638,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephreleases/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/releases
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -27577,6 +29681,10 @@ Placement group bits, used to specify the default number of placement groups. De
 Targeted number of replicas per object
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephinit/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/init
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -27632,6 +29740,10 @@ The cluster node name.
 Ceph service name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephstop/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/stop
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -27667,6 +29779,10 @@ The cluster node name.
 Ceph service name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephstart/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/start
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -27702,6 +29818,10 @@ The cluster node name.
 Ceph service name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephrestart/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/restart
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -27749,6 +29869,10 @@ Set the 'noout' flag on each OSD targeted by this run for the duration of the ro
 Per-OSD timeout (in seconds). Bounds both the wait for a restarted OSD to come back up and the wait for recovery to quiesce enough that Ceph reports the next OSD safe to stop. Default sized for busy clusters where multi-TB OSDs with many PGs can need several minutes to clear peering after a restart; bump higher for very large or heavily-loaded OSDs.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescephrestartbulk/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/restart-bulk
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -27807,6 +29931,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -27834,6 +29962,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephcrush/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/crush
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -27865,6 +29997,10 @@ The cluster node name.
 Offset of the first log line to return (0-based).
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephlog/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/log
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -27902,6 +30038,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -27935,6 +30075,10 @@ The cluster node name.
 Service type Enum: osd,mon,mds
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescephcmdsafety/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/cmd-safety
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -28042,6 +30186,10 @@ The ID of the guest system you want to backup.
 Zstd threads. N=0 uses half of the available cores, if N is set to a value bigger than 0, N is used as thread count.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesvzdump/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/vzdump
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -28206,6 +30354,10 @@ The cluster node name.
 The storage identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesvzdumpdefaults/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/vzdump/defaults
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -28241,6 +30393,10 @@ The cluster node name.
 Volume identifier
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesvzdumpextractconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/vzdump/extractconfig
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -28274,6 +30430,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesservices/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/services
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -28303,6 +30463,10 @@ The cluster node name.
 Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pve-notify-worker,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesservicesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/services/{service}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -28336,6 +30500,10 @@ The cluster node name.
 Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pve-notify-worker,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesservicesstate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/services/{service}/state
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -28369,6 +30537,10 @@ The cluster node name.
 Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pve-notify-worker,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesservicesstart/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/services/{service}/start
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -28402,6 +30574,10 @@ The cluster node name.
 Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pve-notify-worker,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesservicesstop/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/services/{service}/stop
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -28435,6 +30611,10 @@ The cluster node name.
 Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pve-notify-worker,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesservicesrestart/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/services/{service}/restart
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -28468,6 +30648,10 @@ The cluster node name.
 Service ID Enum: chrony,corosync,cron,ksmtuned,lxcfs,postfix,proxmox-firewall,pve-cluster,pve-firewall,pve-ha-crm,pve-ha-lrm,pve-lxc-syscalld,pve-notify-worker,pvedaemon,pvefw-logger,pveproxy,pvescheduler,pvestatd,qmeventd,spiceproxy,sshd,syslog,systemd-journald,systemd-timesyncd
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesservicesreload/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/services/{service}/reload
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -28499,6 +30683,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodessubscription/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/subscription
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -28526,6 +30714,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessubscription/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/subscription
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -28555,6 +30747,10 @@ Always connect to server, even if local cache is still valid.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodessubscription/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/subscription
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -28590,6 +30786,10 @@ Proxmox VE subscription key
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodessubscription/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/subscription
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -28623,6 +30823,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesnetwork/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/network
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -28652,6 +30856,10 @@ The cluster node name.
 Only list specific interface types. Enum: bridge,bond,eth,alias,vlan,fabric,OVSBridge,OVSBond,OVSPort,OVSIntPort,vnet,any_bridge,any_local_bridge,include_sdn
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesnetwork/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/network
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -28746,6 +30954,10 @@ Specify the raw interface for the vlan interface.
 VRF master interface.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesnetwork/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/network
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -28900,6 +31112,10 @@ The cluster node name.
 Whether FRR config generation should get skipped or not.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesnetwork/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/network
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -28935,6 +31151,10 @@ Network interface name.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesnetworkidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/network/{iface}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -28967,6 +31187,10 @@ Network interface name.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesnetworkidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/network/{iface}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29059,6 +31283,10 @@ Specify the raw interface for the vlan interface.
 VRF master interface.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesnetworkidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/network/{iface}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -29234,6 +31462,10 @@ Only list tasks from this user.
 Only list tasks for this VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodestasks/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/tasks
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29306,6 +31538,10 @@ The cluster node name.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodestasks/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/tasks/{upid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -29338,6 +31574,10 @@ The cluster node name.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodestasksidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/tasks/{upid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29376,6 +31616,10 @@ Start at this line when reading the tasklog
 The task's unique ID.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodestaskslog/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/tasks/{upid}/log
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29422,6 +31666,10 @@ The cluster node name.
 The task's unique ID.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodestasksstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/tasks/{upid}/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29452,6 +31700,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesscan/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29481,6 +31733,10 @@ The cluster node name.
 The server address (name or IP).
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesscannfs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan/nfs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29522,6 +31778,10 @@ The server address (name or IP).
 User name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesscancifs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan/cifs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29577,6 +31837,10 @@ The server address (name or IP).
 User-name or API token-ID.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesscanpbs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan/pbs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29628,6 +31892,10 @@ The cluster node name.
 The iSCSI portal (IP or DNS name with optional port).
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesscaniscsi/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan/iscsi
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29663,6 +31931,10 @@ The cluster node name.
 IPv4 or bracketed IPv6 discovery address with an optional port. Without a port, try 8009 then 4420.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesscannvmeof/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan/nvmeof
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29696,6 +31968,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesscanlvm/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan/lvm
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29725,6 +32001,10 @@ The cluster node name.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesscanlvmthin/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan/lvmthin
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29758,6 +32038,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesscanzfs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan/zfs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29785,6 +32069,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeshardware/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/hardware
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29816,6 +32104,10 @@ A list of blacklisted PCI classes, which will not be returned. Following are fil
 If disabled, does only print the PCI IDs. Otherwise, additional information like vendor and device will be returned.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeshardwarepci/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/hardware/pci
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29855,6 +32147,10 @@ The cluster node name.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeshardwarepciidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/hardware/pci/{pci-id-or-mapping}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29887,6 +32183,10 @@ The cluster node name.
 The PCI ID or mapping to list the mdev types for.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeshardwarepcimdev/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/hardware/pci/{pci-id-or-mapping}/mdev
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29917,6 +32217,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeshardwareusb/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/hardware/usb
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29944,6 +32248,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessan/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/san
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29971,6 +32279,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessaniscsi/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/san/iscsi
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -29998,6 +32310,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessaniscsistatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/san/iscsi/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30025,6 +32341,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessaniscsitarget/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/san/iscsi/target
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30052,6 +32372,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessannvmeof/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/san/nvmeof
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30079,6 +32403,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessannvmeofstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/san/nvmeof/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30106,6 +32434,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessannvmeofcontroller/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/san/nvmeof/controller
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30139,6 +32471,10 @@ Refuse unless the controller still has this portal.
 Refuse unless the controller still has this subsystem NQN.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodessannvmeofcontroller/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/san/nvmeof/controller/{controller}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -30179,6 +32515,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessanluns/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/san/luns
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30206,6 +32546,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescapabilities/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/capabilities
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30233,6 +32577,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescapabilitiesqemu/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/capabilities/qemu
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30262,6 +32610,10 @@ Virtual processor architecture. Defaults to the host architecture. Enum: x86_64,
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescapabilitiesqemucpu/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/capabilities/qemu/cpu
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30300,6 +32652,10 @@ Virtual processor architecture. Defaults to the host architecture. Enum: x86_64,
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescapabilitiesqemucpuflags/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/capabilities/qemu/cpu-flags
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30341,6 +32697,10 @@ Virtual processor architecture. Defaults to the host architecture. Enum: x86_64,
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescapabilitiesqemumachines/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/capabilities/qemu/machines
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30375,6 +32735,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescapabilitiesqemumigration/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/capabilities/qemu/migration
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30412,6 +32776,10 @@ Only list status for  specified storage
 If target is different to 'node', we only lists shared storages which content is accessible on this 'node' and the specified 'target' node.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstorage/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30463,6 +32831,10 @@ The cluster node name.
 The storage identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstorageidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30501,6 +32873,10 @@ Either 'qemu' or 'lxc'. Only consider backups for guests of this type. Enum: qem
 Only prune backups for this VM.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesstorageprunebackups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/prunebackups
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -30554,6 +32930,10 @@ Either 'qemu' or 'lxc'. Only consider backups for guests of this type. Enum: qem
 Only consider backups for this guest.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstorageprunebackups/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/prunebackups
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30605,6 +32985,10 @@ The storage identifier.
 Only list images for this VM
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstoragecontent/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/content
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30655,6 +33039,10 @@ The storage identifier.
 Specify owner VM
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesstoragecontent/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/content
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -30710,6 +33098,10 @@ The storage identifier.
 Volume identifier
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesstoragecontent/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/content/{volume}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -30753,6 +33145,10 @@ The storage identifier.
 Volume identifier
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstoragecontentidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/content/{volume}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30794,6 +33190,10 @@ Target node. Default is local node.
 Source volume identifier
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesstoragecontentidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/content/{volume}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -30845,6 +33245,10 @@ The storage identifier.
 Volume identifier
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesstoragecontent/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/content/{volume}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -30894,6 +33298,10 @@ The storage identifier.
 Backup volume ID or name. Currently only PBS snapshots are supported.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstoragefilerestorelist/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/file-restore/list
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30942,6 +33350,10 @@ Download dirs as 'tar.zst' instead of 'zip'.
 Backup volume ID or name. Currently only PBS snapshots are supported.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstoragefilerestoredownload/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/file-restore/download
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -30988,6 +33400,10 @@ The cluster node name.
 The storage identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstoragestatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -31026,6 +33442,10 @@ The storage identifier.
 Specify the time frame you are interested in. Enum: hour,day,week,month,year
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstoragerrd/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/rrd
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -31078,6 +33498,10 @@ The storage identifier.
 Specify the time frame you are interested in. Enum: hour,day,week,month,year
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstoragerrddata/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/rrddata
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -31132,6 +33556,10 @@ The storage identifier.
 The source file name. This parameter is usually set by the REST handler. You can only overwrite it when connecting to the trusted port on localhost.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesstorageupload/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/upload
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -31202,6 +33630,10 @@ The URL to download the file from.
 If false, no SSL/TLS certificates will be verified.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesstoragedownloadurl/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/download-url
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -31270,6 +33702,10 @@ The reference to the OCI image to download.
 The storage identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesstorageociregistrypull/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/oci-registry-pull
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -31314,6 +33750,10 @@ The storage identifier.
 Volume identifier for the guest archive/entry.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstorageimportmetadata/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/import-metadata
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -31352,6 +33792,10 @@ The cluster node name.
 The storage identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstorageidentity/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/identity
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -31382,6 +33826,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesdisks/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -31409,6 +33857,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesdiskslvm/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/lvm
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -31442,6 +33894,10 @@ The storage identifier.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesdiskslvm/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/lvm
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -31489,6 +33945,10 @@ The storage identifier.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesdiskslvm/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/lvm/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -31529,6 +33989,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesdiskslvmthin/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/lvmthin
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -31562,6 +34026,10 @@ The storage identifier.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesdiskslvmthin/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/lvmthin
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -31611,6 +34079,10 @@ The cluster node name.
 The storage identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesdiskslvmthin/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/lvmthin/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -31655,6 +34127,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesdisksdirectory/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/directory
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -31690,6 +34166,10 @@ The storage identifier.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesdisksdirectory/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/directory
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -31742,6 +34222,10 @@ The storage identifier.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesdisksdirectory/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/directory/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -31782,6 +34266,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesdiskszfs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/zfs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -31823,6 +34311,10 @@ The cluster node name.
 The RAID level to use. Enum: single,mirror,raid10,raidz,raidz2,raidz3,draid,draid2,draid3
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesdiskszfs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/zfs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -31888,6 +34380,10 @@ The storage identifier.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesdiskszfs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/zfs/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -31930,6 +34426,10 @@ The storage identifier.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesdiskszfsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/zfs/{name}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -31966,6 +34466,10 @@ Skip smart checks.
 Only list specific types of disks. Enum: unused,journal_disks
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesdiskslist/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/list
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32012,6 +34516,10 @@ If true returns only the health status
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesdiskssmart/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/smart
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32053,6 +34561,10 @@ The cluster node name.
 UUID for the GPT table
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesdisksinitgpt/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/initgpt
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -32092,6 +34604,10 @@ Block device name. A SAN LUN can also be given by a by-id or mapper name.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesdiskswipedisk/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/wipedisk
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -32125,6 +34641,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesapt/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32152,6 +34672,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesaptupdate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt/update
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32183,6 +34707,10 @@ Send notification about new packages.
 Only produces output suitable for logging, omitting progress indicators.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesaptupdate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt/update
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -32220,6 +34748,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesaptupdatechangelogs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt/update-changelogs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32251,6 +34783,10 @@ The cluster node name.
 Package version.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesaptchangelog/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt/changelog
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32296,6 +34832,10 @@ Only list transactions that started at or after this Unix epoch.
 Only list transactions that started at or before this Unix epoch.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesapthistory/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt/history
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32347,6 +34887,10 @@ Start index of the transaction, as listed in the APT history.
 Start time of the transaction, as listed in the APT history.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesapttermlog/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt/termlog
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32395,6 +34939,10 @@ Only list the entries of versions later than this one.
 Only list the entries of versions up to including this one, or only the newest entry if the changelog does not list this version.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesaptinstalledchangelog/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt/installed-changelog
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32440,6 +34988,10 @@ Start index of the transaction, as listed in the APT history.
 Start time of the transaction, as listed in the APT history.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesapttransactionchangelogs/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt/transaction-changelogs
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32477,6 +35029,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesaptrepositories/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt/repositories
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32512,6 +35068,10 @@ The cluster node name.
 Path to the containing file.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesaptrepositories/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt/repositories
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -32561,6 +35121,10 @@ Handle that identifies a repository.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesaptrepositories/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt/repositories
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -32598,6 +35162,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesaptversions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/apt/versions
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32625,6 +35193,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesfirewall/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/firewall
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32652,6 +35224,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/firewall/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32709,6 +35285,10 @@ Restrict TCP/UDP source port. You can use service names or simple numbers (0-655
 Rule type. Enum: in,out,forward,group
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/firewall/rules
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -32804,6 +35384,10 @@ The cluster node name.
 Update rule at position <pos>.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodesfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -32842,6 +35426,10 @@ The cluster node name.
 Update rule at position <pos>.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesfirewallrulesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -32906,6 +35494,10 @@ Restrict TCP/UDP source port. You can use service names or simple numbers (0-655
 Rule type. Enum: in,out,forward,group
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesfirewallrules/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/firewall/rules/{pos}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -33004,6 +35596,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesfirewalloptions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/firewall/options
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33073,6 +35669,10 @@ Log level for illegal tcp flags filter. Enum: emerg,alert,crit,err,warning,notic
 Filter illegal combinations of TCP flags.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesfirewalloptions/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/firewall/options
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -33199,6 +35799,10 @@ Display log since this UNIX epoch.
 Display log until this UNIX epoch.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesfirewalllog/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/firewall/log
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33246,6 +35850,10 @@ Only list replication jobs for this guest.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesreplication/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/replication
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33281,6 +35889,10 @@ Replication Job ID. The ID is composed of a Guest ID and a job number, separated
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesreplicationidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/replication/{id}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33313,6 +35925,10 @@ Replication Job ID. The ID is composed of a Guest ID and a job number, separated
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesreplicationstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/replication/{id}/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33349,6 +35965,10 @@ The cluster node name.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesreplicationlog/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/replication/{id}/log
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33391,6 +36011,10 @@ Replication Job ID. The ID is composed of a Guest ID and a job number, separated
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesreplicationschedulenow/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/replication/{id}/schedule_now
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -33421,6 +36045,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescertificates/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/certificates
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33448,6 +36076,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescertificatesacme/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/certificates/acme
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33475,6 +36107,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodescertificatesacmecertificate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/certificates/acme/certificate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -33504,6 +36140,10 @@ Overwrite existing custom certificate.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescertificatesacmecertificate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/certificates/acme/certificate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -33539,6 +36179,10 @@ Force renewal even if the certificate is not yet due for renewal.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodescertificatesacmecertificate/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/certificates/acme/certificate
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -33572,6 +36216,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodescertificatesinfo/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/certificates/info
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33601,6 +36249,10 @@ The cluster node name.
 Restart pveproxy.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvenodescertificatescustom/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/certificates/custom
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -33642,6 +36294,10 @@ The cluster node name.
 Restart pveproxy.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodescertificatescustom/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/certificates/custom
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -33689,6 +36345,10 @@ The cluster node name.
 Return only a specific property from the node configuration. Enum: acme,acmedomain0,acmedomain1,acmedomain2,acmedomain3,acmedomain4,acmedomain5,ballooning-target,description,location,startall-onboot-delay,wakeonlan
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33741,6 +36401,10 @@ Initial delay in seconds, before starting all the Virtual Guests with on-boot en
 Node specific wake on LAN settings.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesconfig/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/config
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -33807,6 +36471,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessdn/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33836,6 +36504,10 @@ Identifier for SDN fabrics
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessdnfabrics/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/fabrics/{fabric}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33868,6 +36540,10 @@ Identifier for SDN fabrics
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessdnfabricsroutes/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/fabrics/{fabric}/routes
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33900,6 +36576,10 @@ Identifier for SDN fabrics
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessdnfabricsneighbors/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/fabrics/{fabric}/neighbors
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33932,6 +36612,10 @@ Identifier for SDN fabrics
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessdnfabricsinterfaces/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/fabrics/{fabric}/interfaces
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33962,6 +36646,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessdnzones/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/zones
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -33991,6 +36679,10 @@ The cluster node name.
 The SDN zone object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessdnzonesidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/zones/{zone}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34023,6 +36715,10 @@ The cluster node name.
 The SDN zone object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessdnzonescontent/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/zones/{zone}/content
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34055,6 +36751,10 @@ The cluster node name.
 zone name or "localnetwork"
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessdnzonesbridges/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/zones/{zone}/bridges
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34087,6 +36787,10 @@ The cluster node name.
 Name of an EVPN zone.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessdnzonesipvrf/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/zones/{zone}/ip-vrf
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34119,6 +36823,10 @@ The cluster node name.
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessdnvnets/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/vnets/{vnet}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34151,6 +36859,10 @@ The cluster node name.
 The SDN vnet object identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessdnvnetsmacvrf/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/vnets/{vnet}/mac-vrf
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34209,6 +36921,10 @@ Only requests logged at or after this UNIX epoch.
 Only requests logged at or before this UNIX epoch.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesaccesslog/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/access-log
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34320,6 +37036,10 @@ The number of values with the most requests to list.
 Only requests logged at or before this UNIX epoch.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesaccesslogstats/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/access-log/stats
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34401,6 +37121,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesversion/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/version
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34428,6 +37152,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34457,6 +37185,10 @@ Specify the command. Enum: reboot,shutdown
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesstatus/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/status
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -34491,6 +37223,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesnetstat/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/netstat
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34520,6 +37256,10 @@ JSON encoded array of commands.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesexecute/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/execute
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -34553,6 +37293,10 @@ Ticket data connection.
 target node for wake on LAN packet
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeswakeonlan/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/wakeonlan
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -34586,6 +37330,10 @@ The cluster node name.
 Specify the time frame you are interested in. Enum: hour,day,week,month,year,decade
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesrrd/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/rrd
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34633,6 +37381,10 @@ The cluster node name.
 Specify the time frame you are interested in. Enum: hour,day,week,month,year,decade
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesrrddata/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/rrddata
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34682,6 +37434,10 @@ Display all log since this date-time string.
 Display all log until this date-time string.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodessyslog/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/syslog
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34755,6 +37511,10 @@ Also return a record listing the distinct systemd units present, for filter comp
 Display all log until this UNIX epoch. Conflicts with 'endcursor'.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesjournal/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/journal
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34842,6 +37602,10 @@ use websocket instead of standard vnc.
 sets the width of the console in pixels.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesvncshell/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/vncshell
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -34896,6 +37660,10 @@ Add parameters to a command. Encoded as null terminated strings.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodestermproxy/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/termproxy
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -34938,6 +37706,10 @@ Port number returned by previous 'vncshell' call.
 Ticket from previous call to 'vncshell'.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesvncwebsocket/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/vncwebsocket
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -34981,6 +37753,10 @@ The cluster node name.
 SPICE proxy server. This can be used by the client to specify the proxy server. All nodes in a cluster runs 'spiceproxy', so it is up to the client to choose one. By default, we return the node where the VM is currently running. As reasonable setting is to use same node you use to connect to the API (This is window.location.hostname for the JS GUI).
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesspiceshell/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/spiceshell
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35023,6 +37799,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesdns/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/dns
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35058,6 +37838,10 @@ The cluster node name.
 Search domain for host-name lookup.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesdns/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/dns
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35103,6 +37887,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodestime/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/time
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35132,6 +37920,10 @@ The cluster node name.
 Time zone. The file '/usr/share/zoneinfo/zone.tab' contains the list of valid names.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodestime/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/time
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35165,6 +37957,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesaplinfo/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/aplinfo
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35196,6 +37992,10 @@ The storage where the template will be stored
 The template which will downloaded
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesaplinfo/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/aplinfo
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35235,6 +38035,10 @@ The cluster node name.
 The reference to the repository to query tags from.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqueryocirepotags/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/query-oci-repo-tags
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35272,6 +38076,10 @@ The URL to query the metadata from.
 If false, no SSL/TLS certificates will be verified.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesqueryurlmetadata/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/query-url-metadata
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35309,6 +38117,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodesreport/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/report
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35342,6 +38154,10 @@ The cluster node name.
 Only consider guests from this comma separated list of VMIDs.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesstartall/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/startall
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35391,6 +38207,10 @@ Timeout for each guest shutdown task. Depending on `force-stop`, the shutdown ge
 Only consider Guests with these IDs.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesstopall/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/stopall
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35440,6 +38260,10 @@ The cluster node name.
 Only consider Guests with these IDs.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodessuspendall/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/suspendall
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35487,6 +38311,10 @@ Only consider Guests with these IDs.
 Enable live storage migration for local disk
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodesmigrateall/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/migrateall
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35536,6 +38364,10 @@ Ticket data connection.
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvenodeshosts/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/hosts
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35567,6 +38399,10 @@ Prevent changes if current configuration file has a different digest. This can b
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvenodeshosts/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/hosts
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35606,6 +38442,10 @@ Specifies whether the maintenance mode for the specified node should be enabled 
 The cluster node name.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvenodesmaintenance/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/maintenance
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35638,6 +38478,10 @@ Directory index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveplugins/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/plugins
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35660,6 +38504,10 @@ Directory index.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvepluginsstorage/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/plugins/storage
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35684,6 +38532,10 @@ Ticket data connection.
 Only list plugins of this origin. Enum: builtin,custom
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvepluginsstorageplugin/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/plugins/storage/plugin
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35715,6 +38567,10 @@ Ticket data connection.
 The type of the storage plugin. Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,nvmeof,pbs,rbd,zfs,zfspool
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvepluginsstoragepluginidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/plugins/storage/plugin/{type}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35743,6 +38599,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvepools/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/pools
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35775,6 +38635,10 @@ Ticket data connection.
 -- Enum: qemu,lxc,storage,network
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvepools/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/pools
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35812,6 +38676,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvepools/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/pools
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35858,6 +38726,10 @@ List of storage IDs to add or remove from this pool.
 List of guest VMIDs to add or remove from this pool.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvepools/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/pools
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35912,6 +38784,10 @@ Ticket data connection.
 --
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvepoolsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/pools/{poolid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -35941,6 +38817,10 @@ Ticket data connection.
 -- Enum: qemu,lxc,storage,network
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvepoolsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/pools/{poolid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -35987,6 +38867,10 @@ List of storage IDs to add or remove from this pool.
 List of guest VMIDs to add or remove from this pool.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvepoolsidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/pools/{poolid}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -36040,6 +38924,10 @@ Ticket data connection.
 Only list storage of specific type Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,nvmeof,pbs,rbd,zfs,zfspool
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvestorage/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/storage
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -36199,6 +39087,10 @@ Base path where to look for the created ZFS block devices. Set automatically dur
 Path to the directory where the storage is mounted.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/new-pvestorage/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/storage
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -36492,6 +39384,10 @@ Prevent changes if current configuration file has a different digest. This can b
 The storage identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/remove-pvestorage/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/storage/{storage}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -36525,6 +39421,10 @@ Ticket data connection.
 The storage identifier.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pvestorageidx/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/storage/{storage}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
@@ -36660,6 +39560,10 @@ ZFS block size.
 Path to the directory where the storage is mounted.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/set-pvestorage/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/storage/{storage}
 #>
     [OutputType([PveResponse])]
     [CmdletBinding(SupportsShouldProcess)]
@@ -36908,6 +39812,10 @@ API version details, including some parts of the global datacenter config.
 Ticket data connection.
 .OUTPUTS
 PveResponse. Return response.
+.LINK
+https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveversion/
+.LINK
+https://pve.proxmox.com/pve-docs/api-viewer/#/version
 #>
     [OutputType([PveResponse])]
     [CmdletBinding()]
