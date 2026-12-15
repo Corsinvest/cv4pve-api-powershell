@@ -109,7 +109,7 @@ Assert-Equal 'Invoke-RestMethod called with -Debug:$false' $false (InModule { $s
 Assert-Equal '-Debug shows the request' $true ($debug.Contains('Post https://pve01:8006/api2/json/access/ticket'))
 
 InModule {
-    $masked = Hide-PveSensitiveValue -Data ([pscustomobject]@{ 'full-tokenid' = 'a@pve!t1'; value = 'uuid-secret' }) -Resource '/access/users/a@pve/token/t1'
+    $masked = Hide-SensitiveValue -Data ([pscustomobject]@{ 'full-tokenid' = 'a@pve!t1'; value = 'uuid-secret' }) -Resource '/access/users/a@pve/token/t1'
     Set-Variable -Scope Global -Name TestMasked -Value $masked
 }
 Assert-Equal 'value of a new API token hidden' '****' $Global:TestMasked.value
