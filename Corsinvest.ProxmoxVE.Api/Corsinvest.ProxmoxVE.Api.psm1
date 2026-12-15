@@ -305,7 +305,7 @@ Return object request
 
         #the parameters kept in the response are for the reader: without the values of passwords, tickets and tokens
         $parametersMasked = @{}
-        (Hide-PveSensitiveValue -Data $parametersTmp -Resource $Resource).PSObject.Properties | ForEach-Object { $parametersMasked[$_.Name] = $_.Value }
+        (Hide-SensitiveValue -Data $parametersTmp -Resource $Resource).PSObject.Properties | ForEach-Object { $parametersMasked[$_.Name] = $_.Value }
 
         $response = New-Object PveResponse -Property @{
             Method          = $restMethod
@@ -336,7 +336,7 @@ Return object request
         #the url without the query string, which repeats the parameters as they are
         Write-Debug "PveRestApi Request: $restMethod $url"
         if ($parametersTmp.Count -gt 0) {
-            Write-Debug "PveRestApi Parameters: $(Hide-PveSensitiveValue -Data $parametersTmp -Resource $Resource | Format-Table -AutoSize | Out-String)"
+            Write-Debug "PveRestApi Parameters: $(Hide-SensitiveValue -Data $parametersTmp -Resource $Resource | Format-Table -AutoSize | Out-String)"
         }
 
         #body parameters
@@ -366,7 +366,7 @@ Return object request
             }
         }
 
-        Write-Debug "PveRestApi Response: $(Hide-PveSensitiveValue -Data $response.Response.data -Resource $Resource | Format-Table | Out-String)"
+        Write-Debug "PveRestApi Response: $(Hide-SensitiveValue -Data $response.Response.data -Resource $Resource | Format-Table | Out-String)"
         Write-Debug "PveRestApi IsSuccessStatusCode: $($response.IsSuccessStatusCode)"
         Write-Debug "PveRestApi StatusCode: $($response.StatusCode)"
         Write-Debug "PveRestApi ReasonPhrase: $($response.ReasonPhrase)"
@@ -375,7 +375,7 @@ Return object request
     }
 }
 
-function Hide-PveSensitiveValue {
+function Hide-SensitiveValue {
     # Copy of request parameters or response data for Write-Debug, with the values of passwords, tickets, tokens,
     # second factors and secrets replaced by '****' (also 'value' of an API token just created). Top level only.
     param($Data, [string]$Resource)
@@ -396,7 +396,7 @@ function Hide-PveSensitiveValue {
         return [pscustomobject]$ret
     }
 
-    if ($Data -is [array]) { return @($Data | ForEach-Object { Hide-PveSensitiveValue -Data $_ -Resource $Resource }) }
+    if ($Data -is [array]) { return @($Data | ForEach-Object { Hide-SensitiveValue -Data $_ -Resource $Resource }) }
 
     return $Data
 }

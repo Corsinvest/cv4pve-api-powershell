@@ -279,6 +279,7 @@ $groupInfo = [ordered]@{
     'access'  = '/access: users, groups, roles, ACL, realms, API tokens, two-factor authentication.'
     'cluster' = '/cluster: cluster-wide configuration: SDN, firewall, notifications, HA, mappings, ACME, backup jobs, replication.'
     'nodes'   = '/nodes: everything on a node: VMs (qemu), containers (lxc), Ceph, storage, disks, network, services, tasks.'
+    'plugins' = '/plugins: installed plugins, such as the storage plugins and their types.'
     'pools'   = '/pools: resource pools.'
     'storage' = '/storage: storage definitions of the datacenter.'
     'version' = '/version: Proxmox VE version.'
