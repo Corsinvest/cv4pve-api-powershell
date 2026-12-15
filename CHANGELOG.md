@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 The version follows Proxmox VE: 9.2.x is built on the API of Proxmox VE 9.2.
 
+## [9.3.1] - 2026-12-15
+
+### Added
+- Help of every cmdlet with links under RELATED LINKS: `Get-Help -Online <cmdlet>` opens its page of the documentation, and editors make the links clickable. The generated cmdlets also link their endpoint in the Proxmox VE API viewer ([#99](https://github.com/Corsinvest/cv4pve-api-powershell/issues/99), [#100](https://github.com/Corsinvest/cv4pve-api-powershell/pull/100), thanks @r3st0r3)
+- Documentation: `cmdlet/<name>/` (e.g. [cmdlet/get-pveaccessroles/](https://corsinvest.github.io/cv4pve-api-powershell/cmdlet/get-pveaccessroles/)), a stable address of the page of a cmdlet ([#100](https://github.com/Corsinvest/cv4pve-api-powershell/pull/100))
+
+### Changed
+- `Hide-PveSensitiveValue` is no longer exported: it is an internal helper of `Invoke-PveRestApi`, exported by mistake since 9.2.4 because of its name, now `Hide-SensitiveValue` ([#100](https://github.com/Corsinvest/cv4pve-api-powershell/pull/100))
+
+### Fixed
+- The documentation site was not updated after 9.3.0: the cmdlet reference stopped on the exported helper above and on `/plugins`, new group of the Proxmox VE 9.3 API ([#100](https://github.com/Corsinvest/cv4pve-api-powershell/pull/100))
+
 ## [9.3.0] - 2026-12-09
 
 ### Added
